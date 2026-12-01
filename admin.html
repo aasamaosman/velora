@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة التحكم | فيلورا</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/img/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <!-- Login -->
+  <section class="login" id="login" hidden>
+    <form class="login__card" id="loginForm">
+      <img src="assets/img/logo.png" alt="VELORA" class="login__logo">
+      <h1>لوحة تحكم المتجر</h1>
+      <p class="muted">أدخل كلمة المرور للمتابعة</p>
+      <input type="password" id="loginPass" placeholder="كلمة المرور" autocomplete="current-password" required>
+      <button class="btn btn--primary btn--block" type="submit">دخول</button>
+      <p class="login__hint" id="loginHint"></p>
+      <a href="index.html" class="login__back">← العودة إلى المتجر</a>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <aside class="side" id="side">
+      <div class="side__brand">
+        <img src="assets/img/logo-mark.png" alt="">
+        <div><strong>VELORA</strong><span>لوحة التحكم</span></div>
+      </div>
+      <nav class="side__nav" id="sideNav"></nav>
+      <div class="side__foot">
+        <a href="index.html" target="_blank" class="side__link" id="viewStore"></a>
+        <button class="side__link" id="logoutBtn"></button>
+      </div>
+    </aside>
+    <div class="side__backdrop" id="sideBackdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="sideToggle" aria-label="القائمة"></button>
+        <div>
+          <h1 class="topbar__title" id="viewTitle"></h1>
+          <p class="topbar__sub" id="viewSub"></p>
+        </div>
+        <div class="topbar__actions" id="viewActions"></div>
+      </header>
+      <div class="content" id="view"></div>
+    </main>
+  </div>
+
+  <!-- Generic modal -->
+  <div class="overlay" id="modal" hidden>
+    <div class="modal" id="modalBox">
+      <div class="modal__head">
+        <h3 id="modalTitle"></h3>
+        <button class="icon-btn" data-close-modal></button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+      <div class="modal__foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <input type="file" id="hiddenFile" accept="image/*" hidden>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
