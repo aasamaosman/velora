@@ -169,8 +169,12 @@
 
   async function load() {
     let data = ls.get(KEY);
-    if (!data && !LINKS.cloud) {
-      try { const r = await fetch('data.json', { cache: 'no-store' }); if (r.ok) data = await r.json(); } catch (e) {}
+    if (!LINKS.cloud) {
+      // البيانات المنشورة على الموقع؛ نأخذ الأحدث بينها وبين نسخة هذا المتصفح
+      try {
+        const r = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) { const remote = await r.json(); if (!data || (remote.updatedAt || 0) > (data.updatedAt || 0)) data = remote; }
+      } catch (e) {}
     }
     return merge(clone(DEFAULTS), data || {});
   }

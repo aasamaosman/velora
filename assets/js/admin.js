@@ -34,9 +34,77 @@
         local: 'المساحة ممتلئة! قلّل حجم/عدد الصور أو استخدم روابط صور بدلاً من الرفع.'
       }[r.error] || 'تعذّر الحفظ';
       toast(msg, true);
+      return false;
     }
-    return r.ok;
+    if (!V.Cloud.db && GH.ready()) publish();
+    return true;
   }
+
+  /* ---------- النشر المباشر على الموقع عبر GitHub ---------- */
+  // إعدادات الربط تُحفظ في هذا المتصفح فقط (ولا تُنشر أبداً داخل data.json)
+  const previewCache = new Map();   // معاينة فورية للصور قبل أن ينتهي نشرها
+  const GH = {
+    cfg() { return Object.assign({ owner: 'aasamaosman', repo: 'velora', branch: 'main', token: '' }, V.ls.get('velora_gh') || {}); },
+    ready() { const c = this.cfg(); return !!(c.token && c.owner && c.repo); },
+    async api(path, opts = {}) {
+      const c = this.cfg();
+      const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}${path ? '/' + path : ''}`, {
+        ...opts, cache: 'no-store',
+        headers: { Authorization: `Bearer ${c.token}`, Accept: 'application/vnd.github+json', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }
+      });
+      if (!r.ok) { const t = await r.json().catch(() => ({})); const e = new Error(t.message || ('HTTP ' + r.status)); e.status = r.status; throw e; }
+      return r.status === 204 ? null : r.json();
+    },
+    async put(path, b64, message) {
+      const br = this.cfg().branch || 'main';
+      let sha;
+      try { sha = (await this.api(`contents/${path}?ref=${encodeURIComponent(br)}`)).sha; } catch (e) { if (e.status !== 404) throw e; }
+      return this.api(`contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content: b64, branch: br, ...(sha ? { sha } : {}) }) });
+    },
+    q: Promise.resolve(),
+    run(fn) { this.q = this.q.catch(() => {}).then(fn); return this.q; },
+    async uploadImage(dataUrl) {
+      const m = String(dataUrl).match(/^data:image\/(png|jpeg|gif|webp|svg\+xml);base64,(.+)$/);
+      if (!m) return dataUrl;
+      const ext = { jpeg: 'jpg', 'svg+xml': 'svg' }[m[1]] || m[1];
+      const path = `assets/uploads/${V.uid('img')}.${ext}`;
+      await this.run(() => this.put(path, m[2], 'رفع صورة من لوحة التحكم'));
+      previewCache.set(path, dataUrl);
+      return path;
+    }
+  };
+  const ghError = (e) => e.status === 401 ? 'رمز الوصول غير صحيح أو منتهي الصلاحية' : e.status === 403 ? 'رمز الوصول لا يملك صلاحية الكتابة على المستودع' : e.status === 404 ? 'لم يتم العثور على المستودع — تأكد من الاسم وصلاحيات الرمز' : (e.message || 'خطأ في الاتصال');
+  function setPub(state, extra) {
+    const el = $('#pubState'); if (!el) return;
+    const map = {
+      off: ['tag--off', 'النشر المباشر غير مفعّل'], busy: ['tag--warn', 'جاري النشر على الموقع...'],
+      ok: ['tag--ok', 'تم النشر — يظهر للزوار خلال 1-2 دقيقة'], err: ['tag--danger', 'فشل النشر: ' + (extra || '')]
+    };
+    const [cls, txt] = map[state];
+    el.className = 'tag ' + cls; el.textContent = txt; el.title = txt;
+  }
+  let pubTimer;
+  function publish() {
+    // تجميع التعديلات المتتالية في نشرة واحدة
+    clearTimeout(pubTimer); setPub('busy');
+    return new Promise((resolve) => {
+      pubTimer = setTimeout(async () => {
+        try {
+          const json = JSON.stringify(D, null, 1);
+          await GH.run(() => GH.put('data.json', btoa(unescape(encodeURIComponent(json))), 'تحديث المتجر من لوحة التحكم'));
+          V.ls.set('velora_published_at', D.updatedAt);
+          setPub('ok'); resolve(true);
+        } catch (e) { setPub('err', ghError(e)); toast('تم الحفظ على جهازك، لكن فشل النشر على الموقع: ' + ghError(e), true); resolve(false); }
+      }, 1200);
+    });
+  }
+  // حفظ الصور: السحابة (Artifact) ← GitHub ← داخل البيانات
+  async function storeImg(dataUrl) {
+    if (V.Cloud.assets) return V.storeImage(dataUrl);
+    if (GH.ready()) return GH.uploadImage(dataUrl);
+    return dataUrl;
+  }
+  const pv = (v) => previewCache.get(v) || v;
   // نافذة تأكيد مخصصة (بديل confirm)
   function ask(msg, okText = 'تأكيد', danger = true) {
     return new Promise((resolve) => {
@@ -67,7 +135,7 @@
   }
   const fmtDate = (ts) => new Date(ts).toLocaleString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const catName = (id) => (D.categories.find(c => c.id === id) || {}).name || '—';
-  const imgSrc = (s) => esc(s || V.FALLBACK_IMG);
+  const imgSrc = (s) => esc(pv(s) || V.FALLBACK_IMG);
   window.V_FALLBACK = V.FALLBACK_IMG;
   const IMG_ERR = `onerror="this.onerror=null;this.src=V_FALLBACK"`;
 
@@ -107,7 +175,7 @@
   function imgField(path, value, opts = {}) {
     const isData = String(value || '').startsWith('data:');
     return `<div class="imgf" data-img="${esc(path)}" data-alpha="${opts.alpha ? 1 : 0}" data-max="${opts.max || 1200}">
-      <div class="imgf__prev ${opts.alpha ? 'contain' : ''}" style="${value ? `background-image:url(&quot;${esc(value)}&quot;)` : ''}">${value ? '' : I.image}</div>
+      <div class="imgf__prev ${opts.alpha ? 'contain' : ''}" style="${value ? `background-image:url(&quot;${esc(pv(value))}&quot;)` : ''}">${value ? '' : I.image}</div>
       <div class="imgf__side">
         <div class="imgf__btns">
           <button type="button" class="btn btn--light btn--sm" data-img-up>${I.upload} رفع صورة</button>
@@ -125,7 +193,7 @@
       const opts = { alpha: box.dataset.alpha === '1', max: +box.dataset.max };
       const set = (v, uploaded) => {
         hidden.value = v;
-        prev.style.backgroundImage = v ? `url("${v}")` : '';
+        prev.style.backgroundImage = v ? `url("${pv(v)}")` : '';
         prev.innerHTML = v ? '' : I.image;
         rm.hidden = !v;
         if (uploaded) url.value = '';
@@ -133,7 +201,7 @@
         onChange && onChange();
       };
       const handle = async (file) => {
-        try { box.classList.add('drag'); set(await V.storeImage(await compress(file, opts)), true); } catch (e) { toast((e && e.message) || 'تعذّر رفع الصورة', true); } finally { box.classList.remove('drag'); }
+        try { box.classList.add('drag'); set(await storeImg(await compress(file, opts)), true); } catch (e) { toast((e && e.message) || 'تعذّر رفع الصورة', true); } finally { box.classList.remove('drag'); }
       };
       $('[data-img-up]', box).onclick = async () => { const [f] = await pickFiles(false); if (f) handle(f); };
       rm.onclick = () => { url.value = ''; set(''); };
@@ -274,6 +342,7 @@
     root.innerHTML = `<div class="stack">
       ${!D.settings.adminPassHash ? `<div class="notice">${I.alert}<div><strong>تنبيه أمني:</strong> أنت تستخدم كلمة المرور الافتراضية. <a href="#" data-go="settings" style="text-decoration:underline">غيّرها الآن من الإعدادات</a>.</div></div>` : ''}
       ${!D.settings.whatsapp || D.settings.whatsapp === '905000000000' ? `<div class="notice">${I.whatsapp}<div><strong>أضف رقم واتساب المتجر</strong> حتى تصلك الطلبات. <a href="#" data-go="settings" style="text-decoration:underline">اذهب للإعدادات</a>.</div></div>` : ''}
+      ${!V.Cloud.db && !GH.ready() ? `<div class="notice notice--info">${I.upload}<div><strong>تعديلاتك الآن تُحفظ على هذا الجهاز فقط.</strong> اربط لوحة التحكم بموقعك مرة واحدة لتُنشر التعديلات للزوار تلقائياً. <a href="#" data-go="backup" style="text-decoration:underline">اربطها الآن</a>.</div></div>` : ''}
       <div class="stats">
         ${stat('money', money(revenue), 'إجمالي المبيعات المسجلة')}
         ${stat('receipt', orders.length, `طلب (${orders.filter(o => o.status === 'new').length} جديد)`)}
@@ -423,7 +492,7 @@
 
     const body = $('#modalBody');
     const drawGal = () => {
-      $('#gal').innerHTML = p.images.map((src, i) => `<div class="gimg"><img src="${esc(src)}" ${IMG_ERR} alt="">
+      $('#gal').innerHTML = p.images.map((src, i) => `<div class="gimg"><img src="${esc(pv(src))}" ${IMG_ERR} alt="">
         <div class="gimg__tools">
           ${i > 0 ? `<button type="button" data-mv="${i}" data-d="-1" title="تقديم">${I.arrowR}</button>` : ''}
           ${i < p.images.length - 1 ? `<button type="button" data-mv="${i}" data-d="1" title="تأخير">${I.arrow}</button>` : ''}
@@ -439,7 +508,7 @@
     };
     const addFiles = async (files) => {
       if (files.length) toast('جاري رفع الصور...');
-      for (const f of files) { try { p.images.push(await V.storeImage(await compress(f, { max: 1000, q: 0.8 }))); } catch (e) { toast((e && e.message) || 'تعذّر رفع الصورة', true); } }
+      for (const f of files) { try { p.images.push(await storeImg(await compress(f, { max: 1000, q: 0.8 }))); } catch (e) { toast((e && e.message) || 'تعذّر رفع الصورة', true); } }
       drawGal();
     };
     body.ondragover = (e) => e.preventDefault();
@@ -842,13 +911,7 @@
     root.innerHTML = `<div class="stack">
       ${V.Cloud.db ? card('النشر', 'upload', `<div class="notice notice--ok">${I.check}<div><strong>متجرك متصل بقاعدة بيانات سحابية.</strong> كل ما تحفظه في لوحة التحكم يظهر فوراً لجميع زوار هذا الرابط، والطلبات من كل الأجهزة تصل إلى صفحة الطلبات. لا تحتاج لرفع أي ملف.</div></div>
         <p class="muted" style="margin-top:14px;font-size:14px">إن أردت لاحقاً نقل المتجر إلى استضافتك الخاصة، نزّل ملف data.json وضعه بجانب index.html.</p>
-        <button class="btn btn--light" id="exportPublish" style="margin-top:10px">${I.download} تنزيل data.json</button>`) : card('نشر التعديلات لجميع الزوار', 'upload', `
-        <div class="notice notice--info" style="margin-bottom:16px">${I.alert}<div>
-          <strong>مهم:</strong> التعديلات التي تحفظها هنا تُخزَّن في متصفحك وتراها فوراً. لكي يراها <strong>جميع الزوار</strong> على الإنترنت:
-          <ol><li>اضغط زر «تنزيل ملف النشر data.json» بالأسفل.</li>
-          <li>ارفع الملف في نفس مجلد الموقع بجانب <span dir="ltr">index.html</span> (استبدل القديم).</li>
-          <li>انتهى! سيقرأ المتجر البيانات الجديدة تلقائياً.</li></ol></div></div>
-        <button class="btn btn--gold" id="exportPublish">${I.download} تنزيل ملف النشر data.json</button>`)}
+        <button class="btn btn--light" id="exportPublish" style="margin-top:10px">${I.download} تنزيل data.json</button>`) : card('النشر المباشر على الموقع', 'upload', ghCardHTML())}
       ${card('النسخ الاحتياطي', 'database', `
         <p class="muted" style="margin-bottom:14px;font-size:14px">احفظ نسخة كاملة من المتجر (المنتجات، الصور المرفوعة، الإعدادات، الطلبات) واستعدها في أي وقت أو على جهاز آخر.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -864,7 +927,8 @@
         </div><small class="muted" style="display:block;margin-top:10px">ننصحك بتنزيل نسخة احتياطية قبل أي إعادة ضبط.</small>`)}
     </div>`;
     const stamp = () => new Date().toISOString().slice(0, 10);
-    $('#exportPublish').onclick = async () => { if (await download(JSON.stringify(D, null, 1), 'data.json')) toast('تم تجهيز data.json'); };
+    if (!V.Cloud.db) bindGhCard(root);
+    if ($('#exportPublish')) $('#exportPublish').onclick = async () => { if (await download(JSON.stringify(D, null, 1), 'data.json')) toast('تم تجهيز data.json'); };
     $('#exportFull').onclick = () => download(JSON.stringify({ type: 'velora-backup', date: Date.now(), data: D, orders: V.Orders.all() }), `velora-backup-${stamp()}.json`);
     $('#importBtn').onclick = () => {
       const inp = $('#importFile'); inp.value = '';
@@ -891,6 +955,54 @@
     };
   }
 
+  function ghCardHTML() {
+    const c = GH.cfg(), on = GH.ready();
+    return `${on ? `<div class="notice notice--ok" style="margin-bottom:16px">${I.check}<div><strong>النشر المباشر مفعّل.</strong> كل مرة تضغط «حفظ» في أي صفحة من لوحة التحكم، يُنشر التعديل على موقعك تلقائياً ويظهر للزوار خلال دقيقة أو دقيقتين. الصور التي ترفعها تُنشر أيضاً.</div></div>`
+      : `<div class="notice notice--info" style="margin-bottom:16px">${I.alert}<div><strong>اربط لوحة التحكم بموقعك مرة واحدة فقط</strong>، وبعدها كل ما تحفظه يُنشر للزوار تلقائياً.
+        <ol>
+          <li>افتح الرابط: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="text-decoration:underline" dir="ltr">github.com/settings/personal-access-tokens/new</a></li>
+          <li>في خانة <b dir="ltr">Token name</b> اكتب: <b dir="ltr">velora</b>، وفي <b dir="ltr">Expiration</b> اختر <b dir="ltr">No expiration</b> أو مدة طويلة.</li>
+          <li>تحت <b dir="ltr">Repository access</b> اختر <b dir="ltr">Only select repositories</b> ثم اختر <b dir="ltr">velora</b>.</li>
+          <li>تحت <b dir="ltr">Permissions</b> اضغط <b dir="ltr">Add permissions</b> واختر <b dir="ltr">Contents</b>، ثم غيّر صلاحيتها إلى <b dir="ltr">Read and write</b>.</li>
+          <li>اضغط الزر الأخضر <b dir="ltr">Generate token</b> في الأسفل، وانسخ الرمز الذي يبدأ بـ <b dir="ltr">github_pat_</b></li>
+          <li>الصقه في خانة «رمز الوصول» بالأسفل واضغط «حفظ واختبار الاتصال».</li>
+        </ol></div></div>`}
+      <div class="fgrid">
+        <div class="field"><label>اسم حساب GitHub</label><input class="input" id="gh_owner" dir="ltr" value="${esc(c.owner)}"></div>
+        <div class="field"><label>اسم المستودع</label><input class="input" id="gh_repo" dir="ltr" value="${esc(c.repo)}"></div>
+        <div class="field full"><label>رمز الوصول (Token)</label><input class="input" id="gh_token" type="password" dir="ltr" autocomplete="off" placeholder="${on ? '•••••••• (محفوظ — اتركه فارغاً للإبقاء عليه)' : 'github_pat_...'}">
+          <small>يُحفظ في هذا المتصفح فقط ولا يُنشر على الموقع. لا تستخدم لوحة التحكم على جهاز عام أو جهاز شخص آخر.</small></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn--gold" id="gh_save">${I.check} حفظ واختبار الاتصال</button>
+        ${on ? `<button class="btn btn--primary" id="gh_publish">${I.upload} انشر كل التعديلات الآن</button><button class="btn btn--danger" id="gh_off">إلغاء الربط</button>` : ''}
+      </div>`;
+  }
+  function bindGhCard(root) {
+    $('#gh_save').onclick = async () => {
+      const prev = GH.cfg();
+      const cfg = { owner: $('#gh_owner').value.trim(), repo: $('#gh_repo').value.trim(), branch: prev.branch || 'main', token: $('#gh_token').value.trim() || prev.token };
+      if (!cfg.owner || !cfg.repo || !cfg.token) { toast('أكمل اسم الحساب واسم المستودع ورمز الوصول', true); return; }
+      V.ls.set('velora_gh', cfg);
+      $('#gh_save').disabled = true;
+      try {
+        const repo = await GH.api('');
+        if (repo.permissions && repo.permissions.push === false) throw Object.assign(new Error(), { status: 403 });
+        toast('تم الربط بنجاح ✓ — سيتم نشر متجرك الآن');
+        await publish();
+        nav(current, true);
+      } catch (e) {
+        V.ls.set('velora_gh', { ...cfg, token: prev.token && prev.token !== cfg.token ? prev.token : '' });
+        toast('فشل الاتصال: ' + ghError(e), true);
+      } finally { const b = $('#gh_save'); if (b) b.disabled = false; }
+    };
+    if ($('#gh_publish')) $('#gh_publish').onclick = async () => { if (await publish()) toast('تم النشر ✓'); };
+    if ($('#gh_off')) $('#gh_off').onclick = async () => {
+      if (!(await ask('إلغاء ربط لوحة التحكم بالموقع؟ ستُحفظ تعديلاتك على هذا الجهاز فقط حتى تربطها من جديد.', 'إلغاء الربط'))) return;
+      V.ls.set('velora_gh', { ...GH.cfg(), token: '' }); setPub('off'); nav(current, true);
+    };
+  }
+
   /* ======================= تشغيل ======================= */
   function startApp() {
     $('#login').hidden = true; $('#app').hidden = false;
@@ -899,6 +1011,12 @@
     $('#sideToggle').innerHTML = I.menu;
     $('[data-close-modal]').innerHTML = I.close;
     if (D.settings.logo) $('.side__brand img').src = D.settings.logo;
+    if (!V.Cloud.db && !$('#pubState')) {
+      $('.side__foot').insertAdjacentHTML('afterbegin', `<a href="#" data-go="backup" style="padding:4px 12px 10px;display:block"><span id="pubState" class="tag" style="white-space:normal;line-height:1.5"></span></a>`);
+      const pubAt = V.ls.get('velora_published_at');
+      setPub(!GH.ready() ? 'off' : (pubAt && pubAt === D.updatedAt ? 'ok' : 'off'));
+      if (GH.ready() && !(pubAt && pubAt === D.updatedAt)) { $('#pubState').className = 'tag tag--warn'; $('#pubState').textContent = 'توجد تعديلات لم تُنشر بعد — اضغط هنا'; }
+    }
     go();
   }
   $('#logoutBtn').onclick = () => { try { sessionStorage.removeItem(SESSION); } catch (e) {} showLogin(); };
