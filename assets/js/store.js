@@ -74,7 +74,13 @@
     $('#heroBtn2').textContent = h.heroBtn2;
     $('#heroBtn2').hidden = !h.heroBtn2;
     $('#heroWord').textContent = s.storeName;
-    setImg($('#heroImage'), h.heroImage);
+    { // تشغيل حركة الدخول بعد اكتمال تحميل الصورة فقط
+      const hi = $('#heroImage');
+      const go = () => requestAnimationFrame(() => hi.classList.add('is-in'));
+      if ((hi.getAttribute('src') || '') !== (h.heroImage || V.FALLBACK_IMG)) { hi.classList.remove('is-in'); hi.addEventListener('load', go, { once: true }); setImg(hi, h.heroImage); }
+      if (hi.complete && hi.naturalWidth) go(); else hi.addEventListener('load', go, { once: true });
+      setTimeout(go, 3000);
+    }
     // صورة مفرّغة (svg/png أو اسمها فيه cutout) تطفو فوق الدائرة الذهبية، والصورة العادية تظهر داخل إطار
     $('#heroImage').classList.toggle('is-photo', !/(\.svg|\.png|cutout[^/]*)(\?|$)/i.test(h.heroImage || ''));
     $('#heroStats').innerHTML = (h.stats || []).filter(x => x.value).map(x => `<div><strong>${esc(x.value)}</strong><span>${esc(x.label)}</span></div>`).join('');
