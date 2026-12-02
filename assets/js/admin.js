@@ -966,6 +966,44 @@ IBAN: ${ps.iban || '—'}
       catch (e) { $('#o_addr').hidden = false; $('#o_addr').select(); toast('انسخ العنوان من المربع', true); }
     };
   }
+  // البحث بكود المنتج: يعرض رابط المورد والتكلفة والربح مباشرة
+  function findByCode(q) {
+    const norm = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const k = norm(q); if (!k) return null;
+    return D.products.find(x => norm(x.code) === k) || D.products.find(x => norm(x.code).endsWith(k) && k.length >= 2) || null;
+  }
+  function codeModal(q) {
+    const x = findByCode(q);
+    if (!x) { toast('لا يوجد منتج بالكود ' + q, true); return; }
+    const pr = PV.get(x.id), cost = costOf(x.id), sup = pr.supplierUrl || '';
+    openModal(`المنتج ${x.code}`, `
+      <div class="order-items"><div style="flex-wrap:wrap">
+        <img class="thumb" style="width:72px;height:72px" src="${imgSrc((x.images || [])[0])}" ${IMG_ERR} alt="">
+        <div style="flex:1;min-width:160px"><strong class="pname" style="font-size:17px">${esc(x.name)}</strong>
+          <small class="muted" style="display:block"><span dir="ltr">${esc(x.code)}</span> · ${esc(catName(x.category))} · ${V.isOut(x) ? '<b style="color:var(--danger)">غير متوفر</b>' : 'متوفر'} · ${x.active !== false ? 'ظاهر في المتجر' : 'مخفي'}</small>
+          ${(x.sizes || []).length ? `<small class="muted" style="display:block">المقاسات: ${esc(x.sizes.join('، '))}</small>` : ''}
+          ${(x.colors || []).length ? `<small class="muted" style="display:block">الألوان: ${esc(x.colors.map(c => c.name).join('، '))}</small>` : ''}
+        </div></div></div>
+      <div class="fgrid" style="margin-top:16px">
+        <div><div class="sect-title">${I.lock} المورد (خاص بك)</div>
+          ${/^https?:\/\//i.test(sup) ? `<a class="btn btn--gold btn--block" href="${esc(sup)}" target="_blank" rel="noopener">${I.external} افتح المنتج عند المورد</a>
+            <small class="muted" dir="ltr" style="display:block;margin-top:6px;overflow-wrap:anywhere">${esc(sup)}</small>` : '<div class="notice">لا يوجد رابط مورد لهذا المنتج — أضفه من «تعديل المنتج».</div>'}
+          ${pr.checkedAt ? `<small class="muted" style="display:block;margin-top:6px">آخر تحقق: ${esc(pr.checkedAt)}</small>` : ''}
+          ${pr.supplierNotes ? `<p style="font-size:14px;margin-top:8px">${esc(pr.supplierNotes)}</p>` : ''}
+        </div>
+        <div><div class="sect-title">السعر والربح</div><dl class="kv">
+          <dt>سعر البيع</dt><dd>${money(x.price)}</dd>
+          <dt>سعر الشراء</dt><dd>${pr.cost !== '' && pr.cost != null ? money(pr.cost) : '—'}</dd>
+          <dt>تكاليف إضافية</dt><dd>${money(pr.extraCost || 0)}</dd>
+          <dt>ربحك</dt><dd style="font-size:18px;color:${cost != null && x.price - cost >= 0 ? 'var(--success)' : 'var(--danger)'}">${cost != null ? money(x.price - cost) : '—'}</dd></dl></div>
+      </div>`,
+      `<a class="btn btn--light" href="${esc(V.LINKS.cloud ? '#product-' + x.id : VeloraPages.productPath(x))}" target="_blank" rel="noopener">${I.eye} صفحة المنتج</a>
+       <button class="btn btn--light" id="c_edit">${I.edit} تعديل المنتج</button><button class="btn btn--primary" data-x>إغلاق</button>`);
+    $('[data-x]', $('#modalFoot')).onclick = closeModal;
+    $('#c_edit').onclick = () => productModal(x, () => nav(current, true));
+  }
+  $('#codeForm').onsubmit = (e) => { e.preventDefault(); const v = $('#codeInput').value.trim(); if (v) { codeModal(v); $('#codeInput').select(); } };
+
   // طلب وصل عبر رابط واتساب (#order=...)
   function decodeOrderLink(h) {
     try {

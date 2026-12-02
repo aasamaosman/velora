@@ -170,7 +170,7 @@
         ${out ? '' : `<button class="card__quick" data-quick aria-label="أضف للسلة">${I.plus}</button>`}
       </div>
       <div class="card__body">
-        <span class="card__cat">${esc(catName(p.category))}</span>
+        <span class="card__cat">${esc(catName(p.category))}${p.code ? ` · <span dir="ltr">${esc(p.code)}</span>` : ''}</span>
         <h3 class="card__name">${pageLink(p) ? `<a href="${esc(pageLink(p))}">${esc(p.name)}</a>` : esc(p.name)}</h3>
         <div class="card__foot">
           <div class="price">${money(p.price)}${sale ? `<del>${money(p.oldPrice)}</del>` : ''}</div>
@@ -388,7 +388,7 @@
     const c = calc();
     const orderNo = 'VL-' + Date.now().toString().slice(-6);
     const lines = c.lines.map((i, n) =>
-      `${n + 1}) ${i.p.name}${i.p.code ? ' [' + i.p.code + ']' : ''}\n   ${[i.color && 'اللون: ' + i.color, i.size && 'المقاس: ' + i.size].filter(Boolean).join(' | ')}\n   الكمية: ${i.qty} × ${money(i.p.price)} = ${money(i.p.price * i.qty)}`).join('\n');
+      `${n + 1}) ${i.p.name}\n   🔖 كود المنتج: *${i.p.code || '-'}*\n   ${[i.color && 'اللون: ' + i.color, i.size && 'المقاس: ' + i.size].filter(Boolean).join(' | ')}\n   الكمية: ${i.qty} × ${money(i.p.price)} = ${money(i.p.price * i.qty)}`).join('\n');
     const msg =
 `🛍️ *طلب جديد من متجر ${S().storeNameAr}*
 رقم الطلب: ${orderNo}

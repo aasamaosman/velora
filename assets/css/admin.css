@@ -260,6 +260,10 @@ tbody tr:hover { background: #fcfbf9; }
 }
 .savebar .btn--light { color: var(--text); }
 
+/* ---------- code lookup ---------- */
+.codebox { display: flex; gap: 6px; align-items: center; }
+.codebox .input { width: 130px; height: 36px; text-transform: uppercase; font-weight: 800; }
+@media (max-width: 900px) { .codebox { width: 100%; } .codebox .input { flex: 1; width: auto; } }
 /* ---------- analytics ---------- */
 .vchart { display: flex; align-items: flex-end; gap: 3px; height: 200px; padding: 8px 0; border-bottom: 1.5px solid var(--line); direction: ltr; }
 .vchart > div { flex: 1; height: 100%; position: relative; display: flex; align-items: flex-end; justify-content: center; min-width: 4px; }
