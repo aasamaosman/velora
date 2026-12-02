@@ -31,7 +31,8 @@
   function productPage(p, D, base) {
     const s = D.settings, cat = (D.categories.find(c => c.id === p.category) || {});
     const url = base + productPath(p);
-    const imgs = (p.images || []).map(u => absUrl(u, base));
+    const imgs = (p.images || []).map(u => absUrl(u, base));          // روابط كاملة لمحركات البحث والمشاركة
+    const shown = (p.images || []).map(u => /^https?:\/\//i.test(u) || u.startsWith('/') ? u : '../' + u.replace(/^\.\//, ''));  // للعرض داخل الصفحة
     const out = isOut(p);
     const titleAr = `${p.name}${p.nameAr ? ' — ' + p.nameAr : ''} | ${s.storeNameAr} ${s.storeName}`;
     const descAr = clip(`${p.nameAr || p.name}: ${p.description || ''} السعر ${money(p.price, s)}. توصيل لكل تركيا والطلب عبر واتساب.`, 160);
@@ -110,8 +111,8 @@ ${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
   <nav class="crumbs" aria-label="breadcrumb"><a href="../">الرئيسية</a> › ${cat.name ? `<a href="../#categories">${esc(cat.name)}</a> ›` : ''} <span>${esc(p.name)}</span></nav>
   <article class="pd">
     <div class="pd__gallery">
-      <div class="pd__main"><img id="mainImg" src="${esc(imgs[0] || '')}" alt="${esc(alt)}" width="800" height="800"></div>
-      ${imgs.length > 1 ? `<div class="pd__thumbs">${imgs.map((u, i) => `<button type="button" onclick="document.getElementById('mainImg').src=this.firstChild.src"><img src="${esc(u)}" alt="${esc(alt + ' ' + (i + 1))}" loading="lazy"></button>`).join('')}</div>` : ''}
+      <div class="pd__main"><img id="mainImg" src="${esc(shown[0] || '')}" alt="${esc(alt)}" width="800" height="800"></div>
+      ${shown.length > 1 ? `<div class="pd__thumbs">${shown.map((u, i) => `<button type="button" onclick="document.getElementById('mainImg').src=this.firstChild.src"><img src="${esc(u)}" alt="${esc(alt + ' ' + (i + 1))}" loading="lazy"></button>`).join('')}</div>` : ''}
     </div>
     <div class="pd__info">
       <span class="card__cat">${esc(cat.name || '')} · <span dir="ltr">${esc(p.code || '')}</span></span>

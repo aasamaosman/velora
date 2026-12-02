@@ -1,0 +1,518 @@
+{
+ "version": 2,
+ "updatedAt": 1796240889206,
+ "settings": {
+  "storeName": "VELORA",
+  "storeNameAr": "فيلورا",
+  "tagline": "أناقة في كل خطوة",
+  "logo": "assets/img/logo-mark.png",
+  "logoFull": "assets/img/logo.png",
+  "logoText": true,
+  "whatsapp": "905000000000",
+  "currency": "₺",
+  "currencyPosition": "after",
+  "primary": "#c29a52",
+  "dark": "#121110",
+  "cream": "#f8f1e8",
+  "shippingFee": 0,
+  "freeShippingOver": 0,
+  "phone": "+90 500 000 00 00",
+  "email": "info@velora.store",
+  "address": "إسطنبول، تركيا",
+  "workingHours": "يومياً 10:00 - 22:00",
+  "instagram": "https://instagram.com/",
+  "tiktok": "https://tiktok.com/",
+  "facebook": "",
+  "x": "",
+  "announcementOn": true,
+  "announcement": "شحن مجاني لكل المدن التركية — الدفع بالتحويل البنكي بعد تأكيد توفر المقاس",
+  "footerText": "فيلورا متجر متخصص في الأحذية الرياضية والعصرية، نختار لك كل زوج بعناية ليمنحك الراحة والأداء والأناقة في كل خطوة.",
+  "seoTitle": "فيلورا VELORA | متجر أحذية رياضية وسنيكرز في تركيا",
+  "seoDescription": "تسوّق أحذية رياضية وسنيكرز وأحذية جري وكاجوال من فيلورا. أسعار بالليرة التركية، توصيل لكل المدن التركية، استبدال سهل، والطلب مباشرة عبر واتساب."
+ },
+ "home": {
+  "heroBadge": "تشكيلة 2026 الجديدة",
+  "heroTitle": "أناقة في",
+  "heroHighlight": "كل خطوة",
+  "heroSubtitle": "أحذية رياضية وعصرية تجمع بين الراحة والأداء والإطلالة الراقية. من صالة التدريب إلى شوارع المدينة، فيلورا ترافق كل خطوة.",
+  "heroBtn": "تسوّق الآن",
+  "heroBtn2": "استكشف الأقسام",
+  "heroImage": "assets/img/shoes/hero.svg",
+  "stats": [
+   {
+    "value": "+5K",
+    "label": "عميل سعيد"
+   },
+   {
+    "value": "+120",
+    "label": "موديل متوفر"
+   },
+   {
+    "value": "24h",
+    "label": "تجهيز الطلب"
+   }
+  ],
+  "marquee": "VELORA • ELEGANCE • COMFORT • RUN • STREET • STYLE",
+  "shopTitle": "أحدث المنتجات",
+  "shopSubtitle": "اختر مقاسك ولونك واطلب مباشرة عبر واتساب",
+  "promoOn": true,
+  "promoBadge": "عرض محدود",
+  "promoTitle": "خصم حتى 30% على تشكيلة الجري",
+  "promoText": "استخدم الكود RUN30 عند الطلب واحصل على خصمك فوراً.",
+  "promoBtn": "اغتنم العرض",
+  "promoImage": "assets/img/shoes/promo.svg",
+  "features": [
+   {
+    "icon": "truck",
+    "title": "شحن مجاني",
+    "text": "توصيل مجاني لجميع المدن التركية"
+   },
+   {
+    "icon": "shield",
+    "title": "نؤكد قبل الدفع",
+    "text": "نتحقق من توفر مقاسك أولاً، ثم ترسل التحويل البنكي"
+   },
+   {
+    "icon": "refresh",
+    "title": "استبدال سهل",
+    "text": "استبدال المقاس مجاناً خلال 14 يوماً"
+   },
+   {
+    "icon": "chat",
+    "title": "دعم مباشر",
+    "text": "فريقنا متاح عبر واتساب للإجابة على استفساراتك"
+   }
+  ],
+  "aboutOn": true,
+  "aboutTitle": "قصة فيلورا",
+  "aboutText": "بدأت فيلورا بفكرة بسيطة: الحذاء الجيد يغيّر يومك. نختار موديلاتنا من أفضل المصنّعين ونختبرها لنضمن لك الراحة والمتانة والإطلالة العصرية. سواء كنت عدّاءً أو تبحث عن حذاء يومي أنيق، لدينا ما يناسبك.",
+  "aboutImage": "assets/img/shoes/urban-gold.svg",
+  "testimonialsOn": true,
+  "testimonials": [
+   {
+    "name": "عميل تجريبي",
+    "city": "إسطنبول",
+    "text": "مثال على رأي عميل — عدّل أو احذف هذه الآراء من لوحة التحكم وضع آراء عملائك الحقيقية.",
+    "rating": 5
+   },
+   {
+    "name": "عميل تجريبي",
+    "city": "أنقرة",
+    "text": "تعامل سريع عبر واتساب والمقاس مضبوط تماماً. (نص تجريبي)",
+    "rating": 5
+   },
+   {
+    "name": "عميل تجريبي",
+    "city": "بورصة",
+    "text": "حذاء مريح وخفيف للاستخدام اليومي. (نص تجريبي)",
+    "rating": 4
+   }
+  ]
+ },
+ "categories": [
+  {
+   "id": "running",
+   "name": "أحذية الجري",
+   "image": "assets/img/shoes/cat-running.svg"
+  },
+  {
+   "id": "sneakers",
+   "name": "سنيكرز",
+   "image": "assets/img/shoes/cat-sneakers.svg"
+  },
+  {
+   "id": "training",
+   "name": "تدريب",
+   "image": "assets/img/shoes/cat-training.svg"
+  },
+  {
+   "id": "casual",
+   "name": "كاجوال",
+   "image": "assets/img/shoes/cat-casual.svg"
+  }
+ ],
+ "products": [
+  {
+   "id": "p-vl109",
+   "code": "VL-109",
+   "name": "حذاء رجالي برباط — أسود وأبيض",
+   "nameTr": "Bağcıklı Erkek Ayakkabı Siyah Beyaz",
+   "category": "casual",
+   "price": 1045,
+   "oldPrice": 0,
+   "description": "حذاء رجالي كاجوال بجزء علوي أسود بملمس الشامواه (سويد) ونعل أبيض يعطي تبايناً عصرياً أنيقاً. قالبه مطابق للمقاس المعتاد، بنعل بارتفاع 3 سم يمنح ثباتاً وراحة في المشي اليومي. يناسب الجينز والبناطيل الكلاسيكية والإطلالات اليومية.\n\n• اللون: أسود مع نعل أبيض\n• القالب: مطابق للمقاس\n• ارتفاع النعل: 3 سم",
+   "descriptionTr": "Siyah süet görünümlü üst yüzeyi ve beyaz tabanıyla modern, şık bir erkek ayakkabı. Tam kalıp; 3 cm taban yüksekliği gün boyu rahat ve dengeli bir yürüyüş sağlar. Kot ve kumaş pantolonlarla günlük kombinler için ideal.\n\n• Renk: Siyah / Beyaz taban\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm",
+   "alt": "حذاء رجالي أسود بملمس الشامواه ونعل أبيض ورباط",
+   "images": [
+    "assets/uploads/vl-109-1.webp",
+    "assets/uploads/vl-109-2.webp",
+    "assets/uploads/vl-109-3.webp",
+    "assets/uploads/vl-109-4.webp",
+    "assets/uploads/vl-109-5.webp",
+    "assets/uploads/vl-109-6.webp",
+    "assets/uploads/vl-109-7.webp"
+   ],
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "colors": [
+    {
+     "name": "أسود/أبيض",
+     "hex": "#111111"
+    }
+   ],
+   "stock": 99,
+   "available": false,
+   "featured": true,
+   "isNew": true,
+   "active": true,
+   "createdAt": 1796240889206
+  },
+  {
+   "id": "v1",
+   "code": "VL-101",
+   "name": "Velora Pulse Runner",
+   "nameTr": "",
+   "descriptionTr": "",
+   "alt": "",
+   "available": true,
+   "category": "running",
+   "price": 2450,
+   "oldPrice": 3100,
+   "description": "حذاء جري خفيف الوزن بنعل مرن يمتص الصدمات، مثالي للمسافات المتوسطة والطويلة. الجزء العلوي من شبك قابل للتهوية.",
+   "images": [
+    "assets/img/shoes/pulse-red.svg",
+    "assets/img/shoes/pulse-black.svg"
+   ],
+   "sizes": [
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "colors": [
+    {
+     "name": "أحمر",
+     "hex": "#e63946"
+    },
+    {
+     "name": "أسود",
+     "hex": "#111111"
+    }
+   ],
+   "stock": 25,
+   "featured": true,
+   "isNew": true,
+   "active": true,
+   "createdAt": 1764460800000
+  },
+  {
+   "id": "v2",
+   "code": "VL-102",
+   "name": "Velora Air Street",
+   "nameTr": "",
+   "descriptionTr": "",
+   "alt": "",
+   "available": true,
+   "category": "sneakers",
+   "price": 2890,
+   "oldPrice": 0,
+   "description": "سنيكرز عصري بتصميم نظيف يناسب الإطلالات اليومية، بنعل مريح طوال اليوم.",
+   "images": [
+    "assets/img/shoes/street-white.svg",
+    "assets/img/shoes/street-grey.svg"
+   ],
+   "sizes": [
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "colors": [
+    {
+     "name": "أبيض",
+     "hex": "#f5f5f5"
+    },
+    {
+     "name": "رمادي",
+     "hex": "#9ca3af"
+    }
+   ],
+   "stock": 25,
+   "featured": true,
+   "isNew": true,
+   "active": true,
+   "createdAt": 1764460800000
+  },
+  {
+   "id": "v3",
+   "code": "VL-103",
+   "name": "Velora Force Trainer",
+   "nameTr": "",
+   "descriptionTr": "",
+   "alt": "",
+   "available": true,
+   "category": "training",
+   "price": 2650,
+   "oldPrice": 0,
+   "description": "مصمم لتمارين الصالة والقوة، قاعدة ثابتة وقبضة ممتازة لكل الحركات.",
+   "images": [
+    "assets/img/shoes/force-trainer.svg",
+    "assets/img/shoes/force-black.svg"
+   ],
+   "sizes": [
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "colors": [
+    {
+     "name": "أبيض/أحمر",
+     "hex": "#ef4444"
+    },
+    {
+     "name": "أسود",
+     "hex": "#111111"
+    }
+   ],
+   "stock": 25,
+   "featured": true,
+   "isNew": false,
+   "active": true,
+   "createdAt": 1764460800000
+  },
+  {
+   "id": "v4",
+   "code": "VL-104",
+   "name": "Velora Neon Sprint",
+   "nameTr": "",
+   "descriptionTr": "",
+   "alt": "",
+   "available": true,
+   "category": "running",
+   "price": 3200,
+   "oldPrice": 3800,
+   "description": "حذاء سرعة بنعل ديناميكي لدفعة إضافية في كل خطوة، للسباقات والتدريبات السريعة.",
+   "images": [
+    "assets/img/shoes/neon-sprint.svg",
+    "assets/img/shoes/neon-orange.svg"
+   ],
+   "sizes": [
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "colors": [
+    {
+     "name": "أخضر نيون",
+     "hex": "#a3e635"
+    },
+    {
+     "name": "برتقالي",
+     "hex": "#f97316"
+    }
+   ],
+   "stock": 25,
+   "featured": true,
+   "isNew": true,
+   "active": true,
+   "createdAt": 1764460800000
+  },
+  {
+   "id": "v5",
+   "code": "VL-105",
+   "name": "Velora Classic Low",
+   "nameTr": "",
+   "descriptionTr": "",
+   "alt": "",
+   "available": true,
+   "category": "casual",
+   "price": 1890,
+   "oldPrice": 0,
+   "description": "كلاسيكي منخفض بخامات عالية الجودة، رفيقك المثالي للجينز والإطلالات الكاجوال.",
+   "images": [
+    "assets/img/shoes/classic-white.svg",
+    "assets/img/shoes/classic-beige.svg"
+   ],
+   "sizes": [
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "colors": [
+    {
+     "name": "أبيض",
+     "hex": "#ffffff"
+    },
+    {
+     "name": "بيج",
+     "hex": "#d6c7a1"
+    }
+   ],
+   "stock": 25,
+   "featured": false,
+   "isNew": false,
+   "active": true,
+   "createdAt": 1764460800000
+  },
+  {
+   "id": "v6",
+   "code": "VL-106",
+   "name": "Velora Urban High",
+   "nameTr": "",
+   "descriptionTr": "",
+   "alt": "",
+   "available": true,
+   "category": "sneakers",
+   "price": 3450,
+   "oldPrice": 0,
+   "description": "سنيكرز عالي الرقبة بطابع الشارع، دعم ممتاز للكاحل وتصميم جريء.",
+   "images": [
+    "assets/img/shoes/urban-gold.svg",
+    "assets/img/shoes/urban-high.svg"
+   ],
+   "sizes": [
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "colors": [
+    {
+     "name": "أسود/ذهبي",
+     "hex": "#c29a52"
+    },
+    {
+     "name": "أسود/أبيض",
+     "hex": "#222222"
+    }
+   ],
+   "stock": 25,
+   "featured": true,
+   "isNew": true,
+   "active": true,
+   "createdAt": 1764460800000
+  },
+  {
+   "id": "v7",
+   "code": "VL-107",
+   "name": "Velora Trail X",
+   "nameTr": "",
+   "descriptionTr": "",
+   "alt": "",
+   "available": true,
+   "category": "training",
+   "price": 2990,
+   "oldPrice": 3400,
+   "description": "متعدد الاستخدامات للتدريب والمسارات الوعرة، نعل مقاوم للانزلاق.",
+   "images": [
+    "assets/img/shoes/trail-blue.svg",
+    "assets/img/shoes/trail-grey.svg"
+   ],
+   "sizes": [
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "colors": [
+    {
+     "name": "أزرق",
+     "hex": "#2563eb"
+    },
+    {
+     "name": "رمادي",
+     "hex": "#6b7280"
+    }
+   ],
+   "stock": 25,
+   "featured": false,
+   "isNew": false,
+   "active": true,
+   "createdAt": 1764460800000
+  },
+  {
+   "id": "v8",
+   "code": "VL-108",
+   "name": "Velora Daily Knit",
+   "nameTr": "",
+   "descriptionTr": "",
+   "alt": "",
+   "available": true,
+   "category": "casual",
+   "price": 1650,
+   "oldPrice": 1990,
+   "description": "حذاء يومي من نسيج محبوك ناعم، خفيف جداً وسهل الارتداء.",
+   "images": [
+    "assets/img/shoes/knit-black.svg",
+    "assets/img/shoes/knit-navy.svg"
+   ],
+   "sizes": [
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "colors": [
+    {
+     "name": "أسود",
+     "hex": "#111111"
+    },
+    {
+     "name": "كحلي",
+     "hex": "#1e3a8a"
+    }
+   ],
+   "stock": 25,
+   "featured": false,
+   "isNew": true,
+   "active": true,
+   "createdAt": 1764460800000
+  }
+ ],
+ "coupons": [
+  {
+   "code": "RUN30",
+   "type": "percent",
+   "value": 30,
+   "active": true
+  },
+  {
+   "code": "WELCOME",
+   "type": "fixed",
+   "value": 200,
+   "active": true
+  }
+ ]
+}
