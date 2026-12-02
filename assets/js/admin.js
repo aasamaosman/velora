@@ -1302,6 +1302,10 @@ IBAN: ${ps.iban || '—'}
         </div>
         <div class="meter" style="margin-top:18px"><i style="width:${Math.min(100, usage.used / usage.max * 100)}%"></i></div>
         <small class="muted">مساحة المتصفح المستخدمة: ${(usage.used / 1024 / 1024).toFixed(2)} MB من ~5 MB</small>`)}
+      ${card('استيراد بيانات الموردين', 'lock', `
+        <p class="muted" style="margin-bottom:14px;font-size:14px">إذا جهّزتُ لك ملف <b dir="ltr">velora-suppliers.json</b> (روابط الموردين وأسعار الشراء)، اختره هنا فتُضاف كل الروابط إلى منتجاتك دفعة واحدة. البيانات تُحفظ في مستودعك الخاص ولا تظهر في الموقع.</p>
+        <button class="btn btn--gold" id="importSup">${I.upload} اختر ملف بيانات الموردين</button>
+        <p class="muted" style="font-size:13px;margin-top:10px">${Object.keys(PV.data.products).filter(id => PV.data.products[id].supplierUrl).length} منتج لديه رابط مورد حالياً من أصل ${D.products.length}.</p>`)}
       ${card('منطقة الخطر', 'alert', `
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn btn--danger" id="clearOrders">${I.trash} حذف جميع الطلبات</button>
@@ -1318,6 +1322,7 @@ IBAN: ${ps.iban || '—'}
         const f = inp.files[0]; if (!f) return;
         try {
           const j = JSON.parse(await f.text());
+          if (j.type === 'velora-suppliers') { await importSuppliers(j); return; }
           const data = j.type === 'velora-backup' ? j.data : j;
           if (!data.settings || !Array.isArray(data.products)) throw new Error();
           if (!(await ask('سيتم استبدال بيانات المتجر الحالية بالبيانات المستوردة. متابعة؟', 'استيراد', false))) return;
@@ -1328,6 +1333,7 @@ IBAN: ${ps.iban || '—'}
       };
       inp.click();
     };
+    $('#importSup').onclick = () => $('#importBtn').click();
     $('#clearOrders').onclick = async () => { if (await ask('حذف جميع الطلبات نهائياً؟', 'حذف الكل')) { await OS().clear(); renderNav(); toast('تم حذف الطلبات'); } };
     $('#resetAll').onclick = async () => {
       if (!(await ask('سيتم حذف كل تعديلاتك (المنتجات، الصور، النصوص) وإعادة المتجر لحالته الافتراضية. هل أنت متأكد؟', 'إعادة الضبط'))) return;
@@ -1337,6 +1343,22 @@ IBAN: ${ps.iban || '—'}
     };
   }
 
+  // استيراد روابط الموردين وأسعار الشراء من ملف خاص
+  async function importSuppliers(j) {
+    const ok = (u) => !u || /^https?:\/\//i.test(u);
+    let n = 0, skipped = 0;
+    Object.entries(j.products || {}).forEach(([id, x]) => {
+      if (!D.products.some(p => p.id === id) || !x || !ok(x.supplierUrl)) { skipped++; return; }
+      PV.data.products[id] = Object.assign({}, PV.get(id), {
+        supplierUrl: String(x.supplierUrl || ''), cost: x.cost === '' || x.cost == null ? '' : Number(x.cost),
+        extraCost: Number(x.extraCost) || 0, margin: Number(x.margin) || 0, checkedAt: String(x.checkedAt || ''),
+        supplierNotes: String(x.supplierNotes || '').slice(0, 500), autoPrice: false });
+      n++;
+    });
+    await PV.save();
+    toast(`تم استيراد بيانات ${n} منتج ✓${skipped ? ` (تخطّي ${skipped})` : ''}`);
+    nav(current, true);
+  }
   function ghCardHTML() {
     const c = GH.cfg(), on = GH.ready();
     const steps = `<ol>
