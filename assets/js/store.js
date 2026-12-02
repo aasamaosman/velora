@@ -75,7 +75,8 @@
     $('#heroBtn2').hidden = !h.heroBtn2;
     $('#heroWord').textContent = s.storeName;
     setImg($('#heroImage'), h.heroImage);
-    $('#heroImage').classList.toggle('is-photo', !/\.svg(\?|$)/i.test(h.heroImage || ''));
+    // صورة مفرّغة (svg/png أو اسمها فيه cutout) تطفو فوق الدائرة الذهبية، والصورة العادية تظهر داخل إطار
+    $('#heroImage').classList.toggle('is-photo', !/(\.svg|\.png|cutout[^/]*)(\?|$)/i.test(h.heroImage || ''));
     $('#heroStats').innerHTML = (h.stats || []).filter(x => x.value).map(x => `<div><strong>${esc(x.value)}</strong><span>${esc(x.label)}</span></div>`).join('');
 
     const words = (h.marquee || '').split('•').map(w => w.trim()).filter(Boolean);

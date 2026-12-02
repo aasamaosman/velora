@@ -1134,7 +1134,7 @@ IBAN: ${ps.iban || '—'}
         ${F.area('home.heroSubtitle', 'النص الوصفي', h.heroSubtitle, { rows: 2 })}
         ${F.text('home.heroBtn2', 'نص الزر الثانوي', h.heroBtn2, { hint: 'اتركه فارغاً لإخفائه' })}
         <div></div>
-        ${F.img('home.heroImage', 'صورة الواجهة', h.heroImage, { hint: 'يُفضّل صورة مربعة لحذاء بخلفية بسيطة' })}
+        ${F.img('home.heroImage', 'صورة الواجهة', h.heroImage, { alpha: true, hint: 'أفضل نتيجة: صورة PNG مفرّغة (بدون خلفية) فتطفو فوق الدائرة الذهبية. الصورة العادية تظهر داخل إطار ذهبي.' })}
       </div>`, '', 'أول ما يراه الزائر عند فتح المتجر')}
 
       ${card('الأرقام تحت الواجهة', 'star', `<div class="rows">${(h.stats || []).map((s, i) => `<div class="rowi rowi--stat">

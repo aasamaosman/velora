@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1796300700000,
+ "updatedAt": 1796300800000,
  "settings": {
   "storeName": "VELORA",
   "storeNameAr": "فيلورا",
@@ -37,7 +37,7 @@
   "heroSubtitle": "أحذية رياضية وعصرية تجمع بين الراحة والأداء والإطلالة الراقية. من صالة التدريب إلى شوارع المدينة، فيلورا ترافق كل خطوة.",
   "heroBtn": "تسوّق الآن",
   "heroBtn2": "استكشف الأقسام",
-  "heroImage": "assets/uploads/hero-1.webp",
+  "heroImage": "assets/uploads/hero-cutout.webp",
   "stats": [
    {
     "value": "20",
