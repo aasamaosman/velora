@@ -47,6 +47,7 @@
     bolt: `<svg viewBox="0 0 24 24" ${a}><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>`,
     heart: `<svg viewBox="0 0 24 24" ${a}><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
     gift: `<svg viewBox="0 0 24 24" ${a}><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 3a2.5 2.5 0 0 0 0 5M12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>`,
+    chart: `<svg viewBox="0 0 24 24" ${a}><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>`,
     lock: `<svg viewBox="0 0 24 24" ${a}><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`
   };
   I.list = ['truck', 'shield', 'refresh', 'chat', 'star', 'tag', 'box', 'bolt', 'heart', 'gift', 'clock', 'phone', 'money', 'check'];

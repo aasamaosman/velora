@@ -152,9 +152,11 @@
   }
 
   /* ---------------- products ---------------- */
+  // رابط صفحة المنتج المستقلة (لمحركات البحث) — غير متاح داخل نسخة Claude
+  const pageLink = (p) => (!V.LINKS.cloud && window.VeloraPages) ? VeloraPages.productPath(p) : '';
   function cardHTML(p, i) {
     const sale = p.oldPrice > p.price;
-    const out = Number(p.stock) <= 0;
+    const out = V.isOut(p);
     const imgs = p.images && p.images.length ? p.images : [''];
     return `<article class="card" data-id="${esc(p.id)}" style="animation-delay:${Math.min(i, 8) * 50}ms">
       <div class="card__media">
@@ -169,7 +171,7 @@
       </div>
       <div class="card__body">
         <span class="card__cat">${esc(catName(p.category))}</span>
-        <h3 class="card__name">${esc(p.name)}</h3>
+        <h3 class="card__name">${pageLink(p) ? `<a href="${esc(pageLink(p))}">${esc(p.name)}</a>` : esc(p.name)}</h3>
         <div class="card__foot">
           <div class="price">${money(p.price)}${sale ? `<del>${money(p.oldPrice)}</del>` : ''}</div>
           <div class="swatches">${(p.colors || []).slice(0, 4).map(c => `<i style="background:${esc(c.hex)}"></i>`).join('')}</div>
@@ -199,6 +201,7 @@
     $('#emptyState').hidden = list.length > 0;
     $$('#productsGrid .card').forEach(card => {
       card.onclick = (e) => {
+        if (e.target.closest('a')) e.preventDefault();
         const id = card.dataset.id;
         if (e.target.closest('[data-quick]')) {
           e.stopPropagation();
@@ -220,7 +223,7 @@
     const p = findP(id); if (!p) return;
     const imgs = p.images && p.images.length ? p.images : [''];
     const sale = p.oldPrice > p.price;
-    const out = Number(p.stock) <= 0;
+    const out = V.isOut(p);
     let st = { img: 0, size: (p.sizes || []).length === 1 ? p.sizes[0] : '', color: (p.colors[0] || {}).name || '', qty: 1 };
 
     $('#productBody').innerHTML = `
@@ -230,7 +233,7 @@
           ${imgs.length > 1 ? `<div class="pd__thumbs">${imgs.map((src, i) => `<button data-i="${i}" class="${i === 0 ? 'is-active' : ''}">${imgTag(src, '')}</button>`).join('')}</div>` : ''}
         </div>
         <div class="pd__info">
-          <span class="card__cat">${esc(catName(p.category))}</span>
+          <span class="card__cat">${esc(catName(p.category))}${p.code ? ` · <span dir="ltr">${esc(p.code)}</span>` : ''}</span>
           <h2 class="pd__name">${esc(p.name)}</h2>
           <div class="pd__price">${money(p.price)} ${sale ? `<del>${money(p.oldPrice)}</del><span class="save">وفّر ${money(p.oldPrice - p.price)}</span>` : ''}</div>
           ${p.description ? `<p class="pd__desc">${esc(p.description)}</p>` : ''}
@@ -369,13 +372,23 @@
       ${totalsHTML(c)}`;
     open('#checkoutOverlay');
   }
+  // رابط داخلي للمتجر: يفتح الطلب في لوحة التحكم (لا يعرض أي بيانات للمورد بدون تسجيل الدخول)
+  function adminLink(orderNo, f, c) {
+    if (V.LINKS.cloud) return '';
+    const o = { id: orderNo, t: Date.now(), c: [f.name, f.phone, f.city, f.district || '', f.address, f.notes || ''],
+      i: c.lines.map(l => [l.pid, l.p.code || '', l.p.name, l.size || '', l.color || '', l.qty, l.p.price]),
+      s: [c.subtotal, c.discount, c.shipping, c.total, appliedCoupon ? appliedCoupon.code : ''] };
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const url = new URL('admin.html', location.href).href.split('#')[0];
+    return `\n\n🔒 للمتجر فقط:\n${url}#order=${b64}`;
+  }
   $('#checkoutForm').onsubmit = (e) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
     const c = calc();
     const orderNo = 'VL-' + Date.now().toString().slice(-6);
     const lines = c.lines.map((i, n) =>
-      `${n + 1}) ${i.p.name}\n   ${[i.color && 'اللون: ' + i.color, i.size && 'المقاس: ' + i.size].filter(Boolean).join(' | ')}\n   الكمية: ${i.qty} × ${money(i.p.price)} = ${money(i.p.price * i.qty)}`).join('\n');
+      `${n + 1}) ${i.p.name}${i.p.code ? ' [' + i.p.code + ']' : ''}\n   ${[i.color && 'اللون: ' + i.color, i.size && 'المقاس: ' + i.size].filter(Boolean).join(' | ')}\n   الكمية: ${i.qty} × ${money(i.p.price)} = ${money(i.p.price * i.qty)}`).join('\n');
     const msg =
 `🛍️ *طلب جديد من متجر ${S().storeNameAr}*
 رقم الطلب: ${orderNo}
@@ -393,7 +406,7 @@ ${lines}
 المجموع الفرعي: ${money(c.subtotal)}${c.discount ? `\nالخصم (${appliedCoupon.code}): -${money(c.discount)}` : ''}
 الشحن: ${c.shipping ? money(c.shipping) : 'مجاني'}
 *الإجمالي: ${money(c.total)}*
-طريقة الدفع: عند الاستلام`;
+طريقة الدفع: تحويل بنكي بعد تأكيد توفر المقاس${adminLink(orderNo, f, c)}`;
 
     const order = {
       id: orderNo, date: Date.now(), status: 'new',
@@ -411,7 +424,7 @@ ${lines}
     done.innerHTML = `<div class="done">
       <div class="done__icon">${I.check}</div>
       <h3>تم تجهيز طلبك رقم <span dir="ltr">${esc(orderNo)}</span></h3>
-      <p class="muted">الخطوة الأخيرة: اضغط الزر لإرسال تفاصيل الطلب إلى المتجر عبر واتساب، وسيتواصل معك فريقنا لتأكيده.</p>
+      <p class="muted">الخطوة الأخيرة: اضغط الزر لإرسال الطلب إلى المتجر عبر واتساب. سنتحقق من توفر مقاسك، ثم نرسل لك المبلغ وتفاصيل التحويل البنكي.</p>
       <a class="btn btn--wa btn--block" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${I.whatsapp} أرسل الطلب عبر واتساب</a>
       <button class="btn btn--outline btn--block" type="button" data-close>متابعة التسوق</button></div>`;
   };
@@ -483,7 +496,17 @@ ${lines}
     const desc = document.querySelector('meta[name="description"]');
     if (desc && s.seoDescription) desc.setAttribute('content', s.seoDescription);
   }
-  function renderAll() { renderStatic(); renderSEO(); renderCats(); renderChips(); renderProducts(); updateCount(); }
+  // عدّاد الزوار (Google Analytics) — يُفعّل فقط إن أضاف صاحب المتجر المعرّف من لوحة التحكم
+  let gaOn = false;
+  function loadGA() {
+    const id = String(S().gaId || '');
+    if (gaOn || V.LINKS.cloud || !/^G-[A-Z0-9]{4,20}$/.test(id)) return;
+    gaOn = true;
+    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(sc);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', id);
+  }
+  function renderAll() { loadGA(); renderStatic(); renderSEO(); renderCats(); renderChips(); renderProducts(); updateCount(); }
   renderAll();
 
   // فتح منتج من رابط مباشر #p=id

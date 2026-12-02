@@ -2,9 +2,56 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://aasamaosman.github.io/velora/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-02</lastmod>
     <priority>1.0</priority>
     <image:image><image:loc>https://aasamaosman.github.io/velora/assets/img/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-101.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://aasamaosman.github.io/velora/assets/img/shoes/pulse-red.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-102.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://aasamaosman.github.io/velora/assets/img/shoes/street-white.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-103.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://aasamaosman.github.io/velora/assets/img/shoes/force-trainer.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-104.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://aasamaosman.github.io/velora/assets/img/shoes/neon-sprint.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-105.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://aasamaosman.github.io/velora/assets/img/shoes/classic-white.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-106.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://aasamaosman.github.io/velora/assets/img/shoes/urban-gold.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-107.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://aasamaosman.github.io/velora/assets/img/shoes/trail-blue.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-108.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://aasamaosman.github.io/velora/assets/img/shoes/knit-black.svg</image:loc></image:image>
   </url>
 </urlset>

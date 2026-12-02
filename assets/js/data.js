@@ -29,8 +29,8 @@
       primary: '#c29a52',
       dark: '#121110',
       cream: '#f8f1e8',
-      shippingFee: 150,
-      freeShippingOver: 3000,
+      shippingFee: 0,
+      freeShippingOver: 0,
       phone: '+90 500 000 00 00',
       email: 'info@velora.store',
       address: 'إسطنبول، تركيا',
@@ -40,7 +40,7 @@
       facebook: '',
       x: '',
       announcementOn: true,
-      announcement: 'شحن مجاني لجميع الطلبات فوق 3000 ₺ — توصيل لكل المدن التركية',
+      announcement: 'شحن مجاني لكل المدن التركية — الدفع بالتحويل البنكي بعد تأكيد توفر المقاس',
       footerText: 'فيلورا متجر متخصص في الأحذية الرياضية والعصرية، نختار لك كل زوج بعناية ليمنحك الراحة والأداء والأناقة في كل خطوة.',
       seoTitle: 'فيلورا VELORA | متجر أحذية رياضية وسنيكرز في تركيا',
       seoDescription: 'تسوّق أحذية رياضية وسنيكرز وأحذية جري وكاجوال من فيلورا. أسعار بالليرة التركية، توصيل لكل المدن التركية، استبدال سهل، والطلب مباشرة عبر واتساب.',
@@ -69,8 +69,8 @@
       promoBtn: 'اغتنم العرض',
       promoImage: IMG('promo'),
       features: [
-        { icon: 'truck', title: 'شحن سريع', text: 'توصيل لجميع المدن التركية خلال 1-3 أيام عمل' },
-        { icon: 'shield', title: 'جودة مضمونة', text: 'خامات مختارة وتشطيب متقن في كل زوج' },
+        { icon: 'truck', title: 'شحن مجاني', text: 'توصيل مجاني لجميع المدن التركية' },
+        { icon: 'shield', title: 'نؤكد قبل الدفع', text: 'نتحقق من توفر مقاسك أولاً، ثم ترسل التحويل البنكي' },
         { icon: 'refresh', title: 'استبدال سهل', text: 'استبدال المقاس مجاناً خلال 14 يوماً' },
         { icon: 'chat', title: 'دعم مباشر', text: 'فريقنا متاح عبر واتساب للإجابة على استفساراتك' }
       ],
@@ -117,7 +117,7 @@
 
   function p(id, name, category, price, oldPrice, imgs, colors, featured, isNew, description) {
     return {
-      id, name, category, price, oldPrice, description,
+      id, code: 'VL-' + (100 + Number(id.slice(1))), name, nameTr: '', descriptionTr: '', alt: '', available: true, category, price, oldPrice, description,
       images: imgs.map(IMG),
       sizes: SIZES.slice(2, 9),
       colors: colors.map(([n, h]) => ({ name: n, hex: h })),
@@ -319,7 +319,17 @@
     return (0.299 * r + 0.587 * g + 0.114 * b) > 140 ? '#121110' : '#ffffff';
   }
 
+  // نسخة البيانات العامة التي تُنشر على الموقع: بدون أي معلومة حساسة
+  function publicData(data) {
+    const d = clone(data);
+    delete d.settings.adminPassHash;
+    (d.products || []).forEach(pr => { delete pr.supplierUrl; delete pr.cost; delete pr.extraCost; delete pr.margin; delete pr.supplierNotes; delete pr.checkedAt; });
+    return d;
+  }
+  const isOut = (pr) => pr.available === false || Number(pr.stock) <= 0;
+
   window.Velora = {
+    publicData, isOut,
     KEY, LINKS, DEFAULTS: clone(DEFAULTS), SIZES, Cloud, initCloud, watchStore, load, save, storageUsage,
     storeImage, Orders, getCart, saveCart, download, money, esc, uid, clone, merge, safeUrl,
     FALLBACK_IMG, applyTheme, ls

@@ -11,9 +11,11 @@
   const DEFAULT_PASS = 'velora2026';
   const SESSION = 'velora_admin_session';
   const STATUS = {
-    new: ['جديد', 'tag--info'], confirmed: ['مؤكد', 'tag--gold'], shipped: ['تم الشحن', 'tag--warn'],
+    new: ['جديد', 'tag--info'], verified: ['تم التحقق من التوفر', 'tag--gold'], paid: ['تم الدفع', 'tag--gold'],
+    supplier: ['أُرسل للمورد', 'tag--warn'], shipped: ['تم الشحن', 'tag--warn'],
     delivered: ['تم التسليم', 'tag--ok'], cancelled: ['ملغي', 'tag--danger']
   };
+  const st = (k) => STATUS[k] || (k === 'confirmed' ? STATUS.verified : STATUS.new);
   const ALL_SIZES = ['35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47'];
   const FEATURE_ICONS = { truck: 'شاحنة', shield: 'درع', refresh: 'استبدال', chat: 'محادثة', star: 'نجمة', tag: 'خصم', box: 'صندوق', bolt: 'سرعة', heart: 'قلب', gift: 'هدية', clock: 'ساعة', phone: 'هاتف', money: 'دفع', check: 'صح' };
 
@@ -46,9 +48,9 @@
   const GH = {
     cfg() { return Object.assign({ owner: 'aasamaosman', repo: 'velora', branch: 'main', token: '' }, V.ls.get('velora_gh') || {}); },
     ready() { const c = this.cfg(); return !!(c.token && c.owner && c.repo); },
-    async api(path, opts = {}) {
+    async api(path, opts = {}, repo) {
       const c = this.cfg();
-      const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}${path ? '/' + path : ''}`, {
+      const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(repo || c.repo)}${path ? '/' + path : ''}`, {
         ...opts, cache: 'no-store',
         headers: { Authorization: `Bearer ${c.token}`, Accept: 'application/vnd.github+json', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }
       });
@@ -60,6 +62,25 @@
       let sha;
       try { sha = (await this.api(`contents/${path}?ref=${encodeURIComponent(br)}`)).sha; } catch (e) { if (e.status !== 404) throw e; }
       return this.api(`contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content: b64, branch: br, ...(sha ? { sha } : {}) }) });
+    },
+    // نشر عدة ملفات في تحديث واحد (البيانات + صفحات المنتجات + خريطة الموقع)
+    async commit(files, message, removePrefix) {
+      const br = this.cfg().branch || 'main';
+      const ref = await this.api(`git/ref/heads/${br}`);
+      const base = ref.object.sha;
+      const baseCommit = await this.api(`git/commits/${base}`);
+      const entries = files.map(f => ({ path: f.path, mode: '100644', type: 'blob', content: f.content }));
+      if (removePrefix) {
+        // حذف صفحات المنتجات التي لم تعد موجودة
+        try {
+          const old = await this.api(`contents/${removePrefix}?ref=${encodeURIComponent(br)}`);
+          const keep = new Set(files.map(f => f.path));
+          (Array.isArray(old) ? old : []).forEach(o => { if (o.type === 'file' && !keep.has(o.path)) entries.push({ path: o.path, mode: '100644', type: 'blob', sha: null }); });
+        } catch (e) { if (e.status !== 404) throw e; }
+      }
+      const tree = await this.api('git/trees', { method: 'POST', body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree: entries }) });
+      const commit = await this.api('git/commits', { method: 'POST', body: JSON.stringify({ message, tree: tree.sha, parents: [base] }) });
+      await this.api(`git/refs/heads/${br}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
     },
     q: Promise.resolve(),
     run(fn) { this.q = this.q.catch(() => {}).then(fn); return this.q; },
@@ -90,14 +111,90 @@
     return new Promise((resolve) => {
       pubTimer = setTimeout(async () => {
         try {
-          const json = JSON.stringify(D, null, 1);
-          await GH.run(() => GH.put('data.json', btoa(unescape(encodeURIComponent(json))), 'تحديث المتجر من لوحة التحكم'));
+          await GH.run(() => GH.commit(siteFiles(), 'تحديث المتجر من لوحة التحكم', 'p'));
           V.ls.set('velora_published_at', D.updatedAt);
           setPub('ok'); resolve(true);
         } catch (e) { setPub('err', ghError(e)); toast('تم الحفظ على جهازك، لكن فشل النشر على الموقع: ' + ghError(e), true); resolve(false); }
       }, 1200);
     });
   }
+  // ملفات الموقع العامة: البيانات (بدون أي معلومة خاصة) + صفحة لكل منتج + خريطة الموقع
+  function siteFiles() {
+    const pub = V.publicData(D);
+    const base = new URL('./', location.href).href;
+    const files = [{ path: 'data.json', content: JSON.stringify(pub, null, 1) }, { path: 'sitemap.xml', content: VeloraPages.sitemap(pub, base) }];
+    pub.products.filter(x => x.active !== false).forEach(x => files.push({ path: VeloraPages.productPath(x), content: VeloraPages.productPage(x, pub, base) }));
+    return files;
+  }
+
+  /* ---------- البيانات الخاصة: روابط الموردين، أسعار الشراء، الطلبات ----------
+     تُحفظ في مستودع GitHub خاص (velora-private) ولا تدخل أبداً في ملفات الموقع العامة */
+  const PRIV_KEY = 'velora_private_v1';
+  const PRIV_DEFAULT = { products: {}, orders: [], settings: { defaultMargin: 200, defaultExtra: 0, iban: '', bankName: '', accountHolder: '' }, adminPassHash: '', updatedAt: 0 };
+  const PV = {
+    data: V.merge(V.clone(PRIV_DEFAULT), V.ls.get(PRIV_KEY) || {}),
+    sha: null, synced: false,
+    repo() { return GH.cfg().privateRepo || 'velora-private'; },
+    on() { return GH.ready() && GH.cfg().privateOn === true; },
+    get(id) { return this.data.products[id] || {}; },
+    decode(r) { return JSON.parse(decodeURIComponent(escape(atob(String(r.content).replace(/\n/g, ''))))); },
+    async pull() {
+      if (!this.on()) return;
+      try {
+        const r = await GH.api('contents/private.json', {}, this.repo());
+        this.sha = r.sha;
+        const remote = this.decode(r);
+        if ((remote.updatedAt || 0) >= (this.data.updatedAt || 0)) this.data = V.merge(V.clone(PRIV_DEFAULT), remote);
+        else await this.push();
+        V.ls.set(PRIV_KEY, this.data); this.synced = true;
+      } catch (e) {
+        if (e.status === 404 && (await GH.api('', {}, this.repo()).then(() => true, () => false))) { this.sha = null; await this.push(); this.synced = true; }
+        else throw e;
+      }
+    },
+    save() {
+      this.data.updatedAt = Date.now();
+      V.ls.set(PRIV_KEY, this.data);
+      if (!this.on()) return Promise.resolve(true);
+      return this.push().then(() => true, (e) => { toast('حُفظ على جهازك، لكن فشل حفظ البيانات الخاصة في GitHub: ' + ghError(e), true); return false; });
+    },
+    push() {
+      return GH.run(async () => {
+        const body = { message: 'تحديث البيانات الخاصة', content: btoa(unescape(encodeURIComponent(JSON.stringify(this.data)))) };
+        const put = () => GH.api('contents/private.json', { method: 'PUT', body: JSON.stringify({ ...body, ...(this.sha ? { sha: this.sha } : {}) }) }, this.repo());
+        let r;
+        try { r = await put(); }
+        catch (e) {
+          if (e.status !== 409 && e.status !== 422) throw e;
+          const cur = await GH.api('contents/private.json', {}, this.repo()).catch(() => null);
+          this.sha = cur ? cur.sha : null; r = await put();
+        }
+        this.sha = r.content.sha;
+      });
+    }
+  };
+  // الطلبات: في وضع Claude السحابي من قاعدة البيانات، وإلا من البيانات الخاصة
+  const PO = {
+    all() { return PV.data.orders; },
+    async add(o) { if (PV.data.orders.some(x => x.id === o.id)) return false; PV.data.orders.unshift(o); await PV.save(); return true; },
+    async update(id, fn) { const o = PV.data.orders.find(x => x.id === id); if (o) { fn(o); o.updatedAt = Date.now(); await PV.save(); } },
+    async remove(id) { PV.data.orders = PV.data.orders.filter(x => x.id !== id); await PV.save(); },
+    async clear() { PV.data.orders = []; await PV.save(); }
+  };
+  const OS = () => (V.Cloud.db ? V.Orders : PO);
+  // تكلفة المنتج وربحه من البيانات الخاصة
+  function costOf(pid) { const x = PV.get(pid); return x.cost != null && x.cost !== '' ? Number(x.cost) + Number(x.extraCost || 0) : null; }
+  function itemCost(i) { return i.cost != null ? Number(i.cost) : costOf(i.pid); }
+  function orderProfit(o) {
+    let known = true;
+    const cost = o.items.reduce((sum, i) => { const c = itemCost(i); if (c == null) known = false; return sum + (c || 0) * i.qty; }, 0);
+    return { cost, profit: (o.subtotal - (o.discount || 0)) - cost, known };
+  }
+  function nextCode() {
+    const n = D.products.map(x => parseInt(String(x.code || '').replace(/\D/g, ''), 10)).filter(x => !isNaN(x));
+    return 'VL-' + ((n.length ? Math.max(...n) : 100) + 1);
+  }
+
   // حفظ الصور: السحابة (Artifact) ← GitHub ← داخل البيانات
   async function storeImg(dataUrl) {
     if (V.Cloud.assets) return V.storeImage(dataUrl);
@@ -246,11 +343,12 @@
       return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
     } catch (e) { let h = 5381; for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return 'h' + h; }
   }
-  async function checkPass(p) { return D.settings.adminPassHash ? (await hash(p)) === D.settings.adminPassHash : p === DEFAULT_PASS; }
+  const passHash = () => PV.data.adminPassHash || D.settings.adminPassHash || '';
+  async function checkPass(p) { return passHash() ? (await hash(p)) === passHash() : p === DEFAULT_PASS; }
 
   function showLogin() {
     $('#app').hidden = true; $('#login').hidden = false;
-    $('#loginHint').innerHTML = (D.settings.adminPassHash ? '' : `كلمة المرور الافتراضية: <b dir="ltr">${DEFAULT_PASS}</b> — غيّرها من الإعدادات`)
+    $('#loginHint').innerHTML = (passHash() ? '' : `كلمة المرور الافتراضية: <b dir="ltr">${DEFAULT_PASS}</b> — غيّرها من الإعدادات`)
       + (V.Cloud.db && !V.Cloud.canEdit ? '<br><span style="color:var(--danger)">ملاحظة: حسابك لا يملك صلاحية التعديل — يمكنك التصفح فقط ولن تُحفظ التغييرات.</span>' : '');
     setTimeout(() => $('#loginPass').focus(), 50);
   }
@@ -267,7 +365,8 @@
   /* ======================= التنقل ======================= */
   const VIEWS = {
     dashboard: { title: 'نظرة عامة', sub: 'ملخص أداء متجرك', icon: 'grid', grp: 'المتجر', render: viewDashboard },
-    orders: { title: 'الطلبات', sub: 'الطلبات المسجّلة من المتجر', icon: 'receipt', grp: 'المتجر', render: viewOrders },
+    orders: { title: 'الطلبات', sub: 'من واتساب إلى المورد إلى الزبون', icon: 'receipt', grp: 'المتجر', render: viewOrders },
+    analytics: { title: 'التحليلات', sub: 'المبيعات والأرباح وأداء المنتجات', icon: 'chart', grp: 'المتجر', render: viewAnalytics },
     products: { title: 'المنتجات', sub: 'إضافة وتعديل الأحذية والأسعار والصور', icon: 'box', grp: 'المتجر', render: viewProducts },
     categories: { title: 'الأقسام', sub: 'تنظيم المنتجات في أقسام', icon: 'layout', grp: 'المتجر', render: viewCategories },
     coupons: { title: 'أكواد الخصم', sub: 'إنشاء كوبونات للعملاء', icon: 'tag', grp: 'المتجر', render: viewCoupons },
@@ -278,7 +377,7 @@
   let current = 'dashboard', dirty = false;
 
   function renderNav() {
-    const newOrders = V.Orders.all().filter(o => o.status === 'new').length;
+    const newOrders = OS().all().filter(o => o.status === 'new').length;
     let html = '', grp = '';
     for (const [k, v] of Object.entries(VIEWS)) {
       if (v.grp !== grp) { grp = v.grp; html += `<div class="grp">${grp}</div>`; }
@@ -331,39 +430,40 @@
 
   /* ======================= لوحة المعلومات ======================= */
   function viewDashboard(root) {
-    const orders = V.Orders.all();
+    const orders = OS().all();
     const valid = orders.filter(o => o.status !== 'cancelled');
     const revenue = valid.reduce((s, o) => s + (o.total || 0), 0);
     const prods = D.products;
-    const low = prods.filter(p => Number(p.stock) <= 5).sort((a, b) => a.stock - b.stock);
+    const low = prods.filter(p => V.isOut(p) || !PV.get(p.id).supplierUrl);
     const usage = V.storageUsage(); const pct = Math.min(100, usage.used / usage.max * 100);
     actions(`<a href="${V.LINKS.store}" ${STORE_T} class="btn btn--light">${I.eye} معاينة المتجر</a><a href="#" class="btn btn--gold" data-new-product>${I.plus} منتج جديد</a>`);
 
     root.innerHTML = `<div class="stack">
-      ${!D.settings.adminPassHash ? `<div class="notice">${I.alert}<div><strong>تنبيه أمني:</strong> أنت تستخدم كلمة المرور الافتراضية. <a href="#" data-go="settings" style="text-decoration:underline">غيّرها الآن من الإعدادات</a>.</div></div>` : ''}
+      ${!passHash() ? `<div class="notice">${I.alert}<div><strong>تنبيه أمني:</strong> أنت تستخدم كلمة المرور الافتراضية. <a href="#" data-go="settings" style="text-decoration:underline">غيّرها الآن من الإعدادات</a>.</div></div>` : ''}
       ${!D.settings.whatsapp || D.settings.whatsapp === '905000000000' ? `<div class="notice">${I.whatsapp}<div><strong>أضف رقم واتساب المتجر</strong> حتى تصلك الطلبات. <a href="#" data-go="settings" style="text-decoration:underline">اذهب للإعدادات</a>.</div></div>` : ''}
+      ${!V.Cloud.db && GH.ready() && !PV.on() ? `<div class="notice">${I.lock}<div><strong>روابط الموردين والطلبات محفوظة على هذا الجهاز فقط.</strong> أنشئ المستودع الخاص velora-private واربطه لتُحفظ بأمان وتظهر على كل أجهزتك. <a href="#" data-go="backup" style="text-decoration:underline">اربطه الآن</a>.</div></div>` : ''}
       ${!V.Cloud.db && !GH.ready() ? `<div class="notice notice--info">${I.upload}<div><strong>تعديلاتك الآن تُحفظ على هذا الجهاز فقط.</strong> اربط لوحة التحكم بموقعك مرة واحدة لتُنشر التعديلات للزوار تلقائياً. <a href="#" data-go="backup" style="text-decoration:underline">اربطها الآن</a>.</div></div>` : ''}
       <div class="stats">
-        ${stat('money', money(revenue), 'إجمالي المبيعات المسجلة')}
-        ${stat('receipt', orders.length, `طلب (${orders.filter(o => o.status === 'new').length} جديد)`)}
-        ${stat('box', `${prods.filter(p => p.active !== false).length} / ${prods.length}`, 'منتج نشط')}
-        ${stat('alert', low.length, 'منتج مخزونه منخفض')}
+        ${stat('money', money(revenue), 'إجمالي المبيعات')}
+        ${stat('chart', money(valid.reduce((t, o) => { const pf = orderProfit(o); return t + (pf.known ? pf.profit : 0); }, 0)), 'صافي الربح')}
+        ${stat('receipt', orders.filter(o => o.status === 'new').length, `طلب جديد بانتظارك (من ${orders.length})`)}
+        ${stat('box', `${prods.filter(p => p.active !== false).length} / ${prods.length}`, 'منتج ظاهر في المتجر')}
       </div>
       <div class="cols">
         <div class="stack">
           <section class="card"><div class="card__head"><h3>${I.receipt} أحدث الطلبات</h3><a href="#" data-go="orders" class="btn btn--light btn--sm">عرض الكل</a></div>
             ${orders.length ? `<div class="list-mini">${orders.slice(0, 6).map(o => `<div>
               <div class="grow"><strong>${esc(o.customer.name)} <span class="muted" style="font-weight:500">· ${esc(o.customer.city)}</span></strong><small class="muted">${esc(o.id)} · ${fmtDate(o.date)}</small></div>
-              <span class="tag ${STATUS[o.status][1]}">${STATUS[o.status][0]}</span><strong>${money(o.total)}</strong></div>`).join('')}</div>`
+              <span class="tag ${st(o.status)[1]}">${st(o.status)[0]}</span><strong>${money(o.total)}</strong></div>`).join('')}</div>`
               : `<div class="empty">${I.receipt}<p>لا توجد طلبات بعد. عندما يطلب عميل ستظهر هنا.</p></div>`}
           </section>
-          <section class="card"><div class="card__head"><h3>${I.alert} تنبيهات المخزون</h3></div>
+          <section class="card"><div class="card__head"><h3>${I.alert} منتجات تحتاج انتباهك</h3></div>
             ${low.length ? `<div class="list-mini">${low.slice(0, 6).map(p => `<div>
               <img class="thumb" src="${imgSrc((p.images || [])[0])}" ${IMG_ERR} alt="">
               <div class="grow"><strong class="pname">${esc(p.name)}</strong><small class="muted">${esc(catName(p.category))}</small></div>
-              <span class="tag ${p.stock <= 0 ? 'tag--danger' : 'tag--warn'}">${p.stock <= 0 ? 'نفد' : 'متبقي ' + p.stock}</span>
+              <span class="tag ${V.isOut(p) ? 'tag--danger' : 'tag--warn'}">${V.isOut(p) ? 'غير متوفر' : 'بدون رابط مورد'}</span>
               <button class="icon-btn" data-edit="${esc(p.id)}">${I.edit}</button></div>`).join('')}</div>`
-              : `<div class="empty">${I.check}<p>المخزون بحالة جيدة</p></div>`}
+              : `<div class="empty">${I.check}<p>كل المنتجات متوفرة ولها رابط مورد</p></div>`}
           </section>
         </div>
         <div class="stack">
@@ -389,13 +489,89 @@
   }
   const stat = (icon, val, label) => `<div class="card stat"><div class="stat__icon">${I[icon]}</div><div><strong>${val}</strong><span>${label}</span></div></div>`;
 
+  /* ======================= التحليلات ======================= */
+  let aRange = 30;
+  function viewAnalytics(root) {
+    const now = Date.now(), DAY = 864e5;
+    const all = OS().all();
+    const inRange = all.filter(o => aRange === 0 || o.date >= now - aRange * DAY);
+    const valid = inRange.filter(o => o.status !== 'cancelled');
+    const sales = valid.reduce((t, o) => t + (o.subtotal - (o.discount || 0)), 0);
+    let profit = 0, profitKnown = 0;
+    valid.forEach(o => { const pf = orderProfit(o); if (pf.known) { profit += pf.profit; profitKnown++; } });
+    const done = inRange.filter(o => o.status === 'delivered').length, canc = inRange.filter(o => o.status === 'cancelled').length;
+    const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+
+    // سلسلة زمنية: يومية حتى 31 يوماً، أسبوعية بعدها
+    const span = aRange || Math.max(30, Math.ceil((now - Math.min(now, ...all.map(o => o.date))) / DAY) + 1);
+    const step = span > 31 ? 7 : 1, buckets = [];
+    for (let t = now - span * DAY; t <= now; t += step * DAY) buckets.push({ t, sales: 0, profit: 0, n: 0 });
+    valid.forEach(o => { const b = buckets[Math.min(buckets.length - 1, Math.max(0, Math.floor((o.date - (now - span * DAY)) / (step * DAY))))]; b.sales += o.subtotal - (o.discount || 0); b.n++; const pf = orderProfit(o); if (pf.known) b.profit += pf.profit; });
+    const maxB = Math.max(1, ...buckets.map(b => b.sales));
+    const dfmt = (t) => new Date(t).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+
+    // المنتجات، المدن، المقاسات
+    const prodMap = {}, cityMap = {}, sizeMap = {};
+    valid.forEach(o => {
+      cityMap[o.customer.city || '—'] = (cityMap[o.customer.city || '—'] || 0) + 1;
+      o.items.forEach(i => {
+        const k = i.pid || i.name; const c = itemCost(i);
+        const e = prodMap[k] || (prodMap[k] = { name: i.name, code: i.code, qty: 0, sales: 0, profit: 0, known: true });
+        e.qty += i.qty; e.sales += i.price * i.qty; if (c == null) e.known = false; else e.profit += (i.price - c) * i.qty;
+        if (i.size) sizeMap[i.size] = (sizeMap[i.size] || 0) + i.qty;
+      });
+    });
+    const top = Object.values(prodMap).sort((a, b) => b.qty - a.qty).slice(0, 8);
+    const bars = (obj, n = 6) => { const arr = Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, n); const m = Math.max(1, ...arr.map(x => x[1]));
+      return arr.length ? `<div class="hbars">${arr.map(([k, v]) => `<div><span>${esc(k)}</span><i style="width:${v / m * 100}%"></i><b>${v}</b></div>`).join('')}</div>` : '<p class="muted">لا توجد بيانات بعد</p>'; };
+    const statusCounts = {}; inRange.forEach(o => { const l = st(o.status)[0]; statusCounts[l] = (statusCounts[l] || 0) + 1; });
+
+    // تنبيهات المورد: منتجات بلا رابط أو لم يُتحقق منها منذ أكثر من 7 أيام
+    const stale = D.products.filter(x => x.active !== false).map(x => ({ x, pr: PV.get(x.id) }))
+      .filter(({ pr }) => !pr.supplierUrl || !pr.checkedAt || (now - new Date(pr.checkedAt).getTime()) > 7 * DAY);
+
+    actions(`<div class="toolbar">${[[7, '7 أيام'], [30, '30 يوماً'], [90, '3 أشهر'], [0, 'الكل']].map(([v, t]) => `<button class="btn btn--sm ${aRange === v ? 'btn--primary' : 'btn--light'}" data-r="${v}">${t}</button>`).join('')}</div>`);
+    root.innerHTML = `<div class="stack">
+      <div class="stats">
+        ${stat('money', money(sales), 'المبيعات (بدون الملغاة)')}
+        ${stat('chart', profitKnown ? money(profit) : '—', 'صافي الربح' + (profitKnown < valid.length ? ` (${profitKnown} من ${valid.length} طلب)` : ''))}
+        ${stat('receipt', inRange.length, `طلب · متوسط ${valid.length ? money(sales / valid.length) : '—'}`)}
+        ${stat('check', pct(done, inRange.length), `تم تسليمها · ملغاة ${pct(canc, inRange.length)}`)}
+      </div>
+      ${card('المبيعات والأرباح عبر الزمن', 'chart', `<div class="vchart">${buckets.map(b => `<div title="${dfmt(b.t)} — مبيعات ${money(b.sales)} · ربح ${money(b.profit)} · ${b.n} طلب">
+          <i style="height:${b.sales / maxB * 100}%"></i><em style="height:${Math.max(0, b.profit) / maxB * 100}%"></em></div>`).join('')}</div>
+        <div class="vchart__x"><span>${dfmt(buckets[0].t)}</span><span>${dfmt(now)}</span></div>
+        <div class="legend"><span><i></i> المبيعات</span><span><i class="p"></i> الربح</span><span class="muted">${step === 7 ? 'كل عمود = أسبوع' : 'كل عمود = يوم'}</span></div>`)}
+      <div class="cols">
+        ${card('المنتجات الأكثر مبيعاً', 'box', top.length ? `<div class="table-wrap"><table><thead><tr><th>المنتج</th><th>القطع</th><th>المبيعات</th><th>الربح</th></tr></thead><tbody>
+          ${top.map(t => `<tr><td><div class="pname">${esc(t.name)}</div><small class="muted" dir="ltr">${esc(t.code || '')}</small></td><td>${t.qty}</td><td>${money(t.sales)}</td><td>${t.known ? `<b style="color:var(--success)">${money(t.profit)}</b>` : '—'}</td></tr>`).join('')}</tbody></table></div>`
+          : `<div class="empty">${I.box}<p>ستظهر هنا المنتجات الأكثر طلباً بعد أول الطلبات</p></div>`)}
+        <div class="stack">
+          ${card('حالات الطلبات', 'receipt', bars(statusCounts, 7))}
+          ${card('أكثر المدن طلباً', 'pin', bars(cityMap))}
+          ${card('أكثر المقاسات طلباً', 'tag', bars(sizeMap))}
+        </div>
+      </div>
+      ${card('تنبيهات الموردين', 'alert', stale.length ? `<div class="list-mini" style="margin:-22px">${stale.slice(0, 10).map(({ x, pr }) => `<div>
+          <img class="thumb" src="${imgSrc((x.images || [])[0])}" ${IMG_ERR} alt="">
+          <div class="grow"><strong class="pname">${esc(x.name)}</strong><small class="muted">${!pr.supplierUrl ? 'لا يوجد رابط مورد' : !pr.checkedAt ? 'لم يُسجَّل تاريخ تحقق' : 'آخر تحقق: ' + esc(pr.checkedAt)}</small></div>
+          ${pr.supplierUrl ? `<a class="btn btn--light btn--sm" href="${esc(pr.supplierUrl)}" target="_blank" rel="noopener">${I.external} المورد</a>` : ''}
+          <button class="btn btn--light btn--sm" data-edit="${esc(x.id)}">${I.edit} تعديل</button></div>`).join('')}</div>`
+        : `<div class="notice notice--ok">${I.check}<div>كل المنتجات لها رابط مورد وتم التحقق منها خلال آخر 7 أيام.</div></div>`, '', 'تحقق من السعر والتوفر عند المورد كل أسبوع على الأقل حتى لا تبيع منتجاً نفد أو ارتفع سعره')}
+      ${card('زوار الموقع', 'eye', D.settings.gaId ? `<div class="notice notice--ok">${I.check}<div>عدّاد Google Analytics مفعّل (<span dir="ltr">${esc(D.settings.gaId)}</span>). شاهد عدد الزوار ومن أين يأتون من <a href="https://analytics.google.com/" target="_blank" rel="noopener" style="text-decoration:underline">analytics.google.com</a>.</div></div>`
+        : `<div class="notice notice--info">${I.alert}<div>لمعرفة عدد زوار المتجر ومن أين يأتون (إنستغرام، Google، تيك توك...)، أنشئ حساباً مجانياً على <a href="https://analytics.google.com/" target="_blank" rel="noopener" style="text-decoration:underline">Google Analytics</a> وانسخ «معرّف القياس» الذي يبدأ بـ <b dir="ltr">G-</b> وضعه في الإعدادات ← «الظهور في محركات البحث».</div></div>`)}
+    </div>`;
+    $$('[data-r]').forEach(b => b.onclick = () => { aRange = +b.dataset.r; viewAnalytics(root); });
+    $$('[data-edit]', root).forEach(b => b.onclick = () => productModal(D.products.find(x => x.id === b.dataset.edit), () => viewAnalytics(root)));
+  }
+
   /* ======================= المنتجات ======================= */
   let pFilter = { q: '', cat: 'all', st: 'all' };
   function viewProducts(root) {
     actions(`<button class="btn btn--gold" id="addProduct">${I.plus} إضافة منتج</button>`);
     root.innerHTML = `<section class="card">
       <div class="card__head"><div class="toolbar" style="width:100%">
-        <div class="search-in grow">${I.search}<input class="input" id="pq" placeholder="ابحث باسم المنتج..." value="${esc(pFilter.q)}"></div>
+        <div class="search-in grow">${I.search}<input class="input" id="pq"  placeholder="ابحث بالاسم أو الكود..." value="${esc(pFilter.q)}"></div>
         <select class="select" id="pcat" style="width:auto"><option value="all">كل الأقسام</option>${D.categories.map(c => `<option value="${esc(c.id)}" ${pFilter.cat === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
         <select class="select" id="pst" style="width:auto">
           <option value="all">كل الحالات</option><option value="active">ظاهر</option><option value="hidden">مخفي</option><option value="low">مخزون منخفض</option><option value="sale">عليه خصم</option>
@@ -406,22 +582,23 @@
     const draw = () => {
       let list = D.products.slice();
       const q = pFilter.q.trim().toLowerCase();
-      if (q) list = list.filter(p => p.name.toLowerCase().includes(q));
+      if (q) list = list.filter(p => (p.name + ' ' + (p.code || '') + ' ' + (p.nameTr || '')).toLowerCase().includes(q));
       if (pFilter.cat !== 'all') list = list.filter(p => p.category === pFilter.cat);
       if (pFilter.st === 'active') list = list.filter(p => p.active !== false);
       if (pFilter.st === 'hidden') list = list.filter(p => p.active === false);
       if (pFilter.st === 'low') list = list.filter(p => p.stock <= 5);
       if (pFilter.st === 'sale') list = list.filter(p => p.oldPrice > p.price);
-      $('#ptable').innerHTML = list.length ? `<table><thead><tr><th></th><th>المنتج</th><th class="hide-sm">القسم</th><th>السعر</th><th class="hide-sm">المخزون</th><th>الحالة</th><th></th></tr></thead><tbody>
+      $('#ptable').innerHTML = list.length ? `<table><thead><tr><th></th><th>المنتج</th><th class="hide-sm">القسم</th><th>السعر</th><th class="hide-sm">الربح</th><th>الحالة</th><th></th></tr></thead><tbody>
         ${list.map(p => `<tr>
           <td><img class="thumb" src="${imgSrc((p.images || [])[0])}" ${IMG_ERR} alt=""></td>
-          <td><div class="pname">${esc(p.name)}</div><div style="display:flex;gap:4px;margin-top:4px">${p.featured ? '<span class="tag tag--gold">مميز</span>' : ''}${p.isNew ? '<span class="tag tag--info">جديد</span>' : ''}</div></td>
+          <td><div class="pname">${esc(p.name)}</div><div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap"><span class="tag" dir="ltr">${esc(p.code || '')}</span>${V.isOut(p) ? '<span class="tag tag--danger">غير متوفر</span>' : ''}${p.featured ? '<span class="tag tag--gold">مميز</span>' : ''}${p.isNew ? '<span class="tag tag--info">جديد</span>' : ''}</div></td>
           <td class="hide-sm">${esc(catName(p.category))}</td>
           <td><strong>${money(p.price)}</strong>${p.oldPrice > p.price ? `<br><del class="muted" style="font-size:12px">${money(p.oldPrice)}</del>` : ''}</td>
-          <td class="hide-sm"><span class="tag ${p.stock <= 0 ? 'tag--danger' : p.stock <= 5 ? 'tag--warn' : ''}">${p.stock}</span></td>
+          <td class="hide-sm">${costOf(p.id) != null ? `<strong style="color:${p.price - costOf(p.id) > 0 ? 'var(--success)' : 'var(--danger)'}">${money(p.price - costOf(p.id))}</strong><br><small class="muted">شراء ${money(costOf(p.id))}</small>` : '<small class="muted">—</small>'}</td>
           <td><button class="tag ${p.active !== false ? 'tag--ok' : 'tag--off'}" data-toggle="${esc(p.id)}" title="اضغط للتبديل">${p.active !== false ? 'ظاهر' : 'مخفي'}</button></td>
           <td><div class="row-actions">
             <button class="icon-btn" data-edit="${esc(p.id)}" title="تعديل">${I.edit}</button>
+            ${/^https?:\/\//i.test(PV.get(p.id).supplierUrl || '') ? `<a class="icon-btn" href="${esc(PV.get(p.id).supplierUrl)}" target="_blank" rel="noopener" title="فتح عند المورد">${I.external}</a>` : ''}
             <button class="icon-btn" data-dup="${esc(p.id)}" title="نسخ">${I.copy}</button>
             <a class="icon-btn" href="${productLink(p.id)}" ${STORE_T} title="عرض">${I.eye}</a>
             <button class="icon-btn danger" data-del="${esc(p.id)}" title="حذف">${I.trash}</button>
@@ -433,13 +610,14 @@
       $$('[data-toggle]', root).forEach(b => b.onclick = () => { const p = byId(b.dataset.toggle); p.active = p.active === false; persist(); draw(); toast(p.active ? 'المنتج ظاهر الآن في المتجر' : 'تم إخفاء المنتج'); });
       $$('[data-dup]', root).forEach(b => b.onclick = () => {
         const src = byId(b.dataset.dup); const cp = V.clone(src);
-        cp.id = V.uid('p'); cp.name = src.name + ' (نسخة)'; cp.createdAt = Date.now(); cp.active = false;
+        cp.id = V.uid('p'); cp.code = nextCode(); cp.name = src.name + ' (نسخة)'; cp.createdAt = Date.now(); cp.active = false;
+        PV.data.products[cp.id] = V.clone(PV.get(src.id)); PV.save();
         D.products.splice(D.products.indexOf(src) + 1, 0, cp); persist(); draw(); toast('تم نسخ المنتج (مخفي حتى تعدّله)');
       });
       $$('[data-del]', root).forEach(b => b.onclick = async () => {
         const p = byId(b.dataset.del);
         if (!(await ask(`حذف المنتج "${p.name}" نهائياً؟`, 'حذف'))) return;
-        D.products = D.products.filter(x => x !== p); persist(); draw(); toast('تم حذف المنتج');
+        D.products = D.products.filter(x => x !== p); delete PV.data.products[p.id]; PV.save(); persist(); draw(); toast('تم حذف المنتج');
       });
     };
     $('#pq').oninput = (e) => { pFilter.q = e.target.value; draw(); };
@@ -452,10 +630,13 @@
   function productModal(prod, after) {
     const isNew = !prod;
     const p = isNew ? {
-      id: V.uid('p'), name: '', category: (D.categories[0] || {}).id || '', price: 0, oldPrice: 0, description: '',
-      images: [], sizes: ['39', '40', '41', '42', '43'], colors: [{ name: 'أسود', hex: '#111111' }], stock: 10,
+      id: V.uid('p'), code: nextCode(), name: '', nameTr: '', category: (D.categories[0] || {}).id || '', price: 0, oldPrice: 0, description: '', descriptionTr: '', alt: '',
+      images: [], sizes: ['39', '40', '41', '42', '43'], colors: [{ name: 'أسود', hex: '#111111' }], stock: 99, available: true,
       featured: false, isNew: true, active: true, createdAt: Date.now()
     } : V.clone(prod);
+    if (!p.code) p.code = nextCode();
+    const ps = PV.data.settings;
+    const pr = Object.assign({ supplierUrl: '', cost: '', extraCost: ps.defaultExtra || 0, margin: ps.defaultMargin || 200, checkedAt: '', supplierNotes: '', autoPrice: true }, V.clone(PV.get(p.id)));
 
     openModal(isNew ? 'إضافة منتج جديد' : 'تعديل المنتج', `
       <div class="sect-title">صور المنتج <small class="muted" style="font-weight:500">الصورة الأولى هي الرئيسية — اسحب الصور هنا</small></div>
@@ -465,14 +646,35 @@
         <button class="btn btn--light" id="imgUrlAdd" type="button">${I.plus} إضافة</button>
       </div>
 
-      <div class="sect-title" style="margin-top:22px">المعلومات الأساسية</div>
+      <div class="sect-title" style="margin-top:22px;color:#92400e">${I.lock} بيانات المورد والتسعير <small style="font-weight:600">خاصة بك — لا تظهر للزبون أبداً</small></div>
+      <div class="fgrid" style="background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px">
+        <div class="field full"><label>رابط المنتج عند المورد (ترنديول)</label>
+          <div style="display:flex;gap:8px"><input class="input" id="f_sup" dir="ltr" value="${esc(pr.supplierUrl)}" placeholder="https://www.trendyol.com/..."><a class="btn btn--light" id="f_supOpen" target="_blank" rel="noopener">${I.external} فتح</a></div></div>
+        <div class="field"><label>سعر الشراء من المورد</label><input class="input" type="number" min="0" step="any" id="f_cost" value="${esc(pr.cost)}" placeholder="مثال: 500"></div>
+        <div class="field"><label>تكاليف إضافية <small>(شحن، تغليف، عمولة)</small></label><input class="input" type="number" min="0" step="any" id="f_extra" value="${esc(pr.extraCost)}"></div>
+        <div class="field"><label>هامش الربح الصافي</label><input class="input" type="number" min="0" step="any" id="f_margin" value="${esc(pr.margin)}"></div>
+        <div class="field"><label>آخر تحقق من السعر والتوفر</label><div style="display:flex;gap:8px"><input class="input" type="date" id="f_checked" value="${esc(pr.checkedAt)}"><button type="button" class="btn btn--light" id="f_today">اليوم</button></div></div>
+        <div class="field full"><div id="f_calc" class="notice notice--ok" style="padding:10px 14px"></div>
+          <label class="switch" style="margin-top:8px"><span>احسب سعر البيع تلقائياً: الشراء + التكاليف + الربح</span><input type="checkbox" id="f_auto" ${pr.autoPrice !== false ? 'checked' : ''}></label></div>
+        <div class="field full"><label>ملاحظات التوريد</label><textarea class="textarea" id="f_notes" rows="2" placeholder="مثال: البائع X، يشحن خلال يومين، المقاس يأتي صغيراً">${esc(pr.supplierNotes)}</textarea></div>
+      </div>
+
+      <div class="sect-title" style="margin-top:22px">المعلومات الأساسية (تظهر للزبون)</div>
       <div class="fgrid">
-        <div class="field full"><label>اسم المنتج *</label><input class="input" id="f_name" value="${esc(p.name)}" placeholder="مثال: Velora Pulse Runner"></div>
+        <div class="field"><label>اسم المنتج *</label><input class="input" id="f_name" value="${esc(p.name)}" placeholder="مثال: Velora Pulse Runner"></div>
+        <div class="field"><label>كود المنتج</label><input class="input" id="f_code" dir="ltr" value="${esc(p.code)}"><small>يظهر في رسالة الطلب لتعرف المنتج فوراً</small></div>
         <div class="field"><label>القسم</label><select class="select" id="f_cat"><option value="">— بدون قسم —</option>${D.categories.map(c => `<option value="${esc(c.id)}" ${p.category === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
-        <div class="field"><label>الكمية في المخزون</label><input class="input" type="number" min="0" id="f_stock" value="${p.stock}"></div>
-        <div class="field"><label>السعر الحالي (${esc(D.settings.currency)}) *</label><input class="input" type="number" min="0" step="any" id="f_price" value="${p.price}"></div>
+        <div class="field"><label>التوفر</label><select class="select" id="f_avail"><option value="1" ${p.available !== false ? 'selected' : ''}>متوفر</option><option value="0" ${p.available === false ? 'selected' : ''}>غير متوفر حالياً</option></select></div>
+        <div class="field"><label>سعر البيع للزبون (${esc(D.settings.currency)}) *</label><input class="input" type="number" min="0" step="any" id="f_price" value="${p.price}"></div>
         <div class="field"><label>السعر قبل الخصم</label><input class="input" type="number" min="0" step="any" id="f_old" value="${p.oldPrice || ''}" placeholder="اتركه فارغاً إن لم يوجد خصم"><small>يظهر مشطوباً مع نسبة الخصم</small></div>
-        <div class="field full"><label>الوصف</label><textarea class="textarea" id="f_desc" rows="4">${esc(p.description)}</textarea></div>
+        <div class="field full"><label>الوصف بالعربي</label><textarea class="textarea" id="f_desc" rows="3">${esc(p.description)}</textarea></div>
+        <div class="field full"><label>وصف الصورة (للبحث وللمكفوفين)</label><input class="input" id="f_alt" value="${esc(p.alt || '')}" placeholder="مثال: حذاء رياضي أسود بنعل أبيض من الجانب"></div>
+      </div>
+
+      <div class="sect-title" style="margin-top:22px">بالتركي — Türkçe <small class="muted" style="font-weight:500">لتحسين الظهور في Google تركيا</small></div>
+      <div class="fgrid" dir="ltr" style="text-align:left">
+        <div class="field full"><label>Ürün adı</label><input class="input" id="f_nameTr" value="${esc(p.nameTr || '')}" placeholder="Örn: Erkek Siyah Spor Ayakkabı"></div>
+        <div class="field full"><label>Açıklama</label><textarea class="textarea" id="f_descTr" rows="3">${esc(p.descriptionTr || '')}</textarea></div>
       </div>
 
       <div class="sect-title" style="margin-top:22px">المقاسات المتوفرة</div>
@@ -483,6 +685,7 @@
       <div class="rows" id="colors"></div>
 
       <div class="sect-title" style="margin-top:22px">الظهور</div>
+      <input type="hidden" id="f_stock" value="${p.stock}">
       <div class="fgrid fgrid--3">
         <label class="switch"><span>ظاهر في المتجر</span><input type="checkbox" id="f_active" ${p.active !== false ? 'checked' : ''}></label>
         <label class="switch"><span>منتج مميز</span><input type="checkbox" id="f_feat" ${p.featured ? 'checked' : ''}></label>
@@ -536,21 +739,48 @@
     };
     $('#addColor').onclick = () => { syncColors(); p.colors.push({ name: '', hex: '#888888' }); drawColors(); $$('#colors [data-cn]').pop().focus(); };
 
+    // حساب السعر والربح مباشرة
+    const num = (id) => Number($(id).value) || 0;
+    const calc = () => {
+      const cost = $('#f_cost').value === '' ? null : num('#f_cost');
+      if (cost != null && $('#f_auto').checked) $('#f_price').value = Math.round(cost + num('#f_extra') + num('#f_margin'));
+      const price = num('#f_price');
+      $('#f_calc').innerHTML = cost == null ? `${I.alert}<div>أدخل سعر الشراء ليُحسب سعر البيع والربح تلقائياً.</div>`
+        : `${I.check}<div>سعر البيع: <b>${money(price)}</b> — التكلفة: <b>${money(cost + num('#f_extra'))}</b> — <b style="color:${price - cost - num('#f_extra') > 0 ? 'var(--success)' : 'var(--danger)'}">ربحك الصافي: ${money(price - cost - num('#f_extra'))}</b></div>`;
+      const u = $('#f_sup').value.trim(); const a = $('#f_supOpen');
+      if (/^https?:\/\//i.test(u)) { a.href = u; a.style.opacity = 1; } else { a.removeAttribute('href'); a.style.opacity = .4; }
+    };
+    ['#f_cost', '#f_extra', '#f_margin', '#f_price', '#f_sup'].forEach(id => $(id).addEventListener('input', calc));
+    $('#f_auto').onchange = calc;
+    $('#f_today').onclick = () => { $('#f_checked').value = new Date().toISOString().slice(0, 10); };
+    calc();
+
     drawGal(); drawSizes(); drawColors();
     $('[data-x]', $('#modalFoot')).onclick = closeModal;
     $('#saveProduct').onclick = async () => {
       syncColors();
       p.name = $('#f_name').value.trim();
+      p.code = $('#f_code').value.trim() || nextCode();
+      p.nameTr = $('#f_nameTr').value.trim(); p.descriptionTr = $('#f_descTr').value.trim(); p.alt = $('#f_alt').value.trim();
+      p.available = $('#f_avail').value === '1';
       p.category = $('#f_cat').value;
       p.price = Number($('#f_price').value) || 0;
       p.oldPrice = Number($('#f_old').value) || 0;
-      p.stock = Math.max(0, parseInt($('#f_stock').value) || 0);
+      p.stock = Math.max(0, parseInt($('#f_stock').value) || 0) || 99;
       p.description = $('#f_desc').value.trim();
       p.active = $('#f_active').checked; p.featured = $('#f_feat').checked; p.isNew = $('#f_new').checked;
       p.colors = p.colors.filter(c => c.name.trim());
       if (!p.name) { toast('اكتب اسم المنتج', true); $('#f_name').focus(); return; }
       if (!p.price) { toast('أدخل سعر المنتج', true); $('#f_price').focus(); return; }
       if (p.oldPrice && p.oldPrice <= p.price) p.oldPrice = 0;
+      if (D.products.some(x => x.id !== p.id && x.code === p.code)) { toast('هذا الكود مستخدم لمنتج آخر', true); $('#f_code').focus(); return; }
+      const sup = $('#f_sup').value.trim();
+      if (sup && !/^https?:\/\//i.test(sup)) { toast('رابط المورد يجب أن يبدأ بـ https://', true); $('#f_sup').focus(); return; }
+      // البيانات الخاصة تُحفظ منفصلة ولا تدخل في بيانات الموقع العامة
+      PV.data.products[p.id] = { supplierUrl: sup, cost: $('#f_cost').value === '' ? '' : num('#f_cost'), extraCost: num('#f_extra'), margin: num('#f_margin'),
+        checkedAt: $('#f_checked').value, supplierNotes: $('#f_notes').value.trim(), autoPrice: $('#f_auto').checked };
+      ['supplierUrl', 'cost', 'extraCost', 'margin', 'checkedAt', 'supplierNotes'].forEach(k => delete p[k]);
+      PV.save();
       const backup = V.clone(D.products);
       if (isNew) D.products.unshift(p); else D.products[D.products.findIndex(x => x.id === p.id)] = p;
       $('#saveProduct').disabled = true;
@@ -609,21 +839,22 @@
   function viewOrders(root) {
     actions(`<button class="btn btn--light" id="csv">${I.download} تصدير Excel (CSV)</button>`);
     const draw = () => {
-      const all = V.Orders.all();
+      const all = OS().all();
       const list = oFilter === 'all' ? all : all.filter(o => o.status === oFilter);
       root.innerHTML = `<div class="stack">
-        <div class="notice notice--info">${I.whatsapp}<div><strong>كيف تصلك الطلبات؟</strong> يرسل العميل طلبه مباشرة إلى واتساب المتجر (<span dir="ltr">+${esc(D.settings.whatsapp)}</span>). ${V.Cloud.db ? 'وتُسجَّل هنا أيضاً طلبات الزوار المسجّلين من كل الأجهزة تلقائياً' : 'القائمة هنا تعرض الطلبات المرسلة من هذا المتصفح فقط'} — ويمكنك تسجيل طلبات واتساب يدوياً لمتابعة مبيعاتك.</div></div>
+        <div class="notice notice--info">${I.whatsapp}<div><strong>كيف تصلك الطلبات؟</strong> يرسل الزبون طلبه إلى واتساب المتجر (<span dir="ltr">+${esc(D.settings.whatsapp)}</span>). في آخر الرسالة <b>رابط «للمتجر فقط»</b>: اضغطه فيفتح الطلب هنا مع روابط الموردين والربح، ثم اضغط «حفظ في الطلبات». ${PV.on() ? 'الطلبات محفوظة في مستودعك الخاص وتظهر على كل أجهزتك.' : '<b>تنبيه:</b> الطلبات محفوظة على هذا الجهاز فقط حتى تربط المستودع الخاص من صفحة «النشر والنسخ الاحتياطي».'}</div></div>
         <section class="card">
           <div class="card__head"><div class="toolbar">
             ${[['all', 'الكل'], ...Object.entries(STATUS).map(([k, v]) => [k, v[0]])].map(([k, t]) => `<button class="btn btn--sm ${oFilter === k ? 'btn--primary' : 'btn--light'}" data-f="${k}">${t} <span class="muted">${k === 'all' ? all.length : all.filter(o => o.status === k).length}</span></button>`).join('')}
           </div><button class="btn btn--gold btn--sm" id="manualOrder">${I.plus} تسجيل طلب يدوي</button></div>
-          <div class="table-wrap">${list.length ? `<table><thead><tr><th>رقم الطلب</th><th>العميل</th><th class="hide-sm">التاريخ</th><th>الإجمالي</th><th>الحالة</th><th></th></tr></thead><tbody>
+          <div class="table-wrap">${list.length ? `<table><thead><tr><th>رقم الطلب</th><th>الزبون</th><th class="hide-sm">التاريخ</th><th>الإجمالي</th><th class="hide-sm">الربح</th><th>الحالة</th><th></th></tr></thead><tbody>
             ${list.map(o => `<tr>
               <td><strong dir="ltr">${esc(o.id)}</strong></td>
               <td><strong>${esc(o.customer.name)}</strong><br><small class="muted" dir="ltr">${esc(o.customer.phone)}</small> <small class="muted">· ${esc(o.customer.city)}</small></td>
               <td class="hide-sm"><small>${fmtDate(o.date)}</small></td>
               <td><strong>${money(o.total)}</strong></td>
-              <td><select class="select" data-st="${esc(o.id)}" style="height:34px;width:auto;font-size:13px">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></td>
+              <td class="hide-sm">${(() => { const pf = orderProfit(o); return pf.known ? `<strong style="color:${pf.profit >= 0 ? 'var(--success)' : 'var(--danger)'}">${money(pf.profit)}</strong>` : '<small class="muted">—</small>'; })()}</td>
+              <td><select class="select" data-st="${esc(o.id)}" style="height:34px;width:auto;font-size:13px">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${st(o.status) === v ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></td>
               <td><div class="row-actions">
                 <button class="icon-btn" data-view="${esc(o.id)}" title="التفاصيل">${I.eye}</button>
                 <a class="icon-btn" href="${custWa(o)}" target="_blank" title="مراسلة العميل">${I.whatsapp}</a>
@@ -631,18 +862,18 @@
             </tbody></table>` : `<div class="empty">${I.receipt}<p>لا توجد طلبات ${oFilter !== 'all' ? 'بهذه الحالة' : 'بعد'}</p></div>`}</div>
         </section></div>`;
       $$('[data-f]', root).forEach(b => b.onclick = () => { oFilter = b.dataset.f; draw(); });
-      $$('[data-st]', root).forEach(s => s.onchange = async () => { await V.Orders.update(s.dataset.st, o => o.status = s.value); toast('تم تحديث حالة الطلب'); renderNav(); });
+      $$('[data-st]', root).forEach(s => s.onchange = async () => { await OS().update(s.dataset.st, o => o.status = s.value); toast('تم تحديث حالة الطلب'); renderNav(); });
       $$('[data-view]', root).forEach(b => b.onclick = () => orderModal(b.dataset.view, draw));
       $$('[data-del]', root).forEach(b => b.onclick = async () => {
         if (!(await ask('حذف هذا الطلب؟', 'حذف'))) return;
-        await V.Orders.remove(b.dataset.del); draw(); renderNav(); toast('تم حذف الطلب');
+        await OS().remove(b.dataset.del); draw(); renderNav(); toast('تم حذف الطلب');
       });
       $('#manualOrder').onclick = () => manualOrderModal(draw);
     };
     $('#csv').onclick = () => {
-      const rows = [['رقم الطلب', 'التاريخ', 'الاسم', 'الهاتف', 'المدينة', 'العنوان', 'المنتجات', 'المجموع', 'الخصم', 'الشحن', 'الإجمالي', 'الحالة']];
-      V.Orders.all().forEach(o => rows.push([o.id, new Date(o.date).toLocaleString(), o.customer.name, o.customer.phone, o.customer.city, o.customer.address,
-        o.items.map(i => `${i.name} (${i.size || '-'}/${i.color || '-'}) x${i.qty}`).join(' | '), o.subtotal, o.discount, o.shipping, o.total, STATUS[o.status][0]]));
+      const rows = [['رقم الطلب', 'التاريخ', 'الاسم', 'الهاتف', 'المدينة', 'العنوان', 'المنتجات', 'المجموع', 'الخصم', 'الشحن', 'الإجمالي', 'التكلفة', 'الربح', 'الحالة']];
+      OS().all().forEach(o => { const pf = orderProfit(o); rows.push([o.id, new Date(o.date).toLocaleString(), o.customer.name, o.customer.phone, o.customer.city, o.customer.address,
+        o.items.map(i => `${i.code || ''} ${i.name} (${i.size || '-'}/${i.color || '-'}) x${i.qty}`).join(' | '), o.subtotal, o.discount, o.shipping, o.total, pf.known ? pf.cost : '', pf.known ? pf.profit : '', st(o.status)[0]]); });
       const csv = '﻿' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
       download(csv, `velora-orders-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv');
     };
@@ -653,31 +884,129 @@
     if (n.startsWith('0')) n = '90' + n.slice(1); else if (n.length === 10) n = '90' + n;
     return `https://wa.me/${n}?text=${encodeURIComponent(`مرحباً ${o.customer.name}، بخصوص طلبك رقم ${o.id} من متجر ${D.settings.storeNameAr}`)}`;
   }
-  function orderModal(id, after) {
-    const o = V.Orders.all().find(x => x.id === id); if (!o) return;
-    const c = o.customer;
-    openModal('تفاصيل الطلب ' + o.id, `
-      <div class="fgrid">
-        <div><div class="sect-title">بيانات العميل</div><dl class="kv">
+  // رسالة للزبون: تأكيد التوفر + تفاصيل التحويل البنكي
+  function payMsg(o) {
+    const ps = PV.data.settings;
+    return `مرحباً ${o.customer.name} 🌟
+تم التحقق من توفر طلبك رقم ${o.id} من متجر ${D.settings.storeNameAr} ✅
+
+${o.items.map(i => `• ${i.name}${i.size ? ' — مقاس ' + i.size : ''}${i.color ? ' — ' + i.color : ''} × ${i.qty}`).join('\n')}
+
+المبلغ المطلوب: *${money(o.total)}*
+
+للدفع بالتحويل البنكي:
+البنك: ${ps.bankName || '—'}
+صاحب الحساب: ${ps.accountHolder || '—'}
+IBAN: ${ps.iban || '—'}
+
+بعد التحويل أرسل لنا صورة الإيصال، وسنجهّز طلبك ونرسل لك رقم التتبع فور الشحن. شكراً لك 🙏`;
+  }
+  function waTo(phone, text) {
+    let n = String(phone || '').replace(/\D/g, '');
+    if (n.startsWith('0')) n = '90' + n.slice(1); else if (n.length === 10) n = '90' + n;
+    return `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
+  }
+  // تفاصيل الطلب للمالك: روابط الموردين، التكلفة، الربح، خطوات التنفيذ
+  function orderBody(o, isIntake) {
+    const c = o.customer, prof = orderProfit(o);
+    const canShip = ['verified', 'paid', 'supplier', 'shipped', 'delivered', 'confirmed'].includes(o.status);
+    const addr = [c.name, c.phone, [c.city, c.district].filter(Boolean).join(' / '), c.address].filter(Boolean).join('\n');
+    return `
+      <div class="order-items">${o.items.map(i => {
+        const pr = PV.get(i.pid), prod = D.products.find(x => x.id === i.pid) || {};
+        const sup = i.supplierUrl || pr.supplierUrl || '', cost = itemCost(i);
+        const priceChanged = isIntake && prod.price != null && Number(prod.price) !== Number(i.price);
+        return `<div style="flex-wrap:wrap"><img class="thumb" src="${imgSrc(i.image || (prod.images || [])[0])}" ${IMG_ERR} alt="">
+          <div style="flex:1;min-width:160px"><strong class="pname">${esc(i.name)}</strong>
+            <small class="muted"><span dir="ltr">${esc(i.code || prod.code || '')}</span> · ${[i.size && 'المقاس: ' + esc(i.size), i.color && 'اللون: ' + esc(i.color)].filter(Boolean).join(' · ')} · الكمية ${esc(i.qty)}</small>
+            ${priceChanged ? `<small style="color:var(--danger);display:block">⚠ السعر في الطلب (${money(i.price)}) يختلف عن السعر الحالي (${money(prod.price)})</small>` : ''}
+            ${pr.checkedAt ? `<small class="muted" style="display:block">آخر تحقق من المورد: ${esc(pr.checkedAt)}</small>` : ''}
+          </div>
+          <div style="text-align:left"><strong>${money(i.price * i.qty)}</strong>${cost != null ? `<small class="muted" style="display:block">تكلفة ${money(cost * i.qty)}</small>` : ''}</div>
+          ${/^https?:\/\//i.test(sup) ? `<a class="btn btn--gold btn--sm" href="${esc(sup)}" target="_blank" rel="noopener">${I.external} اطلب من المورد</a>` : '<small class="tag tag--warn">لا يوجد رابط مورد</small>'}
+        </div>`; }).join('')}</div>
+      <div class="fgrid" style="margin-top:18px">
+        <div><div class="sect-title">بيانات الزبون</div><dl class="kv">
           <dt>الاسم</dt><dd>${esc(c.name)}</dd><dt>الهاتف</dt><dd dir="ltr" style="text-align:right">${esc(c.phone)}</dd>
           <dt>المدينة</dt><dd>${esc(c.city)}${c.district ? ' - ' + esc(c.district) : ''}</dd><dt>العنوان</dt><dd>${esc(c.address)}</dd>
           ${c.notes ? `<dt>ملاحظات</dt><dd>${esc(c.notes)}</dd>` : ''}<dt>التاريخ</dt><dd>${fmtDate(o.date)}</dd></dl></div>
         <div><div class="sect-title">الحساب</div><dl class="kv">
-          <dt>المجموع</dt><dd>${money(o.subtotal)}</dd>${o.discount ? `<dt>الخصم ${o.coupon ? '(' + esc(o.coupon) + ')' : ''}</dt><dd style="color:var(--success)">- ${money(o.discount)}</dd>` : ''}
+          <dt>المبيعات</dt><dd>${money(o.subtotal)}</dd>${o.discount ? `<dt>الخصم ${o.coupon ? '(' + esc(o.coupon) + ')' : ''}</dt><dd>- ${money(o.discount)}</dd>` : ''}
           <dt>الشحن</dt><dd>${o.shipping ? money(o.shipping) : 'مجاني'}</dd><dt>الإجمالي</dt><dd style="font-size:18px">${money(o.total)}</dd>
-          <dt>الحالة</dt><dd><span class="tag ${STATUS[o.status][1]}">${STATUS[o.status][0]}</span></dd></dl></div>
+          <dt>التكلفة</dt><dd>${prof.known ? money(prof.cost) : 'غير مكتملة'}</dd>
+          <dt>ربحك</dt><dd style="font-size:18px;color:${prof.profit >= 0 ? 'var(--success)' : 'var(--danger)'}">${prof.known ? money(prof.profit) : '—'}</dd></dl></div>
       </div>
-      <div class="sect-title" style="margin-top:20px">المنتجات</div>
-      <div class="order-items">${o.items.map(i => `<div><img class="thumb" src="${imgSrc(i.image)}" ${IMG_ERR} alt="">
-        <div style="flex:1"><strong class="pname">${esc(i.name)}</strong><small class="muted">${[i.color && 'اللون: ' + esc(i.color), i.size && 'المقاس: ' + esc(i.size)].filter(Boolean).join(' · ')}</small></div>
-        <span>×${i.qty}</span><strong>${money(i.price * i.qty)}</strong></div>`).join('')}</div>`,
-      `<a class="btn btn--light" href="${custWa(o)}" target="_blank">${I.whatsapp} مراسلة العميل</a><button class="btn btn--primary" data-x>إغلاق</button>`);
-    $('[data-x]', $('#modalFoot')).onclick = closeModal;
+      ${isIntake ? '' : `<div class="sect-title" style="margin-top:18px">مراحل التنفيذ</div>
+      <ol style="padding-inline-start:20px;font-size:14px;line-height:2">
+        <li>افتح رابط المورد وتحقق من توفر المقاس واللون، ثم اختر الحالة «تم التحقق من التوفر».</li>
+        <li>أرسل للزبون رسالة الدفع (المبلغ + IBAN) وانتظر إيصال التحويل، ثم اختر «تم الدفع».</li>
+        <li>اطلب من المورد بعنوان الزبون (زر النسخ أدناه)، ثم اختر «أُرسل للمورد».</li>
+        <li>عند الشحن أرسل للزبون رقم التتبع واختر «تم الشحن»، ثم «تم التسليم».</li>
+      </ol>
+      <div class="field" style="max-width:320px;margin-top:8px"><label>حالة الطلب</label><select class="select" id="o_status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${st(o.status) === v ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn btn--gold" id="o_pay" href="${waTo(c.phone, payMsg(o))}" target="_blank" rel="noopener">${I.whatsapp} أرسل للزبون: تأكيد التوفر + الدفع</a>
+        <button class="btn btn--light" id="o_copy" ${canShip ? '' : 'disabled title="بعد التحقق من التوفر"'}>${I.copy} نسخ عنوان الشحن للمورد</button>
+      </div>
+      ${!PV.data.settings.iban ? `<small style="color:var(--danger);display:block;margin-top:6px">أضف رقم IBAN من الإعدادات ← «التسعير والدفع» ليظهر في رسالة الدفع.</small>` : ''}
+      ${canShip ? '' : '<small class="muted" style="display:block;margin-top:6px">نسخ عنوان الزبون يُفعّل بعد التحقق من التوفر، حتى لا تُرسَل بياناته للمورد قبل موافقتك.</small>'}
+      <textarea id="o_addr" hidden>${esc(addr)}</textarea>`}`;
   }
+  function orderModal(id, after) {
+    const o = OS().all().find(x => x.id === id); if (!o) return;
+    openModal('الطلب ' + o.id, orderBody(o, false),
+      `<a class="btn btn--light" href="${custWa(o)}" target="_blank">${I.whatsapp} مراسلة الزبون</a><button class="btn btn--primary" data-x>إغلاق</button>`);
+    $('[data-x]', $('#modalFoot')).onclick = closeModal;
+    $('#o_status').onchange = async (e) => {
+      await OS().update(o.id, x => { x.status = e.target.value; });
+      toast('تم تحديث الحالة: ' + st(e.target.value)[0]); renderNav(); orderModal(id, after); after && after();
+    };
+    $('#o_copy').onclick = async () => {
+      try { await navigator.clipboard.writeText($('#o_addr').value); toast('تم نسخ عنوان الشحن ✓'); }
+      catch (e) { $('#o_addr').hidden = false; $('#o_addr').select(); toast('انسخ العنوان من المربع', true); }
+    };
+  }
+  // طلب وصل عبر رابط واتساب (#order=...)
+  function decodeOrderLink(h) {
+    try {
+      const b = h.replace(/^#order=/, '').replace(/-/g, '+').replace(/_/g, '/');
+      const j = JSON.parse(decodeURIComponent(escape(atob(b + '==='.slice((b.length + 3) % 4)))));
+      const str = (v) => String(v == null ? '' : v).slice(0, 300), n = (v) => Math.max(0, Number(v) || 0);
+      return {
+        id: str(j.id), date: n(j.t) || Date.now(), status: 'new',
+        customer: { name: str(j.c[0]), phone: str(j.c[1]), city: str(j.c[2]), district: str(j.c[3]), address: str(j.c[4]), notes: str(j.c[5]) },
+        items: (j.i || []).slice(0, 50).map(x => {
+          const prod = D.products.find(p => p.id === x[0]) || {}, pr = PV.get(x[0]);
+          return { pid: str(x[0]), code: str(x[1]), name: str(x[2]), size: str(x[3]), color: str(x[4]), qty: Math.max(1, n(x[5])), price: n(x[6]),
+            image: (prod.images || [])[0] || '', cost: costOf(x[0]), supplierUrl: pr.supplierUrl || '' };
+        }),
+        subtotal: n(j.s[0]), discount: n(j.s[1]), shipping: n(j.s[2]), total: n(j.s[3]), coupon: str(j.s[4]), source: 'whatsapp'
+      };
+    } catch (e) { return null; }
+  }
+  function intakeOrder() {
+    if (!location.hash.startsWith('#order=')) return;
+    const o = decodeOrderLink(location.hash);
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    if (!o || !o.id) { toast('رابط الطلب غير صالح', true); return; }
+    const exists = OS().all().some(x => x.id === o.id);
+    openModal((exists ? 'الطلب محفوظ مسبقاً: ' : 'طلب جديد من واتساب: ') + o.id, orderBody(o, true),
+      exists ? `<button class="btn btn--primary" id="i_open">فتح الطلب</button>`
+        : `<button class="btn btn--light" data-x>إغلاق</button><button class="btn btn--gold" id="i_save">${I.check} حفظ في الطلبات</button>`);
+    if (exists) { $('#i_open').onclick = () => orderModal(o.id); return; }
+    $('[data-x]', $('#modalFoot')).onclick = closeModal;
+    $('#i_save').onclick = async () => {
+      $('#i_save').disabled = true;
+      await OS().add(o); renderNav(); toast('تم حفظ الطلب ✓');
+      if (current === 'orders' || current === 'dashboard') nav(current, true);
+      orderModal(o.id);
+    };
+  }
+  window.addEventListener('hashchange', () => { if (!$('#app').hidden) intakeOrder(); });
   function manualOrderModal(after) {
     const items = [];
     openModal('تسجيل طلب يدوي', `
-      <p class="muted" style="margin-bottom:14px;font-size:14px">سجّل الطلبات التي وصلتك عبر واتساب لمتابعة المبيعات والمخزون.</p>
+      <p class="muted" style="margin-bottom:14px;font-size:14px">للطلبات التي وصلتك بدون رابط الطلب (مثلاً عبر مكالمة أو رسالة عادية).</p>
       <div class="fgrid">
         <div class="field"><label>اسم العميل *</label><input class="input" id="m_name"></div>
         <div class="field"><label>الهاتف</label><input class="input" id="m_phone" dir="ltr"></div>
@@ -693,21 +1022,21 @@
       <div class="order-items" id="m_items" style="margin-top:12px"></div>
       <div class="fgrid" style="margin-top:14px">
         <div class="field"><label>رسوم الشحن</label><input class="input" type="number" id="m_ship" value="${D.settings.shippingFee}"></div>
-        <label class="switch" style="align-self:end"><span>خصم المخزون تلقائياً</span><input type="checkbox" id="m_stock" checked></label>
+        <input type="checkbox" id="m_stock" hidden>
       </div>`,
       `<button class="btn btn--light" data-x>إلغاء</button><button class="btn btn--gold" id="m_save">${I.check} حفظ الطلب</button>`);
     const drawItems = () => $('#m_items').innerHTML = items.map((i, n) => `<div><div style="flex:1"><strong class="pname">${esc(i.name)}</strong><small class="muted">${esc(i.size)} ${esc(i.color)}</small></div><span>×${i.qty}</span><strong>${money(i.price * i.qty)}</strong><button class="icon-btn danger" data-rm="${n}">${I.trash}</button></div>`).join('');
     $('#m_items').onclick = (e) => { const b = e.target.closest('[data-rm]'); if (b) { items.splice(+b.dataset.rm, 1); drawItems(); } };
     $('#m_add').onclick = () => {
       const p = D.products.find(x => x.id === $('#m_p').value); if (!p) return;
-      items.push({ pid: p.id, name: p.name, price: p.price, size: $('#m_size').value, color: $('#m_color').value, qty: Math.max(1, +$('#m_qty').value || 1), image: (p.images || [])[0] || '' });
+      items.push({ pid: p.id, code: p.code || '', name: p.name, price: p.price, size: $('#m_size').value, color: $('#m_color').value, qty: Math.max(1, +$('#m_qty').value || 1), image: (p.images || [])[0] || '', cost: costOf(p.id), supplierUrl: PV.get(p.id).supplierUrl || '' });
       drawItems();
     };
     $('[data-x]', $('#modalFoot')).onclick = closeModal;
     $('#m_save').onclick = () => {
       if (!$('#m_name').value.trim() || !items.length) { toast('أدخل اسم العميل وأضف منتجاً واحداً على الأقل', true); return; }
       const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0), shipping = Number($('#m_ship').value) || 0;
-      V.Orders.add({ id: 'VL-' + Date.now().toString().slice(-6), date: Date.now(), status: 'confirmed',
+      OS().add({ id: 'VL-' + Date.now().toString().slice(-6), date: Date.now(), status: 'new', source: 'manual',
         customer: { name: $('#m_name').value, phone: $('#m_phone').value, city: $('#m_city').value, address: $('#m_addr').value },
         items, subtotal, discount: 0, shipping, total: subtotal + shipping, coupon: '' });
       if ($('#m_stock').checked) { items.forEach(i => { const p = D.products.find(x => x.id === i.pid); if (p) p.stock = Math.max(0, p.stock - i.qty); }); persist(); }
@@ -807,10 +1136,18 @@
 
   /* ======================= الإعدادات ======================= */
   function viewSettings(root) {
-    const draft = { settings: V.clone(D.settings) };
+    const draft = { settings: V.clone(D.settings), priv: V.clone(PV.data.settings) };
     formView(root, draft, (d) => {
-      const s = d.settings;
+      const s = d.settings, q = d.priv;
       return `
+      ${card('التسعير والدفع', 'money', `<div class="fgrid">
+        ${F.num('priv.defaultMargin', 'هامش الربح الافتراضي لكل منتج', q.defaultMargin, { hint: 'يُقترح تلقائياً عند إضافة منتج جديد (مثلاً 200 ليرة)' })}
+        ${F.num('priv.defaultExtra', 'تكاليف إضافية افتراضية لكل منتج', q.defaultExtra, { hint: 'شحن، تغليف، عمولات — تُضاف لسعر الشراء' })}
+        ${F.text('priv.bankName', 'اسم البنك', q.bankName, { ph: 'مثال: Ziraat Bankası' })}
+        ${F.text('priv.accountHolder', 'اسم صاحب الحساب', q.accountHolder)}
+        ${F.text('priv.iban', 'رقم IBAN', q.iban, { full: true, dir: 'ltr', ph: 'TR00 0000 0000 0000 0000 0000 00', hint: 'يظهر فقط في رسالة الدفع التي ترسلها أنت للزبون بعد تأكيد التوفر' })}
+      </div>`, '', 'معلومات خاصة بك — لا تظهر في الموقع العام')}
+
       ${card('هوية المتجر', 'star', `<div class="fgrid">
         ${F.text('settings.storeName', 'اسم المتجر (لاتيني)', s.storeName, { dir: 'ltr' })}
         ${F.text('settings.storeNameAr', 'اسم المتجر (عربي)', s.storeNameAr)}
@@ -852,6 +1189,7 @@
 
       ${card('الظهور في محركات البحث (SEO)', 'search', `<div class="fgrid">
         ${F.text('settings.seoTitle', 'عنوان الموقع في نتائج Google', s.seoTitle, { full: true, hint: 'يُفضّل أقل من 60 حرفاً، ويحتوي اسم المتجر وما تبيعه' })}
+        ${F.text('settings.gaId', 'معرّف Google Analytics (لعدّ الزوار)', s.gaId || '', { full: true, dir: 'ltr', ph: 'G-XXXXXXXXXX', hint: 'اختياري — من analytics.google.com' })}
         ${F.area('settings.seoDescription', 'وصف الموقع في نتائج Google', s.seoDescription, { rows: 3, hint: 'يُفضّل بين 120 و160 حرفاً: ماذا تبيع، أين، ولماذا يشتري العميل منك' })}
       </div>`, '', 'هذا ما يظهر للناس عند البحث عن متجرك في Google')}
 
@@ -863,8 +1201,12 @@
       </div><button type="button" class="btn btn--primary" id="changePass" style="margin-top:14px">${I.lock} تغيير كلمة المرور</button>`, '', D.settings.adminPassHash ? 'كلمة مرور مخصصة مفعّلة ✓' : 'تستخدم حالياً كلمة المرور الافتراضية')}`;
     }, (d) => {
       d.settings.whatsapp = String(d.settings.whatsapp).replace(/\D/g, '');
+      d.settings.gaId = String(d.settings.gaId || '').trim().toUpperCase();
+      if (d.settings.gaId && !/^G-[A-Z0-9]{4,20}$/.test(d.settings.gaId)) { toast('معرّف Google Analytics يجب أن يبدأ بـ G-', true); return false; }
       d.settings.adminPassHash = D.settings.adminPassHash;
       D.settings = d.settings;
+      PV.data.settings = Object.assign(PV.data.settings, d.priv);
+      PV.save();
     });
 
     root.onclick = async (e) => {
@@ -879,7 +1221,9 @@
         const a = $('#np1').value, b = $('#np2').value;
         if (a.length < 6) { toast('كلمة المرور يجب أن تكون 6 أحرف على الأقل', true); return; }
         if (a !== b) { toast('كلمتا المرور غير متطابقتين', true); return; }
-        D.settings.adminPassHash = await hash(a);
+        PV.data.adminPassHash = await hash(a);
+        if (V.Cloud.db) D.settings.adminPassHash = PV.data.adminPassHash;
+        await PV.save();
         if (await persist()) { $('#np1').value = $('#np2').value = ''; toast('تم تغيير كلمة المرور ✓'); }
       }
     };
@@ -929,7 +1273,7 @@
     const stamp = () => new Date().toISOString().slice(0, 10);
     if (!V.Cloud.db) bindGhCard(root);
     if ($('#exportPublish')) $('#exportPublish').onclick = async () => { if (await download(JSON.stringify(D, null, 1), 'data.json')) toast('تم تجهيز data.json'); };
-    $('#exportFull').onclick = () => download(JSON.stringify({ type: 'velora-backup', date: Date.now(), data: D, orders: V.Orders.all() }), `velora-backup-${stamp()}.json`);
+    $('#exportFull').onclick = () => download(JSON.stringify({ type: 'velora-backup', date: Date.now(), data: D, orders: OS().all() }), `velora-backup-${stamp()}.json`);
     $('#importBtn').onclick = () => {
       const inp = $('#importFile'); inp.value = '';
       inp.onchange = async () => {
@@ -946,7 +1290,7 @@
       };
       inp.click();
     };
-    $('#clearOrders').onclick = async () => { if (await ask('حذف جميع الطلبات نهائياً؟', 'حذف الكل')) { await V.Orders.clear(); renderNav(); toast('تم حذف الطلبات'); } };
+    $('#clearOrders').onclick = async () => { if (await ask('حذف جميع الطلبات نهائياً؟', 'حذف الكل')) { await OS().clear(); renderNav(); toast('تم حذف الطلبات'); } };
     $('#resetAll').onclick = async () => {
       if (!(await ask('سيتم حذف كل تعديلاتك (المنتجات، الصور، النصوص) وإعادة المتجر لحالته الافتراضية. هل أنت متأكد؟', 'إعادة الضبط'))) return;
       const pass = D.settings.adminPassHash;
@@ -957,21 +1301,23 @@
 
   function ghCardHTML() {
     const c = GH.cfg(), on = GH.ready();
-    return `${on ? `<div class="notice notice--ok" style="margin-bottom:16px">${I.check}<div><strong>النشر المباشر مفعّل.</strong> كل مرة تضغط «حفظ» في أي صفحة من لوحة التحكم، يُنشر التعديل على موقعك تلقائياً ويظهر للزوار خلال دقيقة أو دقيقتين. الصور التي ترفعها تُنشر أيضاً.</div></div>`
-      : `<div class="notice notice--info" style="margin-bottom:16px">${I.alert}<div><strong>اربط لوحة التحكم بموقعك مرة واحدة فقط</strong>، وبعدها كل ما تحفظه يُنشر للزوار تلقائياً.
-        <ol>
-          <li>افتح الرابط: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="text-decoration:underline" dir="ltr">github.com/settings/personal-access-tokens/new</a></li>
-          <li>في خانة <b dir="ltr">Token name</b> اكتب: <b dir="ltr">velora</b>، وفي <b dir="ltr">Expiration</b> اختر <b dir="ltr">No expiration</b> أو مدة طويلة.</li>
-          <li>تحت <b dir="ltr">Repository access</b> اختر <b dir="ltr">Only select repositories</b> ثم اختر <b dir="ltr">velora</b>.</li>
-          <li>تحت <b dir="ltr">Permissions</b> اضغط <b dir="ltr">Add permissions</b> واختر <b dir="ltr">Contents</b>، ثم غيّر صلاحيتها إلى <b dir="ltr">Read and write</b>.</li>
-          <li>اضغط الزر الأخضر <b dir="ltr">Generate token</b> في الأسفل، وانسخ الرمز الذي يبدأ بـ <b dir="ltr">github_pat_</b></li>
-          <li>الصقه في خانة «رمز الوصول» بالأسفل واضغط «حفظ واختبار الاتصال».</li>
-        </ol></div></div>`}
+    const steps = `<ol>
+          <li><b>أنشئ مستودعاً خاصاً للبيانات السرية:</b> افتح <a href="https://github.com/new" target="_blank" rel="noopener" style="text-decoration:underline" dir="ltr">github.com/new</a>، اكتب الاسم <b dir="ltr">velora-private</b>، واختر <b dir="ltr">Private</b> (مهم جداً)، ثم <b dir="ltr">Create repository</b>.</li>
+          <li><b>أنشئ رمز الوصول:</b> افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="text-decoration:underline" dir="ltr">github.com/settings/personal-access-tokens/new</a></li>
+          <li>في <b dir="ltr">Token name</b> اكتب <b dir="ltr">velora</b>، وفي <b dir="ltr">Expiration</b> اختر مدة طويلة.</li>
+          <li>تحت <b dir="ltr">Repository access</b> اختر <b dir="ltr">Only select repositories</b> ثم اختر <b dir="ltr">velora</b> و <b dir="ltr">velora-private</b> معاً.</li>
+          <li>تحت <b dir="ltr">Permissions</b> اضغط <b dir="ltr">Add permissions</b> ← <b dir="ltr">Contents</b> ← غيّرها إلى <b dir="ltr">Read and write</b>.</li>
+          <li>اضغط <b dir="ltr">Generate token</b>، انسخ الرمز (يبدأ بـ <b dir="ltr">github_pat_</b>) والصقه بالأسفل، ثم اضغط «حفظ واختبار الاتصال».</li>
+        </ol>`;
+    return `${on ? `<div class="notice notice--ok" style="margin-bottom:16px">${I.check}<div><strong>النشر المباشر مفعّل.</strong> كل «حفظ» يُنشر على موقعك خلال دقيقة أو دقيقتين، مع صفحة مستقلة لكل منتج وخريطة الموقع لمحركات البحث.
+          ${PV.on() ? `<br><strong>المستودع الخاص متصل ✓</strong> روابط الموردين وأسعار الشراء والطلبات محفوظة فيه ولا يراها أحد غيرك.` : '<br><b style="color:#92400e">المستودع الخاص غير متصل:</b> روابط الموردين والطلبات محفوظة على هذا الجهاز فقط.'}</div></div>`
+      : `<div class="notice notice--info" style="margin-bottom:16px">${I.alert}<div><strong>اربط لوحة التحكم مرة واحدة على كل جهاز تستخدمه</strong> (الكمبيوتر والجوال):${steps}</div></div>`}
       <div class="fgrid">
         <div class="field"><label>اسم حساب GitHub</label><input class="input" id="gh_owner" dir="ltr" value="${esc(c.owner)}"></div>
-        <div class="field"><label>اسم المستودع</label><input class="input" id="gh_repo" dir="ltr" value="${esc(c.repo)}"></div>
-        <div class="field full"><label>رمز الوصول (Token)</label><input class="input" id="gh_token" type="password" dir="ltr" autocomplete="off" placeholder="${on ? '•••••••• (محفوظ — اتركه فارغاً للإبقاء عليه)' : 'github_pat_...'}">
-          <small>يُحفظ في هذا المتصفح فقط ولا يُنشر على الموقع. لا تستخدم لوحة التحكم على جهاز عام أو جهاز شخص آخر.</small></div>
+        <div class="field"><label>مستودع الموقع (عام)</label><input class="input" id="gh_repo" dir="ltr" value="${esc(c.repo)}"></div>
+        <div class="field"><label>مستودع البيانات الخاصة (Private)</label><input class="input" id="gh_priv" dir="ltr" value="${esc(c.privateRepo || 'velora-private')}"></div>
+        <div class="field"><label>رمز الوصول (Token)</label><input class="input" id="gh_token" type="password" dir="ltr" autocomplete="off" placeholder="${on ? '•••••••• (محفوظ — اتركه فارغاً للإبقاء عليه)' : 'github_pat_...'}"></div>
+        <div class="field full"><small>الرمز يُحفظ في هذا المتصفح فقط ولا يُنشر على الموقع. لا تفتح لوحة التحكم على جهاز عام أو جهاز شخص آخر.</small></div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
         <button class="btn btn--gold" id="gh_save">${I.check} حفظ واختبار الاتصال</button>
@@ -981,14 +1327,22 @@
   function bindGhCard(root) {
     $('#gh_save').onclick = async () => {
       const prev = GH.cfg();
-      const cfg = { owner: $('#gh_owner').value.trim(), repo: $('#gh_repo').value.trim(), branch: prev.branch || 'main', token: $('#gh_token').value.trim() || prev.token };
+      const cfg = { owner: $('#gh_owner').value.trim(), repo: $('#gh_repo').value.trim(), privateRepo: $('#gh_priv').value.trim() || 'velora-private',
+        branch: prev.branch || 'main', token: $('#gh_token').value.trim() || prev.token, privateOn: false };
       if (!cfg.owner || !cfg.repo || !cfg.token) { toast('أكمل اسم الحساب واسم المستودع ورمز الوصول', true); return; }
       V.ls.set('velora_gh', cfg);
       $('#gh_save').disabled = true;
       try {
         const repo = await GH.api('');
         if (repo.permissions && repo.permissions.push === false) throw Object.assign(new Error(), { status: 403 });
-        toast('تم الربط بنجاح ✓ — سيتم نشر متجرك الآن');
+        // المستودع الخاص: يجب أن يكون Private فعلاً
+        let privMsg = '';
+        try {
+          const pr = await GH.api('', {}, cfg.privateRepo);
+          if (!pr.private) privMsg = 'تنبيه: مستودع البيانات الخاصة ليس Private! لن نحفظ فيه شيئاً حتى تجعله خاصاً.';
+          else { V.ls.set('velora_gh', { ...cfg, privateOn: true }); await PV.pull(); await PV.save(); }
+        } catch (e) { privMsg = 'تم ربط الموقع، لكن تعذّر الوصول إلى المستودع الخاص: ' + ghError(e); }
+        if (privMsg) toast(privMsg, true); else toast('تم الربط بنجاح ✓ — الموقع والمستودع الخاص متصلان');
         await publish();
         nav(current, true);
       } catch (e) {
@@ -998,8 +1352,8 @@
     };
     if ($('#gh_publish')) $('#gh_publish').onclick = async () => { if (await publish()) toast('تم النشر ✓'); };
     if ($('#gh_off')) $('#gh_off').onclick = async () => {
-      if (!(await ask('إلغاء ربط لوحة التحكم بالموقع؟ ستُحفظ تعديلاتك على هذا الجهاز فقط حتى تربطها من جديد.', 'إلغاء الربط'))) return;
-      V.ls.set('velora_gh', { ...GH.cfg(), token: '' }); setPub('off'); nav(current, true);
+      if (!(await ask('إلغاء ربط لوحة التحكم على هذا الجهاز؟ ستبقى بياناتك محفوظة في GitHub.', 'إلغاء الربط'))) return;
+      V.ls.set('velora_gh', { ...GH.cfg(), token: '', privateOn: false }); setPub('off'); nav(current, true);
     };
   }
 
@@ -1018,6 +1372,7 @@
       if (GH.ready() && !(pubAt && pubAt === D.updatedAt)) { $('#pubState').className = 'tag tag--warn'; $('#pubState').textContent = 'توجد تعديلات لم تُنشر بعد — اضغط هنا'; }
     }
     go();
+    intakeOrder();
   }
   $('#logoutBtn').onclick = () => { try { sessionStorage.removeItem(SESSION); } catch (e) {} showLogin(); };
   let hasSession = false;
@@ -1052,5 +1407,9 @@
   $('#viewStore').href = V.LINKS.store;
   if (V.LINKS.cloud) $('#viewStore').removeAttribute('target');
 
+  if (PV.on()) {
+    $('#loginHint').textContent = 'جاري تحميل بياناتك الخاصة...';
+    try { await PV.pull(); } catch (e) { toast('تعذّر تحميل البيانات الخاصة من GitHub: ' + ghError(e), true); }
+  }
   if (hasSession) startApp(); else showLogin();
 })();
