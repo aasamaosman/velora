@@ -113,6 +113,7 @@
         try {
           await GH.run(() => GH.commit(siteFiles(), 'تحديث المتجر من لوحة التحكم', 'p'));
           V.ls.set('velora_published_at', D.updatedAt);
+          V.markPublished(D);
           setPub('ok'); resolve(true);
         } catch (e) { setPub('err', ghError(e)); toast('تم الحفظ على جهازك، لكن فشل النشر على الموقع: ' + ghError(e), true); resolve(false); }
       }, 1200);
@@ -1173,6 +1174,7 @@ IBAN: ${ps.iban || '—'}
   }
 
   /* ======================= الإعدادات ======================= */
+  let pendingPass = '';
   function viewSettings(root) {
     const draft = { settings: V.clone(D.settings), priv: V.clone(PV.data.settings) };
     formView(root, draft, (d) => {
@@ -1241,10 +1243,20 @@ IBAN: ${ps.iban || '—'}
       d.settings.whatsapp = String(d.settings.whatsapp).replace(/\D/g, '');
       d.settings.gaId = String(d.settings.gaId || '').trim().toUpperCase();
       if (d.settings.gaId && !/^G-[A-Z0-9]{4,20}$/.test(d.settings.gaId)) { toast('معرّف Google Analytics يجب أن يبدأ بـ G-', true); return false; }
+      const np1 = $('#np1') ? $('#np1').value : '', np2 = $('#np2') ? $('#np2').value : '';
+      if (np1 || np2) {
+        if (np1.length < 6) { toast('كلمة المرور يجب أن تكون 6 أحرف على الأقل', true); return false; }
+        if (np1 !== np2) { toast('كلمتا المرور غير متطابقتين', true); return false; }
+        pendingPass = np1;
+      }
       d.settings.adminPassHash = D.settings.adminPassHash;
       D.settings = d.settings;
       PV.data.settings = Object.assign(PV.data.settings, d.priv);
-      PV.save();
+      if (pendingPass) {
+        const np = pendingPass; pendingPass = '';
+        hash(np).then(h => { PV.data.adminPassHash = h; if (V.Cloud.db) D.settings.adminPassHash = h; return PV.save(); })
+          .then(() => toast('تم الحفظ وتغيير كلمة المرور ✓'));
+      } else PV.save();
     });
 
     root.onclick = async (e) => {

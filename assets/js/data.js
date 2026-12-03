@@ -167,16 +167,26 @@
     return next;
   }
 
+  // آخر نسخة منشورة رآها هذا المتصفح (لمعرفة هل نشر جهاز آخر نسخة أحدث)
+  let remoteSeen = 0;
   async function load() {
     let data = ls.get(KEY);
     if (!LINKS.cloud) {
-      // البيانات المنشورة على الموقع؛ نأخذ الأحدث بينها وبين نسخة هذا المتصفح
       try {
         const r = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
-        if (r.ok) { const remote = await r.json(); if (!data || (remote.updatedAt || 0) > (data.updatedAt || 0)) data = remote; }
+        if (r.ok) {
+          const remote = await r.json();
+          remoteSeen = remote.updatedAt || 0;
+          // نسخة هذا المتصفح مبنية على نسخة منشورة معيّنة (basedOn). نأخذ النسخة المنشورة
+          // فقط إذا نُشرت بعدها نسخة جديدة فعلاً، وإلا نُبقي تعديلات صاحب المتجر المحفوظة هنا.
+          const localBase = data ? (data.basedOn != null ? data.basedOn : data.updatedAt || 0) : -1;
+          if (!data || remoteSeen > localBase) data = remote;
+        }
       } catch (e) {}
     }
-    return merge(clone(DEFAULTS), data || {});
+    const out = merge(clone(DEFAULTS), data || {});
+    if (out.basedOn == null || out.basedOn < remoteSeen) out.basedOn = remoteSeen;
+    return out;
   }
 
   // يستدعي cb(data) عند وصول بيانات المتجر من السحابة (وعند كل تحديث)
@@ -191,6 +201,7 @@
   // يحفظ محلياً، وفي السحابة إن كانت متاحة. يعيد {ok, cloud, error}
   async function save(data) {
     data.updatedAt = Date.now();
+    data.basedOn = Math.max(data.basedOn || 0, remoteSeen);
     const local = ls.set(KEY, data);
     if (Cloud.db) {
       const size = JSON.stringify(data).length;
@@ -323,13 +334,16 @@
   function publicData(data) {
     const d = clone(data);
     delete d.settings.adminPassHash;
+    delete d.basedOn;
     (d.products || []).forEach(pr => { delete pr.supplierUrl; delete pr.cost; delete pr.extraCost; delete pr.margin; delete pr.supplierNotes; delete pr.checkedAt; });
     return d;
   }
   const isOut = (pr) => pr.available === false || Number(pr.stock) <= 0;
 
+  function markPublished(data) { remoteSeen = Math.max(remoteSeen, data.updatedAt || 0); data.basedOn = data.updatedAt || 0; ls.set(KEY, data); }
+
   window.Velora = {
-    publicData, isOut,
+    publicData, isOut, markPublished,
     KEY, LINKS, DEFAULTS: clone(DEFAULTS), SIZES, Cloud, initCloud, watchStore, load, save, storageUsage,
     storeImage, Orders, getCart, saveCart, download, money, esc, uid, clone, merge, safeUrl,
     FALLBACK_IMG, applyTheme, ls
