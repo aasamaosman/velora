@@ -195,10 +195,12 @@
       <div class="card__body">
         <span class="card__cat">${esc(catName(p.category))}${p.code ? ` · <span dir="ltr">${esc(p.code)}</span>` : ''}</span>
         <h3 class="card__name">${pageLink(p) ? `<a href="${esc(pageLink(p))}">${esc(p.name)}</a>` : esc(p.name)}</h3>
+        ${p.nameTr ? `<p lang="tr" dir="ltr" style="font-size:13px;color:var(--muted);margin:4px 0 0">${esc(p.nameTr)}</p>` : ''}
         <div class="card__foot">
           <div class="price">${money(p.price)}${sale ? `<del>${money(p.oldPrice)}</del>` : ''}</div>
           <div class="swatches">${(p.colors || []).slice(0, 4).map(c => `<i style="background:${esc(c.hex)}"></i>`).join('')}</div>
         </div>
+        <small style="display:block;margin-top:6px;color:var(--muted);font-size:12px">+ 51 ليرة شحن لكل طلب · Sipariş başına +51 TL kargo</small>
       </div>
     </article>`;
   }
@@ -258,8 +260,10 @@
         <div class="pd__info">
           <span class="card__cat">${esc(catName(p.category))}${p.code ? ` · <span dir="ltr">${esc(p.code)}</span>` : ''}</span>
           <h2 class="pd__name">${esc(p.name)}</h2>
+          ${p.nameTr ? `<p lang="tr" dir="ltr" style="text-align:left;font-weight:700">${esc(p.nameTr)}</p>` : ''}
           <div class="pd__price">${money(p.price)} ${sale ? `<del>${money(p.oldPrice)}</del><span class="save">وفّر ${money(p.oldPrice - p.price)}</span>` : ''}</div>
           ${p.description ? `<p class="pd__desc">${esc(p.description)}</p>` : ''}
+          ${p.descriptionTr ? `<section lang="tr" dir="ltr" style="text-align:left;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)"><strong>${esc(p.nameTr || '')}</strong><p class="pd__desc">${esc(p.descriptionTr)}</p></section>` : ''}
           ${(p.colors || []).length ? `<div><div class="opt__label">اللون <span id="colorName">${esc(st.color)}</span></div>
             <div class="colors">${p.colors.map((c, i) => `<button class="color ${i === 0 ? 'is-active' : ''}" data-color="${esc(c.name)}" title="${esc(c.name)}" style="background:${esc(c.hex)}"></button>`).join('')}</div></div>` : ''}
           ${(p.sizes || []).length ? `<div><div class="opt__label">المقاس <span>EU</span></div>
@@ -270,7 +274,7 @@
             <button class="btn btn--dark" id="addBtn" ${out ? 'disabled style="opacity:.5"' : ''}>${I.cart} أضف للسلة</button>
           </div>
           <button class="btn btn--wa btn--block" id="buyNowBtn" ${out ? 'disabled style="opacity:.5"' : ''}>${I.whatsapp} اطلب الآن عبر واتساب</button>
-          <div class="pd__meta"><span>${I.truck} شحن لكل تركيا</span><span>${I.refresh} استبدال خلال 14 يوم</span><span>${I.shield} منتج أصلي</span></div>
+          <div class="pd__meta"><span>${I.truck} شحن 51 ليرة لكل طلب · 51 TL sipariş başına kargo</span><span>${I.refresh} استبدال خلال 14 يوم</span><span>${I.shield} منتج أصلي</span></div>
         </div>
       </div>`;
 
@@ -507,7 +511,7 @@ ${lines}
       itemListElement: list.map((p, i) => ({
         '@type': 'ListItem', position: i + 1,
         item: {
-          '@type': 'Product', name: p.name, description: p.description || p.name, sku: p.id,
+          '@type': 'Product', name: p.name, alternateName: p.nameTr || undefined, description: [p.description, p.descriptionTr].filter(Boolean).join('\n\n') || p.name, sku: p.id,
           image: (p.images || []).slice(0, 3).map(abs), category: catName(p.category),
           brand: { '@type': 'Brand', name: s.storeName },
           offers: { '@type': 'Offer', price: String(p.price), priceCurrency: 'TRY', url: abs('#product-' + p.id),

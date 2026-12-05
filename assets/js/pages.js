@@ -34,8 +34,8 @@
     const imgs = (p.images || []).map(u => absUrl(u, base));          // روابط كاملة لمحركات البحث والمشاركة
     const shown = (p.images || []).map(u => /^https?:\/\//i.test(u) || u.startsWith('/') ? u : '../' + u.replace(/^\.\//, ''));  // للعرض داخل الصفحة
     const out = isOut(p);
-    const titleAr = `${p.name}${p.nameAr ? ' — ' + p.nameAr : ''} | ${s.storeNameAr} ${s.storeName}`;
-    const descAr = clip(`${p.nameAr || p.name}: ${p.description || ''} السعر ${money(p.price, s)}. توصيل لكل تركيا والطلب عبر واتساب.`, 160);
+    const titleAr = `${p.name} | ${p.nameTr || ''} | ${s.storeNameAr} ${s.storeName}`;
+    const descAr = clip(`${p.name}: ${p.description || ''} السعر ${money(p.price, s)}، والشحن 51 ليرة للطلب. ${p.nameTr || ''}: ${p.descriptionTr || ''} Fiyat ${money(p.price, s)} + sipariş başına 51 TL kargo.`, 320);
     const descTr = clip(`${p.nameTr || p.name} — ${p.descriptionTr || ''} Fiyat: ${money(p.price, s)}. Türkiye geneli teslimat, WhatsApp ile sipariş.`, 160);
     const sizes = (p.sizes || []).join('، ');
     const colors = (p.colors || []).map(c => c.name).filter(Boolean);
@@ -44,7 +44,7 @@
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'Product', '@id': url + '#product', name: p.name, sku: p.code || p.id,
+          '@type': 'Product', '@id': url + '#product', name: p.name, alternateName: p.nameTr || undefined, sku: p.code || p.id,
           description: [p.description, p.descriptionTr].filter(Boolean).join('\n\n') || p.name,
           image: imgs.slice(0, 6), category: cat.name || undefined,
           brand: { '@type': 'Brand', name: p.brand || s.storeName },
@@ -65,6 +65,11 @@
             ...(cat.name ? [{ '@type': 'ListItem', position: 2, name: cat.name, item: base + '#categories' }] : []),
             { '@type': 'ListItem', position: cat.name ? 3 : 2, name: p.name, item: url }
           ]
+        },
+        {
+          '@type': 'WebPage', '@id': url + '#webpage', url,
+          name: `${p.name} | ${p.nameTr || p.name}`, inLanguage: ['ar', 'tr'],
+          isPartOf: { '@id': base + '#website' }, primaryImageOfPage: imgs[0] || undefined
         }
       ]
     };
@@ -74,8 +79,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(clip(titleAr, 70))}</title>
+<title>${esc(clip(titleAr, 110))}</title>
 <meta name="description" content="${esc(descAr)}">
+<meta name="keywords" content="${esc([p.seoKeywordsAr || '', p.seoKeywordsTr || ''].filter(Boolean).join(', '))}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${esc(url)}">
 <meta name="theme-color" content="${esc(s.dark || '#121110')}">
@@ -83,7 +89,7 @@
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="${esc(s.storeNameAr + ' ' + s.storeName)}">
 <meta property="og:locale" content="ar_AR"><meta property="og:locale:alternate" content="tr_TR">
-<meta property="og:title" content="${esc(p.name + ' | ' + s.storeNameAr)}">
+<meta property="og:title" content="${esc(p.name + ' | ' + (p.nameTr || '') + ' | ' + s.storeNameAr)}">
 <meta property="og:description" content="${esc(descAr)}">
 <meta property="og:url" content="${esc(url)}">
 ${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
@@ -128,7 +134,7 @@ ${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
         <a class="btn btn--wa" href="${esc(wa)}" target="_blank" rel="noopener">استفسار عبر واتساب</a>
       </div>
       ${(p.nameTr || p.descriptionTr) ? `<section class="tr" lang="tr" dir="ltr" style="text-align:left"><h2>${esc(p.nameTr || p.name)}</h2>${p.descriptionTr ? `<p class="pd__desc">${esc(p.descriptionTr)}</p>` : ''}<p class="muted" style="font-size:14px">Fiyat: ${money(p.price, s)} · Türkiye geneli teslimat · WhatsApp ile sipariş</p></section>` : ''}
-      <div class="pd__meta"><span>شحن لكل تركيا</span><span>استبدال المقاس خلال 14 يوماً</span><span>الطلب عبر واتساب</span></div>
+      <div class="pd__meta"><span>الشحن 51 ليرة لكل طلب · Sipariş başına 51 TL kargo</span><span>استبدال المقاس خلال 14 يوماً</span><span>الطلب عبر واتساب</span></div>
     </div>
   </article>
 </main>
