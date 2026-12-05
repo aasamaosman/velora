@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1796601540000,
+ "updatedAt": 1796550000000,
  "settings": {
   "storeName": "VELORA",
   "storeNameAr": "فيلورا",
@@ -40,7 +40,7 @@
   "heroImage": "assets/uploads/hero-cutout.webp",
   "stats": [
    {
-    "value": "22",
+    "value": "25",
     "label": "موديل متوفر · Ürün mevcut"
    },
    {
@@ -113,6 +113,117 @@
   }
  ],
  "products": [
+  {
+   "id": "p-vl132",
+   "code": "VL-132",
+   "name": "سنيكرز أسود وأبيض للجنسين — PRO JACK",
+   "nameTr": "PRO JACK Siyah Beyaz Unisex Günlük Spor Ayakkabı",
+   "category": "men",
+   "brand": "PRO JACK",
+   "price": 998,
+   "oldPrice": 0,
+   "description": "حذاء رياضي للجنسين بتصميم أسود وأبيض يناسب الإطلالات اليومية والمشي. الجزء العلوي من الجلد الصناعي مع نعل EVA خفيف ومريح. قالبه منتظم؛ ينصح المشترون باختيار المقاس المعتاد.\n\n• اللون: أسود/أبيض\n• الخامة الخارجية: جلد صناعي\n• النعل: EVA مع قاعدة بولي\n• المقاسات المتاحة حالياً: 36، 37، 38، 39، 40، 41، 43، 44",
+   "descriptionTr": "Siyah-beyaz tasarımıyla günlük kullanım ve yürüyüş için unisex spor ayakkabı. Suni deri üst yüzey ve hafif EVA taban sunar. Regular kalıptır; kullanıcılar genellikle kendi numarasını öneriyor.\n\n• Renk: Siyah/Beyaz\n• Dış materyal: Suni deri\n• Taban: EVA ve poli\n• Şu an listelenen numaralar: 36, 37, 38, 39, 40, 41, 43, 44",
+   "alt": "حذاء PRO JACK رياضي أسود وأبيض للجنسين بنعل EVA",
+   "images": [
+    "https://cdn.dsmcdn.com/ty1945/prod/QC_ENRICHMENT/20260823/04/d8a648d0-05a6-3324-908d-29e69f82c891/1_org_zoom.jpg"
+   ],
+   "sizes": [
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "43",
+    "44"
+   ],
+   "colors": [
+    {
+     "name": "أسود/أبيض",
+     "hex": "#171717"
+    }
+   ],
+   "stock": 99,
+   "available": true,
+   "featured": true,
+   "isNew": true,
+   "active": true,
+   "seoKeywordsAr": "حذاء PRO JACK, حذاء رياضي أسود أبيض, سنيكرز للجنسين في تركيا, حذاء مشي EVA",
+   "seoKeywordsTr": "PRO JACK spor ayakkabı, siyah beyaz unisex sneaker, EVA taban yürüyüş ayakkabısı, Türkiye",
+   "createdAt": 1796550000000
+  },
+  {
+   "id": "p-vl133",
+   "code": "VL-133",
+   "name": "حذاء رجالي يومي أسود وأبيض — PRO JACK",
+   "nameTr": "PRO JACK Siyah Beyaz Erkek Günlük Sneaker",
+   "category": "men",
+   "brand": "PRO JACK",
+   "price": 731,
+   "oldPrice": 0,
+   "description": "سنيكرز رجالي خفيف برباط للاستخدام اليومي والمشي، بتصميم أسود وأبيض ونعل بولي. قالبه منتظم، ومعظم المشترين يفضلون المقاس المعتاد.\n\n• اللون: أسود/أبيض\n• الخامة: نسيج خارجي وبطانة نسيجية\n• الإغلاق: رباط\n• المقاسات المتاحة حالياً: 40، 41، 42، 43",
+   "descriptionTr": "Bağcıklı, hafif erkek sneaker; günlük kullanım ve yürüyüş için siyah-beyaz tasarıma ve poli tabana sahiptir. Regular kalıp; kullanıcılar genellikle kendi numarasını tercih ediyor.\n\n• Renk: Siyah/Beyaz\n• Materyal: Tekstil dış yüzey ve astar\n• Bağlama: Bağcıklı\n• Şu an listelenen numaralar: 40, 41, 42, 43",
+   "alt": "حذاء PRO JACK رجالي أسود وأبيض برباط ونعل بولي",
+   "images": [
+    "https://cdn.dsmcdn.com/ty1946/prod/QC_ENRICHMENT/20260822/01/9ed3be4e-c7be-3a8e-ae1e-fff486b187d9/1_org_zoom.jpg"
+   ],
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43"
+   ],
+   "colors": [
+    {
+     "name": "أسود/أبيض",
+     "hex": "#171717"
+    }
+   ],
+   "stock": 99,
+   "available": true,
+   "featured": true,
+   "isNew": true,
+   "active": true,
+   "seoKeywordsAr": "حذاء رجالي PRO JACK, سنيكرز رجالي أسود أبيض, حذاء يومي ومشي في تركيا",
+   "seoKeywordsTr": "PRO JACK erkek sneaker, siyah beyaz günlük spor ayakkabı, yürüyüş ayakkabısı",
+   "createdAt": 1796550000001
+  },
+  {
+   "id": "p-vl134",
+   "code": "VL-134",
+   "name": "سنيكرز أسود بمقاسات كبيرة 45–47 — NEXSOLL",
+   "nameTr": "NEXSOLL Büyük Numara Ortopedik Sneaker (45–47)",
+   "category": "men",
+   "brand": "NEXSOLL",
+   "price": 943,
+   "oldPrice": 0,
+   "description": "حذاء سنيكرز أسود بمقاسات كبيرة، مناسب لمن يبحث عن مقاسات 45 إلى 47. تصميم خفيف بسطح نسيجي محبوك ورباط، مع بطانة EVA ونعل بولي مسطح.\n\n• اللون: أسود\n• الخامة الخارجية: نسيج محبوك\n• البطانة: EVA\n• النعل: بولي مسطح\n• المقاسات المعروضة: 45، 46، 47",
+   "descriptionTr": "45–47 numara arayanlar için büyük numara siyah sneaker. Hafif, bağcıklı dokuma yüzey; EVA astar ve düz poli taban.\n\n• Renk: Siyah\n• Dış materyal: Dokuma\n• İç astar: EVA\n• Taban: Düz poli\n• Listelenen numaralar: 45, 46, 47",
+   "alt": "حذاء NEXSOLL أسود بمقاسات كبيرة من 45 إلى 47",
+   "images": [
+    "https://cdn.dsmcdn.com/ty2011/prod/QC_ENRICHMENT/20261106/18/4872ba40-2e81-36e7-b50b-607c0aed773b/1_org_zoom.jpg"
+   ],
+   "sizes": [
+    "45",
+    "46",
+    "47"
+   ],
+   "colors": [
+    {
+     "name": "أسود",
+     "hex": "#111111"
+    }
+   ],
+   "stock": 99,
+   "available": true,
+   "featured": true,
+   "isNew": true,
+   "active": true,
+   "seoKeywordsAr": "حذاء مقاسات كبيرة 45 46 47, سنيكرز رجالي كبير, حذاء NEXSOLL أسود",
+   "seoKeywordsTr": "büyük numara sneaker 45 46 47, NEXSOLL erkek ayakkabı, siyah hafif spor ayakkabı",
+   "createdAt": 1796550000002
+  },
   {
    "id": "p-vl130",
    "code": "VL-130",
