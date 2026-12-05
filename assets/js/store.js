@@ -37,6 +37,21 @@
   const catName = (id) => (D.categories.find(c => c.id === id) || {}).name || '';
   const findP = (id) => D.products.find(p => p.id === id);
 
+  const normalizeSearch = (value) => String(value ?? '').normalize('NFKD').toLowerCase()
+    .replace(/\p{M}|\u0640/gu, '').replace(/ı/g, 'i')
+    .replace(/[٠-٩۰-۹]/g, (n) => String(n.charCodeAt(0) & 15))
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const searchTerms = (value) => normalizeSearch(value).replace(/\bvl +(?=\d)/g, 'vl').split(' ').filter(Boolean);
+  const searchCategoriesTr = { men: 'erkek ayakkabı', women: 'kadın spor ayakkabı sneaker', boots: 'kadın kışlık bot' };
+  function matchesSearch(p, terms) {
+    const code = normalizeSearch(p.code).replace(/ /g, '');
+    const text = normalizeSearch([p.name, p.nameTr, catName(p.category), searchCategoriesTr[p.category],
+      p.description, p.descriptionTr, code, p.id].join(' '));
+    return terms.every((term) => /^\d{2}$/.test(term)
+      ? (p.sizes || []).some((size) => normalizeSearch(size) === term)
+      : text.includes(term));
+  }
+
   /* ---------------- render: layout ---------------- */
   function logoHTML(light) {
     const txt = S().logoText !== false ? `<span><span class="logo__name">${esc(S().storeName)}</span><span class="logo__ar">${esc(S().storeNameAr)}</span></span>` : '';
@@ -192,8 +207,8 @@
     let list = activeProducts();
     if (filter.cat === '__sale') list = list.filter(p => p.oldPrice > p.price);
     else if (filter.cat !== 'all') list = list.filter(p => p.category === filter.cat);
-    const q = filter.q.trim().toLowerCase();
-    if (q) list = list.filter(p => (p.name + ' ' + catName(p.category) + ' ' + (p.description || '')).toLowerCase().includes(q));
+    const terms = searchTerms(filter.q);
+    if (terms.length) list = list.filter((p) => matchesSearch(p, terms));
     const sorters = {
       featured: (a, b) => (b.featured - a.featured) || (b.createdAt - a.createdAt),
       new: (a, b) => (b.isNew - a.isNew) || (b.createdAt - a.createdAt),
@@ -368,7 +383,10 @@
   /* ---------------- checkout -> WhatsApp ---------------- */
   function waLink(text) {
     const num = String(S().whatsapp || '').replace(/\D/g, '');
-    return `https://wa.me/${num}${text ? '?text=' + encodeURIComponent(text) : ''}`;
+    const source = new URLSearchParams(location.search).get('src') || '';
+    const sourceCode = /^(FB|IG|YT|TK|WA)-[A-Z0-9-]{1,20}$/.test(source) ? source : '';
+    const message = sourceCode ? [text, 'رمز المصدر / Kaynak: ' + sourceCode].filter(Boolean).join('\n') : text;
+    return `https://wa.me/${num}${message ? '?text=' + encodeURIComponent(message) : ''}`;
   }
   function resetCheckout() { $('#checkoutForm').hidden = false; const d = $('#checkoutDone'); d.hidden = true; d.innerHTML = ''; }
   function openCheckout() {
@@ -440,9 +458,9 @@ ${lines}
   /* ---------------- search overlay ---------------- */
   $('#searchBtn').onclick = () => { open('#searchOverlay'); $('#globalSearch').value = ''; $('#searchResults').innerHTML = ''; setTimeout(() => $('#globalSearch').focus(), 50); };
   $('#globalSearch').oninput = (e) => {
-    const q = e.target.value.trim().toLowerCase();
-    if (!q) { $('#searchResults').innerHTML = ''; return; }
-    const res = activeProducts().filter(p => (p.name + ' ' + catName(p.category)).toLowerCase().includes(q)).slice(0, 8);
+    const terms = searchTerms(e.target.value);
+    if (!terms.length) { $('#searchResults').innerHTML = ''; return; }
+    const res = activeProducts().filter((p) => matchesSearch(p, terms)).slice(0, 8);
     $('#searchResults').innerHTML = res.length ? res.map(p => `<button class="sr" data-id="${esc(p.id)}">${imgTag((p.images || [])[0], p.name)}<div><strong>${esc(p.name)}</strong><span>${money(p.price)} · ${esc(catName(p.category))}</span></div></button>`).join('')
       : '<p class="muted" style="padding:14px">لا توجد نتائج</p>';
     $$('.sr').forEach(b => b.onclick = () => { close('#searchOverlay'); openProduct(b.dataset.id); });
