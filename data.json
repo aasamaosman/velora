@@ -40,16 +40,16 @@
   "heroImage": "assets/uploads/hero-cutout.webp",
   "stats": [
    {
-    "value": "20",
-    "label": "موديل متوفر الآن"
+    "value": "22",
+    "label": "موديل متوفر · Ürün mevcut"
    },
    {
-    "value": "مجاني",
-    "label": "شحن لكل تركيا"
+    "value": "51 ₺",
+    "label": "شحن لكل طلب · Sipariş başına kargo"
    },
    {
     "value": "✓",
-    "label": "نؤكد التوفر قبل الدفع"
+    "label": "نؤكد المقاس قبل الدفع · Stok teyidi"
    }
   ],
   "marquee": "VELORA • ELEGANCE • COMFORT • RUN • STREET • STYLE",
