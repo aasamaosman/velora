@@ -1,1115 +1,1255 @@
 {
- "version": 2,
- "updatedAt": 1796601540001,
- "settings": {
-  "storeName": "VELORA",
-  "storeNameAr": "فيلورا",
-  "tagline": "أناقة في كل خطوة",
-  "logo": "assets/img/logo-mark.png",
-  "logoFull": "assets/img/logo.png",
-  "logoText": true,
-  "whatsapp": "905388663164",
-  "currency": "₺",
-  "currencyPosition": "after",
-  "primary": "#c29a52",
-  "dark": "#121110",
-  "cream": "#f8f1e8",
-  "shippingFee": 51,
-  "freeShippingOver": 0,
-  "phone": "+90 538 866 31 64",
-  "email": "info@velora.store",
-  "address": "إسطنبول، تركيا",
-  "workingHours": "يومياً 10:00 - 22:00",
-  "instagram": "https://instagram.com/",
-  "tiktok": "https://tiktok.com/",
-  "facebook": "",
-  "x": "",
-  "announcementOn": true,
-  "announcement": "رسوم شحن ثابتة 51 ليرة لكل طلب داخل تركيا · Türkiye genelinde sipariş başına 51 TL kargo — نؤكد توفر المقاس قبل الدفع",
-  "footerText": "فيلورا متجر متخصص في الأحذية الرياضية والعصرية، نختار لك كل زوج بعناية ليمنحك الراحة والأداء والأناقة في كل خطوة.",
-  "seoTitle": "فيلورا VELORA | أحذية رياضية في تركيا — Türkiye'de Spor Ayakkabı",
-  "seoDescription": "تسوّق أحذية رياضية وسنيكرز رجالية وللجنسين من فيلورا في تركيا، مع تأكيد المقاس قبل الدفع. شحن 51 ليرة للطلب. Türkiye'de erkek ve unisex spor ayakkabı ve sneaker; sipariş başına 51 TL kargo."
- },
- "home": {
-  "heroBadge": "تشكيلة 2026 الجديدة",
-  "heroTitle": "أناقة في",
-  "heroHighlight": "كل خطوة",
-  "heroSubtitle": "أحذية رياضية وعصرية تجمع بين الراحة والأداء والإطلالة الراقية. من صالة التدريب إلى شوارع المدينة، فيلورا ترافق كل خطوة.",
-  "heroBtn": "تسوّق الآن",
-  "heroBtn2": "استكشف الأقسام",
-  "heroImage": "assets/uploads/hero-cutout.webp",
-  "stats": [
-   {
-    "value": "25",
-    "label": "موديل متوفر · Ürün mevcut"
-   },
-   {
-    "value": "51 ₺",
-    "label": "شحن لكل طلب · Sipariş başına kargo"
-   },
-   {
-    "value": "✓",
-    "label": "نؤكد المقاس قبل الدفع · Stok teyidi"
-   }
-  ],
-  "marquee": "VELORA • ELEGANCE • COMFORT • RUN • STREET • STYLE",
-  "shopTitle": "أحدث المنتجات",
-  "shopSubtitle": "اختر مقاسك ولونك واطلب مباشرة عبر واتساب",
-  "promoOn": true,
-  "promoBadge": "شتاء 2026",
-  "promoTitle": "بوتات شتوية دافئة ومبطّنة",
-  "promoText": "بوتات نسائية من الشامواه مبطّنة من الداخل، بنعل سميك مريح — مقاسات محدودة.",
-  "promoBtn": "تسوّق البوتات",
-  "promoImage": "assets/uploads/vl-125-1.webp",
-  "features": [
-   {
-    "icon": "truck",
-    "title": "رسوم شحن واضحة",
-    "text": "رسوم ثابتة 51 ليرة لكل طلب في جميع المدن التركية · Türkiye genelinde sipariş başına 51 TL kargo."
-   },
-   {
-    "icon": "shield",
-    "title": "نؤكد قبل الدفع",
-    "text": "نتحقق من توفر مقاسك أولاً، ثم ترسل التحويل البنكي"
-   },
-   {
-    "icon": "refresh",
-    "title": "استبدال سهل",
-    "text": "استبدال المقاس مجاناً خلال 14 يوماً"
-   },
-   {
-    "icon": "chat",
-    "title": "دعم مباشر",
-    "text": "فريقنا متاح عبر واتساب للإجابة على استفساراتك"
-   }
-  ],
-  "aboutOn": true,
-  "aboutTitle": "قصة فيلورا",
-  "aboutText": "بدأت فيلورا بفكرة بسيطة: الحذاء الجيد يغيّر يومك. نختار موديلاتنا من أفضل المصنّعين ونختبرها لنضمن لك الراحة والمتانة والإطلالة العصرية. سواء كنت عدّاءً أو تبحث عن حذاء يومي أنيق، لدينا ما يناسبك.",
-  "aboutImage": "assets/uploads/vl-111-1.webp",
-  "testimonialsOn": false,
-  "testimonials": []
- },
- "categories": [
-  {
-   "id": "men",
-   "name": "أحذية رجالية",
-   "image": "assets/uploads/vl-113-1.webp"
+  "version": 2,
+  "updatedAt": 1797544144401,
+  "settings": {
+    "storeName": "VELORA",
+    "storeNameAr": "فيلورا",
+    "tagline": "أناقة في كل خطوة",
+    "logo": "assets/img/logo-mark.png",
+    "logoFull": "assets/img/logo.png",
+    "logoText": true,
+    "whatsapp": "905388663164",
+    "currency": "₺",
+    "currencyPosition": "after",
+    "primary": "#c29a52",
+    "dark": "#121110",
+    "cream": "#f8f1e8",
+    "shippingFee": 51,
+    "freeShippingOver": 0,
+    "phone": "+90 538 866 31 64",
+    "email": "info@velora.store",
+    "address": "إسطنبول، تركيا",
+    "workingHours": "يومياً 10:00 - 22:00",
+    "instagram": "https://instagram.com/",
+    "tiktok": "https://tiktok.com/",
+    "facebook": "",
+    "x": "",
+    "announcementOn": true,
+    "announcement": "رسوم شحن ثابتة 51 ليرة لكل طلب داخل تركيا · Türkiye genelinde sipariş başına 51 TL kargo — نؤكد توفر المقاس قبل الدفع",
+    "footerText": "فيلورا متجر متخصص في الأحذية الرياضية والعصرية، نختار لك كل زوج بعناية ليمنحك الراحة والأداء والأناقة في كل خطوة.",
+    "seoTitle": "فيلورا VELORA | أحذية رياضية في تركيا — Türkiye'de Spor Ayakkabı",
+    "seoDescription": "تسوّق أحذية رياضية وسنيكرز رجالية وللجنسين من فيلورا في تركيا، مع تأكيد المقاس قبل الدفع. شحن 51 ليرة للطلب. Türkiye'de erkek ve unisex spor ayakkabı ve sneaker; sipariş başına 51 TL kargo."
   },
-  {
-   "id": "women",
-   "name": "أحذية رياضية نسائية",
-   "image": "assets/uploads/vl-120-1.webp"
+  "home": {
+    "heroBadge": "تشكيلة 2026 الجديدة",
+    "heroTitle": "أناقة في",
+    "heroHighlight": "كل خطوة",
+    "heroSubtitle": "أحذية رياضية وعصرية تجمع بين الراحة والأداء والإطلالة الراقية. من صالة التدريب إلى شوارع المدينة، فيلورا ترافق كل خطوة.",
+    "heroBtn": "تسوّق الآن",
+    "heroBtn2": "استكشف الأقسام",
+    "heroImage": "assets/uploads/hero-cutout.webp",
+    "stats": [
+      {
+        "value": "25",
+        "label": "موديل متوفر · Ürün mevcut"
+      },
+      {
+        "value": "51 ₺",
+        "label": "شحن لكل طلب · Sipariş başına kargo"
+      },
+      {
+        "value": "✓",
+        "label": "نؤكد المقاس قبل الدفع · Stok teyidi"
+      }
+    ],
+    "marquee": "VELORA • ELEGANCE • COMFORT • RUN • STREET • STYLE",
+    "shopTitle": "أحدث المنتجات",
+    "shopSubtitle": "اختر مقاسك ولونك واطلب مباشرة عبر واتساب",
+    "promoOn": true,
+    "promoBadge": "شتاء 2026",
+    "promoTitle": "بوتات شتوية دافئة ومبطّنة",
+    "promoText": "بوتات نسائية من الشامواه مبطّنة من الداخل، بنعل سميك مريح — مقاسات محدودة.",
+    "promoBtn": "تسوّق البوتات",
+    "promoImage": "assets/uploads/vl-125-1.webp",
+    "features": [
+      {
+        "icon": "truck",
+        "title": "رسوم شحن واضحة",
+        "text": "رسوم ثابتة 51 ليرة لكل طلب في جميع المدن التركية · Türkiye genelinde sipariş başına 51 TL kargo."
+      },
+      {
+        "icon": "shield",
+        "title": "نؤكد قبل الدفع",
+        "text": "نتحقق من توفر مقاسك أولاً، ثم ترسل التحويل البنكي"
+      },
+      {
+        "icon": "refresh",
+        "title": "استبدال سهل",
+        "text": "استبدال المقاس مجاناً خلال 14 يوماً"
+      },
+      {
+        "icon": "chat",
+        "title": "دعم مباشر",
+        "text": "فريقنا متاح عبر واتساب للإجابة على استفساراتك"
+      }
+    ],
+    "aboutOn": true,
+    "aboutTitle": "قصة فيلورا",
+    "aboutText": "بدأت فيلورا بفكرة بسيطة: الحذاء الجيد يغيّر يومك. نختار موديلاتنا من أفضل المصنّعين ونختبرها لنضمن لك الراحة والمتانة والإطلالة العصرية. سواء كنت عدّاءً أو تبحث عن حذاء يومي أنيق، لدينا ما يناسبك.",
+    "aboutImage": "assets/uploads/vl-111-1.webp",
+    "testimonialsOn": false,
+    "testimonials": []
   },
-  {
-   "id": "boots",
-   "name": "بوت نسائي شتوي",
-   "image": "assets/uploads/vl-124-1.webp"
-  },
-  {
-   "id": "unisex",
-   "name": "أحذية للجنسين · Unisex Ayakkabılar",
-   "image": "https://cdn.dsmcdn.com/mnresize/620/920/ty1031/product/media/images/prod/SPM/PIM/20231102/23/e4b37cd1-ba3e-3fd4-97fc-6ec27983ba9a/1_org_zoom.jpg"
-  }
- ],
- "products": [
-  {
-   "id": "p-vl132",
-   "code": "VL-132",
-   "name": "سنيكرز أسود وأبيض للجنسين — PRO JACK",
-   "nameTr": "PRO JACK Siyah Beyaz Unisex Günlük Spor Ayakkabı",
-   "category": "men",
-   "brand": "PRO JACK",
-   "price": 998,
-   "oldPrice": 0,
-   "description": "حذاء رياضي للجنسين بتصميم أسود وأبيض يناسب الإطلالات اليومية والمشي. الجزء العلوي من الجلد الصناعي مع نعل EVA خفيف ومريح. قالبه منتظم؛ ينصح المشترون باختيار المقاس المعتاد.\n\n• اللون: أسود/أبيض\n• الخامة الخارجية: جلد صناعي\n• النعل: EVA مع قاعدة بولي\n• المقاسات المتاحة حالياً: 36، 37، 38، 39، 40، 41، 43، 44",
-   "descriptionTr": "Siyah-beyaz tasarımıyla günlük kullanım ve yürüyüş için unisex spor ayakkabı. Suni deri üst yüzey ve hafif EVA taban sunar. Regular kalıptır; kullanıcılar genellikle kendi numarasını öneriyor.\n\n• Renk: Siyah/Beyaz\n• Dış materyal: Suni deri\n• Taban: EVA ve poli\n• Şu an listelenen numaralar: 36, 37, 38, 39, 40, 41, 43, 44",
-   "alt": "حذاء PRO JACK رياضي أسود وأبيض للجنسين بنعل EVA",
-   "images": [
-    "https://cdn.dsmcdn.com/ty1945/prod/QC_ENRICHMENT/20260823/04/d8a648d0-05a6-3324-908d-29e69f82c891/1_org_zoom.jpg"
-   ],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40",
-    "41",
-    "43",
-    "44"
-   ],
-   "colors": [
+  "categories": [
     {
-     "name": "أسود/أبيض",
-     "hex": "#171717"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": true,
-   "isNew": true,
-   "active": true,
-   "seoKeywordsAr": "حذاء PRO JACK, حذاء رياضي أسود أبيض, سنيكرز للجنسين في تركيا, حذاء مشي EVA",
-   "seoKeywordsTr": "PRO JACK spor ayakkabı, siyah beyaz unisex sneaker, EVA taban yürüyüş ayakkabısı, Türkiye",
-   "createdAt": 1796550000000
-  },
-  {
-   "id": "p-vl133",
-   "code": "VL-133",
-   "name": "حذاء رجالي يومي أسود وأبيض — PRO JACK",
-   "nameTr": "PRO JACK Siyah Beyaz Erkek Günlük Sneaker",
-   "category": "men",
-   "brand": "PRO JACK",
-   "price": 731,
-   "oldPrice": 0,
-   "description": "سنيكرز رجالي خفيف برباط للاستخدام اليومي والمشي، بتصميم أسود وأبيض ونعل بولي. قالبه منتظم، ومعظم المشترين يفضلون المقاس المعتاد.\n\n• اللون: أسود/أبيض\n• الخامة: نسيج خارجي وبطانة نسيجية\n• الإغلاق: رباط\n• المقاسات المتاحة حالياً: 40، 41، 42، 43",
-   "descriptionTr": "Bağcıklı, hafif erkek sneaker; günlük kullanım ve yürüyüş için siyah-beyaz tasarıma ve poli tabana sahiptir. Regular kalıp; kullanıcılar genellikle kendi numarasını tercih ediyor.\n\n• Renk: Siyah/Beyaz\n• Materyal: Tekstil dış yüzey ve astar\n• Bağlama: Bağcıklı\n• Şu an listelenen numaralar: 40, 41, 42, 43",
-   "alt": "حذاء PRO JACK رجالي أسود وأبيض برباط ونعل بولي",
-   "images": [
-    "https://cdn.dsmcdn.com/ty1946/prod/QC_ENRICHMENT/20260822/01/9ed3be4e-c7be-3a8e-ae1e-fff486b187d9/1_org_zoom.jpg"
-   ],
-   "sizes": [
-    "40",
-    "41",
-    "42",
-    "43"
-   ],
-   "colors": [
-    {
-     "name": "أسود/أبيض",
-     "hex": "#171717"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": true,
-   "isNew": true,
-   "active": true,
-   "seoKeywordsAr": "حذاء رجالي PRO JACK, سنيكرز رجالي أسود أبيض, حذاء يومي ومشي في تركيا",
-   "seoKeywordsTr": "PRO JACK erkek sneaker, siyah beyaz günlük spor ayakkabı, yürüyüş ayakkabısı",
-   "createdAt": 1796550000001
-  },
-  {
-   "id": "p-vl134",
-   "code": "VL-134",
-   "name": "سنيكرز أسود بمقاسات كبيرة 45–47 — NEXSOLL",
-   "nameTr": "NEXSOLL Büyük Numara Ortopedik Sneaker (45–47)",
-   "category": "men",
-   "brand": "NEXSOLL",
-   "price": 943,
-   "oldPrice": 0,
-   "description": "حذاء سنيكرز أسود بمقاسات كبيرة، مناسب لمن يبحث عن مقاسات 45 إلى 47. تصميم خفيف بسطح نسيجي محبوك ورباط، مع بطانة EVA ونعل بولي مسطح.\n\n• اللون: أسود\n• الخامة الخارجية: نسيج محبوك\n• البطانة: EVA\n• النعل: بولي مسطح\n• المقاسات المعروضة: 45، 46، 47",
-   "descriptionTr": "45–47 numara arayanlar için büyük numara siyah sneaker. Hafif, bağcıklı dokuma yüzey; EVA astar ve düz poli taban.\n\n• Renk: Siyah\n• Dış materyal: Dokuma\n• İç astar: EVA\n• Taban: Düz poli\n• Listelenen numaralar: 45, 46, 47",
-   "alt": "حذاء NEXSOLL أسود بمقاسات كبيرة من 45 إلى 47",
-   "images": [
-    "https://cdn.dsmcdn.com/ty2011/prod/QC_ENRICHMENT/20261106/18/4872ba40-2e81-36e7-b50b-607c0aed773b/1_org_zoom.jpg"
-   ],
-   "sizes": [
-    "45",
-    "46",
-    "47"
-   ],
-   "colors": [
-    {
-     "name": "أسود",
-     "hex": "#111111"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": true,
-   "isNew": true,
-   "active": true,
-   "seoKeywordsAr": "حذاء مقاسات كبيرة 45 46 47, سنيكرز رجالي كبير, حذاء NEXSOLL أسود",
-   "seoKeywordsTr": "büyük numara sneaker 45 46 47, NEXSOLL erkek ayakkabı, siyah hafif spor ayakkabı",
-   "createdAt": 1796550000002
-  },
-  {
-   "id": "p-vl130",
-   "code": "VL-130",
-   "name": "سنيكرز رجالي يومي أبيض وأسود",
-   "nameAr": "حذاء سنيكرز رجالي يومي أبيض وأسود",
-   "nameTr": "Mayback Erkek Günlük Sneaker Ayakkabı — Beyaz/Siyah",
-   "brand": "Mayback",
-   "category": "men",
-   "price": 853,
-   "oldPrice": 0,
-   "description": "حذاء يومي بتصميم سنيكرز أبيض وأسود ورباط أمامي. الخامة الخارجية والبطانة من النسيج، والنعل السفلي من البولي. المقاسات الأوروبية الظاهرة حالياً: 36، 37، 38، 40، 41، 42، 44. نؤكد توفر المقاس قبل الدفع.",
-   "descriptionTr": "Bağcıklı beyaz-siyah günlük sneaker. Dış materyali ve astarı tekstil, alt tabanı polidir. Şu an görüntülenen Avrupa bedenleri: 36, 37, 38, 40, 41, 42 ve 44. Sipariş öncesi stok teyidi yapılır.",
-   "alt": "سنيكرز رجالي يومي أبيض وأسود من Mayback — Mayback erkek günlük beyaz siyah sneaker",
-   "seoKeywordsAr": "حذاء رجالي يومي, سنيكرز أبيض وأسود, حذاء رياضي رجالي, حذاء برباط, أحذية رجالية تركيا",
-   "seoKeywordsTr": "erkek günlük sneaker, beyaz siyah erkek spor ayakkabı, bağcıklı sneaker, günlük erkek ayakkabısı, Türkiye erkek ayakkabı",
-   "images": [
-    "https://cdn.dsmcdn.com/mnresize/420/620/ty1966/prod/QC_ENRICHMENT/20260930/18/91cd596c-469b-3795-ba3e-9d91769ef550/1_org_zoom.jpg",
-    "https://cdn.dsmcdn.com/mnresize/420/620/ty1967/prod/QC_ENRICHMENT/20260930/18/ad7fdfc4-5d21-309d-938c-9b541aac6d0b/1_org_zoom.jpg"
-   ],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "40",
-    "41",
-    "42",
-    "44"
-   ],
-   "colors": [
-    {
-     "name": "أبيض/أسود",
-     "hex": "#f3f3f3"
+      "id": "men",
+      "name": "أحذية رجالية",
+      "image": "assets/uploads/vl-113-1.webp"
     },
     {
-     "name": "أسود/أبيض",
-     "hex": "#222222"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": true,
-   "isNew": true,
-   "active": true,
-   "createdAt": 1796515200000
-  },
-  {
-   "id": "p-vl131",
-   "code": "VL-131",
-   "name": "سنيكرز يومي أبيض للجنسين — MUWAGO",
-   "nameAr": "حذاء سنيكرز يومي أبيض للجنسين",
-   "nameTr": "MUWAGO Unisex Günlük Sneaker — Beyaz",
-   "brand": "MUWAGO",
-   "category": "unisex",
-   "price": 946,
-   "oldPrice": 0,
-   "description": "سنيكرز أبيض للجنسين برباط أمامي، بخامة خارجية من المايكروفايبر، وبطانة من الجلد الصناعي، ونعل داخلي Memory Foam ونعل سفلي مطاطي. المقاسات الأوروبية الظاهرة حالياً: 31، 32، 36، 37، 38، 39، 40، 41. نؤكد توفر المقاس قبل الدفع.",
-   "descriptionTr": "Bağcıklı beyaz unisex sneaker. Dış materyali mikrofiber, astarı suni deri; iç tabanı Memory Foam, alt tabanı kauçuktur. Şu an görüntülenen Avrupa bedenleri: 31, 32, 36, 37, 38, 39, 40 ve 41. Sipariş öncesi stok teyidi yapılır.",
-   "alt": "سنيكرز أبيض يومي للجنسين MUWAGO — beyaz unisex günlük sneaker",
-   "seoKeywordsAr": "حذاء للجنسين أبيض, سنيكرز أبيض, حذاء يومي برباط, نعل Memory Foam, أحذية للجنسين تركيا",
-   "seoKeywordsTr": "beyaz unisex sneaker, MUWAGO günlük sneaker, Memory Foam tabanlı ayakkabı, mikrofiber sneaker, Türkiye unisex ayakkabı",
-   "images": [
-    "https://cdn.dsmcdn.com/mnresize/620/920/ty1031/product/media/images/prod/SPM/PIM/20231102/23/e4b37cd1-ba3e-3fd4-97fc-6ec27983ba9a/1_org_zoom.jpg",
-    "https://cdn.dsmcdn.com/mnresize/620/920/ty1030/product/media/images/prod/SPM/PIM/20231102/23/ff70ef1e-5aa8-364e-b9a5-3de4180b0e4d/1_org_zoom.jpg"
-   ],
-   "sizes": [
-    "31",
-    "32",
-    "36",
-    "37",
-    "38",
-    "39",
-    "40",
-    "41"
-   ],
-   "colors": [
+      "id": "women",
+      "name": "أحذية رياضية نسائية",
+      "image": "assets/uploads/vl-120-1.webp"
+    },
     {
-     "name": "أبيض · Beyaz",
-     "hex": "#f7f7f5"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": true,
-   "isNew": true,
-   "active": true,
-   "createdAt": 1796515200001
-  },
-  {
-   "id": "p-vl110",
-   "code": "VL-110",
-   "name": "حذاء رجالي أوت دور — أسود/رمادي",
-   "nameTr": "Outdoor Erkek Ayakkabı Siyah Füme",
-   "category": "men",
-   "price": 975,
-   "oldPrice": 0,
-   "description": "حذاء رجالي متين بطابع الأوت دور، بنعل ممسك يناسب المشي اليومي والرحلات والطقس المتقلب.\n\n• اللون: أسود/رمادي\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 2 سم\n• ارتفاع الحذاء: 11 سم",
-   "descriptionTr": "Günlük yürüyüş ve şehir dışı kullanım için dayanıklı, kaymaz tabanlı outdoor erkek ayakkabı.\n\n• Renk: Siyah Füme\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 2 cm\n• Ayakkabı yüksekliği: 11 cm",
-   "alt": "حذاء رجالي أوت دور أسود/رمادي",
-   "images": [
-    "assets/uploads/vl-110-1.webp",
-    "assets/uploads/vl-110-2.webp",
-    "assets/uploads/vl-110-3.webp",
-    "assets/uploads/vl-110-4.webp",
-    "assets/uploads/vl-110-5.webp",
-    "assets/uploads/vl-110-6.webp"
-   ],
-   "sizes": [
-    "40",
-    "41"
-   ],
-   "colors": [
+      "id": "boots",
+      "name": "بوت نسائي شتوي",
+      "image": "assets/uploads/vl-124-1.webp"
+    },
     {
-     "name": "أسود/رمادي",
-     "hex": "#2f2f33"
+      "id": "unisex",
+      "name": "أحذية للجنسين · Unisex Ayakkabılar",
+      "image": "https://cdn.dsmcdn.com/mnresize/620/920/ty1031/product/media/images/prod/SPM/PIM/20231102/23/e4b37cd1-ba3e-3fd4-97fc-6ec27983ba9a/1_org_zoom.jpg"
     }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": true,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796300000000
-  },
-  {
-   "id": "p-vl111",
-   "code": "VL-111",
-   "name": "بوت رجالي برباط بنعل سميك — أسود",
-   "nameTr": "Bağcıklı Kalın Taban Erkek Bot Siyah",
-   "category": "men",
-   "price": 1125,
-   "oldPrice": 0,
-   "description": "بوت رجالي عالي الرقبة برباط ونعل سميك، يمنح ثباتاً ودفئاً في الشتاء ويناسب الإطلالات الكاجوال.\n\n• اللون: أسود\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 1 سم\n• ارتفاع الكعب: 4 سم\n• ارتفاع الحذاء: 18 سم",
-   "descriptionTr": "Kalın tabanlı, bağcıklı ve bilekli erkek bot; kış günlerinde sağlam ve şık bir seçim.\n\n• Renk: Siyah\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 1 cm\n• Topuk: 4 cm\n• Ayakkabı yüksekliği: 18 cm",
-   "alt": "بوت رجالي برباط بنعل سميك أسود",
-   "images": [
-    "assets/uploads/vl-111-1.webp",
-    "assets/uploads/vl-111-2.webp",
-    "assets/uploads/vl-111-3.webp",
-    "assets/uploads/vl-111-4.webp",
-    "assets/uploads/vl-111-5.webp",
-    "assets/uploads/vl-111-6.webp"
-   ],
-   "sizes": [
-    "40",
-    "41",
-    "42"
-   ],
-   "colors": [
+  ],
+  "products": [
     {
-     "name": "أسود",
-     "hex": "#111111"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": true,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299999000
-  },
-  {
-   "id": "p-vl112",
-   "code": "VL-112",
-   "name": "حذاء رياضي رجالي يومي — أبيض/رمادي",
-   "nameTr": "Günlük Erkek Spor Ayakkabı Beyaz Gri",
-   "category": "men",
-   "price": 665,
-   "oldPrice": 0,
-   "description": "حذاء رياضي رجالي خفيف للاستخدام اليومي، بتصميم بسيط وعملي يناسب الجينز والملابس الرياضية.\n\n• اللون: أبيض/رمادي\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 2 سم\n• ارتفاع الحذاء: 10 سم",
-   "descriptionTr": "Hafif ve rahat günlük erkek spor ayakkabı; kot ve eşofman kombinlerine kolayca uyum sağlar.\n\n• Renk: Beyaz Gri\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 2 cm\n• Ayakkabı yüksekliği: 10 cm",
-   "alt": "حذاء رياضي رجالي يومي أبيض/رمادي",
-   "images": [
-    "assets/uploads/vl-112-1.webp",
-    "assets/uploads/vl-112-2.webp",
-    "assets/uploads/vl-112-3.webp",
-    "assets/uploads/vl-112-4.webp",
-    "assets/uploads/vl-112-5.webp",
-    "assets/uploads/vl-112-6.webp"
-   ],
-   "sizes": [
-    "40",
-    "41"
-   ],
-   "colors": [
+      "id": "p-vl138",
+      "code": "VL-138",
+      "name": "سنيكرز نسائي أبيض ديلت من سيفايول",
+      "nameTr": "sefayol Delit Beyaz Mat Deri Kadın Spor Ayakkabı",
+      "category": "women",
+      "brand": "sefayol",
+      "price": 746,
+      "oldPrice": 0,
+      "description": "حذاء رياضي نسائي أبيض بسطح جلدي مطفي وتصميم سنيكرز يومي. يُرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "descriptionTr": "Beyaz mat deri görünümlü kadın spor ayakkabı. Günlük kombinler için sneaker tasarımı. Numara ve stok sipariş öncesinde teyit edilir.",
+      "alt": "سنيكرز نسائي أبيض ديلت من سيفايول — sefayol Delit Beyaz Mat Deri Kadın Spor Ayakkabı",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty1570/prod/QC/20240924/20/0192321e-7c0b-38b7-9be8-5aab7b7652ad/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "أبيض",
+          "hex": "#f4f1eb"
+        }
+      ],
+      "available": true,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "seoKeywordsAr": "سنيكرز نسائي أبيض ديلت من سيفايول، أحذية رياضية في تركيا، حذاء يومي",
+      "seoKeywordsTr": "sefayol Delit Beyaz Mat Deri Kadın Spor Ayakkabı, spor ayakkabı, günlük sneaker Türkiye",
+      "createdAt": 1797544144539
+    },
     {
-     "name": "أبيض/رمادي",
-     "hex": "#d9d9d9"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": true,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299998000
-  },
-  {
-   "id": "p-vl113",
-   "code": "VL-113",
-   "name": "حذاء رياضي رجالي — أسود/أبيض",
-   "nameTr": "Erkek Spor Ayakkabısı Siyah Beyaz",
-   "category": "men",
-   "price": 825,
-   "oldPrice": 0,
-   "description": "حذاء رياضي رجالي مريح بنعل مرن، مناسب للمشي والاستخدام اليومي الطويل.\n\n• اللون: أسود/أبيض\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 3 سم\n• ارتفاع الحذاء: 10 سم",
-   "descriptionTr": "Esnek tabanlı, gün boyu konfor sunan erkek spor ayakkabı.\n\n• Renk: Siyah Beyaz\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm\n• Ayakkabı yüksekliği: 10 cm",
-   "alt": "حذاء رياضي رجالي أسود/أبيض",
-   "images": [
-    "assets/uploads/vl-113-1.webp",
-    "assets/uploads/vl-113-2.webp",
-    "assets/uploads/vl-113-3.webp",
-    "assets/uploads/vl-113-4.webp",
-    "assets/uploads/vl-113-5.webp",
-    "assets/uploads/vl-113-6.webp"
-   ],
-   "sizes": [
-    "40",
-    "41"
-   ],
-   "colors": [
+      "id": "p-vl137",
+      "code": "VL-137",
+      "name": "حذاء نسائي أسود نسيجي يومي باسيوني",
+      "nameTr": "pasyone Siyah Kadın Fileli Günlük Ayakkabı",
+      "category": "women",
+      "brand": "pasyone",
+      "price": 910,
+      "oldPrice": 0,
+      "description": "حذاء نسائي أسود بتفاصيل شبكية وتصميم يومي سهل التنسيق. يرجى تأكيد توفر المقاس قبل الدفع.",
+      "descriptionTr": "Siyah fileli kadın günlük ayakkabı. Sade görünümüyle günlük kıyafetlerle kolayca kombinlenir. Sipariş öncesinde numara teyidi yapılır.",
+      "alt": "حذاء نسائي أسود نسيجي يومي باسيوني — pasyone Siyah Kadın Fileli Günlük Ayakkabı",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty1571/prod/QC/20240925/09/f291f5a9-45c8-3fce-a008-fddb496a5a0f/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "أسود",
+          "hex": "#161616"
+        }
+      ],
+      "available": true,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "seoKeywordsAr": "حذاء نسائي أسود نسيجي يومي باسيوني، أحذية رياضية في تركيا، حذاء يومي",
+      "seoKeywordsTr": "pasyone Siyah Kadın Fileli Günlük Ayakkabı, spor ayakkabı, günlük sneaker Türkiye",
+      "createdAt": 1797544144538
+    },
     {
-     "name": "أسود/أبيض",
-     "hex": "#1a1a1a"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299997000
-  },
-  {
-   "id": "p-vl114",
-   "code": "VL-114",
-   "name": "حذاء رجالي برباط — أسود/أبيض",
-   "nameTr": "Bağcıklı Erkek Ayakkabı Siyah Beyaz",
-   "category": "men",
-   "price": 950,
-   "oldPrice": 0,
-   "description": "حذاء رجالي كاجوال برباط ونعل أبيض سميك، بإطلالة عصرية نظيفة تناسب العمل والخروج.\n\n• اللون: أسود/أبيض\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الحذاء: 12 سم",
-   "descriptionTr": "Kalın beyaz tabanlı, bağcıklı erkek ayakkabı; işte ve günlük hayatta şık ve modern bir görünüm.\n\n• Renk: Siyah Beyaz\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Ayakkabı yüksekliği: 12 cm",
-   "alt": "حذاء رجالي برباط أسود/أبيض",
-   "images": [
-    "assets/uploads/vl-114-1.webp",
-    "assets/uploads/vl-114-2.webp",
-    "assets/uploads/vl-114-3.webp",
-    "assets/uploads/vl-114-4.webp",
-    "assets/uploads/vl-114-5.webp",
-    "assets/uploads/vl-114-6.webp"
-   ],
-   "sizes": [
-    "40"
-   ],
-   "colors": [
+      "id": "p-vl136",
+      "code": "VL-136",
+      "name": "سنيكرز للجنسين بيج تونّي بلاك بنعل مرتفع",
+      "nameTr": "Tonny Black Unisex Bej Yüksek Taban Bağcıklı Sneaker",
+      "category": "unisex",
+      "brand": "Tonny Black",
+      "price": 1400,
+      "oldPrice": 0,
+      "description": "سنيكرز بيج للجنسين بتصميم بارز ونعل مرتفع من البولي ورباط أمامي. يناسب تنسيق الملابس اليومية. نؤكد توفر المقاس قبل الدفع.",
+      "descriptionTr": "Bej renkli unisex sneaker; anorak desenli görünüm, yüksek poli taban ve bağcıklı tasarım sunar. Günlük kombinler için uygundur. Numara ve stok siparişten önce teyit edilir.",
+      "alt": "سنيكرز للجنسين بيج تونّي بلاك بنعل مرتفع — Tonny Black Unisex Bej Yüksek Taban Bağcıklı Sneaker",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty1635/prod/QC/20250211/16/d6f593c3-776b-3950-823c-952c91786946/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "36"
+      ],
+      "colors": [
+        {
+          "name": "بيج",
+          "hex": "#c6ac88"
+        }
+      ],
+      "available": true,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "seoKeywordsAr": "سنيكرز للجنسين بيج تونّي بلاك بنعل مرتفع، أحذية رياضية في تركيا، حذاء يومي",
+      "seoKeywordsTr": "Tonny Black Unisex Bej Yüksek Taban Bağcıklı Sneaker, spor ayakkabı, günlük sneaker Türkiye",
+      "createdAt": 1797544144537
+    },
     {
-     "name": "أسود/أبيض",
-     "hex": "#1a1a1a"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299996000
-  },
-  {
-   "id": "p-vl115",
-   "code": "VL-115",
-   "name": "حذاء رياضي رجالي — أبيض",
-   "nameTr": "Erkek Spor Ayakkabısı Beyaz",
-   "category": "men",
-   "price": 825,
-   "oldPrice": 0,
-   "description": "حذاء رياضي رجالي مريح بنعل مرن، مناسب للمشي والاستخدام اليومي الطويل.\n\n• اللون: أبيض\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 3 سم\n• ارتفاع الحذاء: 10 سم",
-   "descriptionTr": "Esnek tabanlı, gün boyu konfor sunan erkek spor ayakkabı.\n\n• Renk: Beyaz\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm\n• Ayakkabı yüksekliği: 10 cm",
-   "alt": "حذاء رياضي رجالي أبيض",
-   "images": [
-    "assets/uploads/vl-115-1.webp",
-    "assets/uploads/vl-115-2.webp",
-    "assets/uploads/vl-115-3.webp",
-    "assets/uploads/vl-115-4.webp",
-    "assets/uploads/vl-115-5.webp",
-    "assets/uploads/vl-115-6.webp"
-   ],
-   "sizes": [
-    "41"
-   ],
-   "colors": [
+      "id": "p-vl135",
+      "code": "VL-135",
+      "name": "سنيكرز نسائي يومي بني داكستورز كيت",
+      "nameTr": "Daxtors Kate Günlük Kadın Sneaker Kahverengi",
+      "category": "women",
+      "brand": "Daxtors",
+      "price": 949,
+      "oldPrice": 0,
+      "description": "سنيكرز نسائي بني برباط وسطح خارجي نسيجي ونعل مسطح، مناسب للإطلالات اليومية. تأكدي من توفر المقاس قبل الدفع.",
+      "descriptionTr": "Kahverengi, bağcıklı kadın sneaker. Tekstil dış yüzeyi ve düz tabanıyla günlük kombinlere uygundur. Sipariş öncesi numara ve stok teyidi yapılır.",
+      "alt": "سنيكرز نسائي يومي بني داكستورز كيت — Daxtors Kate Günlük Kadın Sneaker Kahverengi",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/400/-/ty2020/prod/QC_ENRICHMENT/20261114/17/d00bd191-f13a-3a79-ac70-bfc76eba1e40/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "بني",
+          "hex": "#805b45"
+        }
+      ],
+      "available": true,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "seoKeywordsAr": "سنيكرز نسائي يومي بني داكستورز كيت، أحذية رياضية في تركيا، حذاء يومي",
+      "seoKeywordsTr": "Daxtors Kate Günlük Kadın Sneaker Kahverengi, spor ayakkabı, günlük sneaker Türkiye",
+      "createdAt": 1797544144536
+    },
     {
-     "name": "أبيض",
-     "hex": "#f5f5f5"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299995000
-  },
-  {
-   "id": "p-vl116",
-   "code": "VL-116",
-   "name": "حذاء رجالي برباط — كحلي",
-   "nameTr": "Bağcıklı Erkek Ayakkabı Lacivert",
-   "category": "men",
-   "price": 750,
-   "oldPrice": 0,
-   "description": "حذاء رجالي كاجوال برباط ونعل أبيض سميك، بإطلالة عصرية نظيفة تناسب العمل والخروج.\n\n• اللون: كحلي\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الحذاء: 12 سم",
-   "descriptionTr": "Kalın beyaz tabanlı, bağcıklı erkek ayakkabı; işte ve günlük hayatta şık ve modern bir görünüm.\n\n• Renk: Lacivert\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Ayakkabı yüksekliği: 12 cm",
-   "alt": "حذاء رجالي برباط كحلي",
-   "images": [
-    "assets/uploads/vl-116-1.webp",
-    "assets/uploads/vl-116-2.webp",
-    "assets/uploads/vl-116-3.webp",
-    "assets/uploads/vl-116-4.webp",
-    "assets/uploads/vl-116-5.webp",
-    "assets/uploads/vl-116-6.webp"
-   ],
-   "sizes": [
-    "39",
-    "40",
-    "41"
-   ],
-   "colors": [
+      "id": "p-vl132",
+      "code": "VL-132",
+      "name": "سنيكرز أسود وأبيض للجنسين — PRO JACK",
+      "nameTr": "PRO JACK Siyah Beyaz Unisex Günlük Spor Ayakkabı",
+      "category": "men",
+      "brand": "PRO JACK",
+      "price": 998,
+      "oldPrice": 0,
+      "description": "حذاء رياضي للجنسين بتصميم أسود وأبيض يناسب الإطلالات اليومية والمشي. الجزء العلوي من الجلد الصناعي مع نعل EVA خفيف ومريح. قالبه منتظم؛ ينصح المشترون باختيار المقاس المعتاد.\n\n• اللون: أسود/أبيض\n• الخامة الخارجية: جلد صناعي\n• النعل: EVA مع قاعدة بولي\n• المقاسات المتاحة حالياً: 36، 37، 38، 39، 40، 41، 43، 44",
+      "descriptionTr": "Siyah-beyaz tasarımıyla günlük kullanım ve yürüyüş için unisex spor ayakkabı. Suni deri üst yüzey ve hafif EVA taban sunar. Regular kalıptır; kullanıcılar genellikle kendi numarasını öneriyor.\n\n• Renk: Siyah/Beyaz\n• Dış materyal: Suni deri\n• Taban: EVA ve poli\n• Şu an listelenen numaralar: 36, 37, 38, 39, 40, 41, 43, 44",
+      "alt": "حذاء PRO JACK رياضي أسود وأبيض للجنسين بنعل EVA",
+      "images": [
+        "https://cdn.dsmcdn.com/ty1945/prod/QC_ENRICHMENT/20260823/04/d8a648d0-05a6-3324-908d-29e69f82c891/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "43",
+        "44"
+      ],
+      "colors": [
+        {
+          "name": "أسود/أبيض",
+          "hex": "#171717"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "seoKeywordsAr": "حذاء PRO JACK, حذاء رياضي أسود أبيض, سنيكرز للجنسين في تركيا, حذاء مشي EVA",
+      "seoKeywordsTr": "PRO JACK spor ayakkabı, siyah beyaz unisex sneaker, EVA taban yürüyüş ayakkabısı, Türkiye",
+      "createdAt": 1796550000000
+    },
     {
-     "name": "كحلي",
-     "hex": "#1e2a5a"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299994000
-  },
-  {
-   "id": "p-vl117",
-   "code": "VL-117",
-   "name": "حذاء رجالي برباط — بني",
-   "nameTr": "Bağcıklı Erkek Ayakkabı Kahve",
-   "category": "men",
-   "price": 1130,
-   "oldPrice": 0,
-   "description": "حذاء رجالي كاجوال برباط ونعل أبيض سميك، بإطلالة عصرية نظيفة تناسب العمل والخروج.\n\n• اللون: بني\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الحذاء: 12 سم",
-   "descriptionTr": "Kalın beyaz tabanlı, bağcıklı erkek ayakkabı; işte ve günlük hayatta şık ve modern bir görünüm.\n\n• Renk: Kahve\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Ayakkabı yüksekliği: 12 cm",
-   "alt": "حذاء رجالي برباط بني",
-   "images": [
-    "assets/uploads/vl-117-1.webp",
-    "assets/uploads/vl-117-2.webp",
-    "assets/uploads/vl-117-3.webp",
-    "assets/uploads/vl-117-4.webp",
-    "assets/uploads/vl-117-5.webp",
-    "assets/uploads/vl-117-6.webp"
-   ],
-   "sizes": [
-    "39",
-    "40",
-    "41"
-   ],
-   "colors": [
+      "id": "p-vl133",
+      "code": "VL-133",
+      "name": "حذاء رجالي يومي أسود وأبيض — PRO JACK",
+      "nameTr": "PRO JACK Siyah Beyaz Erkek Günlük Sneaker",
+      "category": "men",
+      "brand": "PRO JACK",
+      "price": 731,
+      "oldPrice": 0,
+      "description": "سنيكرز رجالي خفيف برباط للاستخدام اليومي والمشي، بتصميم أسود وأبيض ونعل بولي. قالبه منتظم، ومعظم المشترين يفضلون المقاس المعتاد.\n\n• اللون: أسود/أبيض\n• الخامة: نسيج خارجي وبطانة نسيجية\n• الإغلاق: رباط\n• المقاسات المتاحة حالياً: 40، 41، 42، 43",
+      "descriptionTr": "Bağcıklı, hafif erkek sneaker; günlük kullanım ve yürüyüş için siyah-beyaz tasarıma ve poli tabana sahiptir. Regular kalıp; kullanıcılar genellikle kendi numarasını tercih ediyor.\n\n• Renk: Siyah/Beyaz\n• Materyal: Tekstil dış yüzey ve astar\n• Bağlama: Bağcıklı\n• Şu an listelenen numaralar: 40, 41, 42, 43",
+      "alt": "حذاء PRO JACK رجالي أسود وأبيض برباط ونعل بولي",
+      "images": [
+        "https://cdn.dsmcdn.com/ty1946/prod/QC_ENRICHMENT/20260822/01/9ed3be4e-c7be-3a8e-ae1e-fff486b187d9/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "colors": [
+        {
+          "name": "أسود/أبيض",
+          "hex": "#171717"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "seoKeywordsAr": "حذاء رجالي PRO JACK, سنيكرز رجالي أسود أبيض, حذاء يومي ومشي في تركيا",
+      "seoKeywordsTr": "PRO JACK erkek sneaker, siyah beyaz günlük spor ayakkabı, yürüyüş ayakkabısı",
+      "createdAt": 1796550000001
+    },
     {
-     "name": "بني",
-     "hex": "#5a3a22"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299993000
-  },
-  {
-   "id": "p-vl118",
-   "code": "VL-118",
-   "name": "حذاء رياضي رجالي يومي — أبيض/أسود",
-   "nameTr": "Günlük Erkek Spor Ayakkabı Beyaz Siyah",
-   "category": "men",
-   "price": 850,
-   "oldPrice": 0,
-   "description": "حذاء رياضي رجالي خفيف للاستخدام اليومي، بتصميم بسيط وعملي يناسب الجينز والملابس الرياضية.\n\n• اللون: أبيض/أسود\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 2 سم\n• ارتفاع الحذاء: 10 سم",
-   "descriptionTr": "Hafif ve rahat günlük erkek spor ayakkabı; kot ve eşofman kombinlerine kolayca uyum sağlar.\n\n• Renk: Beyaz Siyah\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 2 cm\n• Ayakkabı yüksekliği: 10 cm",
-   "alt": "حذاء رياضي رجالي يومي أبيض/أسود",
-   "images": [
-    "assets/uploads/vl-118-1.webp",
-    "assets/uploads/vl-118-2.webp",
-    "assets/uploads/vl-118-3.webp",
-    "assets/uploads/vl-118-4.webp",
-    "assets/uploads/vl-118-5.webp",
-    "assets/uploads/vl-118-6.webp"
-   ],
-   "sizes": [
-    "40",
-    "41"
-   ],
-   "colors": [
+      "id": "p-vl134",
+      "code": "VL-134",
+      "name": "سنيكرز أسود بمقاسات كبيرة 45–47 — NEXSOLL",
+      "nameTr": "NEXSOLL Büyük Numara Ortopedik Sneaker (45–47)",
+      "category": "men",
+      "brand": "NEXSOLL",
+      "price": 943,
+      "oldPrice": 0,
+      "description": "حذاء سنيكرز أسود بمقاسات كبيرة، مناسب لمن يبحث عن مقاسات 45 إلى 47. تصميم خفيف بسطح نسيجي محبوك ورباط، مع بطانة EVA ونعل بولي مسطح.\n\n• اللون: أسود\n• الخامة الخارجية: نسيج محبوك\n• البطانة: EVA\n• النعل: بولي مسطح\n• المقاسات المعروضة: 45، 46، 47",
+      "descriptionTr": "45–47 numara arayanlar için büyük numara siyah sneaker. Hafif, bağcıklı dokuma yüzey; EVA astar ve düz poli taban.\n\n• Renk: Siyah\n• Dış materyal: Dokuma\n• İç astar: EVA\n• Taban: Düz poli\n• Listelenen numaralar: 45, 46, 47",
+      "alt": "حذاء NEXSOLL أسود بمقاسات كبيرة من 45 إلى 47",
+      "images": [
+        "https://cdn.dsmcdn.com/ty2011/prod/QC_ENRICHMENT/20261106/18/4872ba40-2e81-36e7-b50b-607c0aed773b/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "45",
+        "46",
+        "47"
+      ],
+      "colors": [
+        {
+          "name": "أسود",
+          "hex": "#111111"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "seoKeywordsAr": "حذاء مقاسات كبيرة 45 46 47, سنيكرز رجالي كبير, حذاء NEXSOLL أسود",
+      "seoKeywordsTr": "büyük numara sneaker 45 46 47, NEXSOLL erkek ayakkabı, siyah hafif spor ayakkabı",
+      "createdAt": 1796550000002
+    },
     {
-     "name": "أبيض/أسود",
-     "hex": "#eeeeee"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299992000
-  },
-  {
-   "id": "p-vl119",
-   "code": "VL-119",
-   "name": "بوت نسائي شامواه مبطّن بنعل سميك — بني فاتح",
-   "nameTr": "Süet Kalın Tabanlı İçi Polarlı Kadın Bot Açık Kahve",
-   "category": "boots",
-   "price": 825,
-   "oldPrice": 0,
-   "description": "بوت نسائي قصير من الشامواه (سويد) مبطّن من الداخل بطبقة ناعمة دافئة، بنعل سميك مريح لأيام الشتاء الباردة.\n\n• اللون: بني فاتح\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 3 سم\n• ارتفاع الكعب: 3 سم\n• ارتفاع الحذاء: 12 سم\n• مبطّن من الداخل للدفء",
-   "descriptionTr": "İçi peluş astarlı, süet görünümlü kalın tabanlı kısa kadın bot; soğuk kış günlerinde sıcak ve rahat.\n\n• Renk: Açık Kahve\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm\n• Topuk: 3 cm\n• Ayakkabı yüksekliği: 12 cm\n• İçi peluş astarlı",
-   "alt": "بوت نسائي شامواه مبطّن بنعل سميك بني فاتح",
-   "images": [
-    "assets/uploads/vl-119-1.webp",
-    "assets/uploads/vl-119-2.webp",
-    "assets/uploads/vl-119-3.webp",
-    "assets/uploads/vl-119-4.webp",
-    "assets/uploads/vl-119-5.webp",
-    "assets/uploads/vl-119-6.webp"
-   ],
-   "sizes": [
-    "36",
-    "38",
-    "39",
-    "40"
-   ],
-   "colors": [
+      "id": "p-vl130",
+      "code": "VL-130",
+      "name": "سنيكرز رجالي يومي أبيض وأسود",
+      "nameAr": "حذاء سنيكرز رجالي يومي أبيض وأسود",
+      "nameTr": "Mayback Erkek Günlük Sneaker Ayakkabı — Beyaz/Siyah",
+      "brand": "Mayback",
+      "category": "men",
+      "price": 853,
+      "oldPrice": 0,
+      "description": "حذاء يومي بتصميم سنيكرز أبيض وأسود ورباط أمامي. الخامة الخارجية والبطانة من النسيج، والنعل السفلي من البولي. المقاسات الأوروبية الظاهرة حالياً: 36، 37، 38، 40، 41، 42، 44. نؤكد توفر المقاس قبل الدفع.",
+      "descriptionTr": "Bağcıklı beyaz-siyah günlük sneaker. Dış materyali ve astarı tekstil, alt tabanı polidir. Şu an görüntülenen Avrupa bedenleri: 36, 37, 38, 40, 41, 42 ve 44. Sipariş öncesi stok teyidi yapılır.",
+      "alt": "سنيكرز رجالي يومي أبيض وأسود من Mayback — Mayback erkek günlük beyaz siyah sneaker",
+      "seoKeywordsAr": "حذاء رجالي يومي, سنيكرز أبيض وأسود, حذاء رياضي رجالي, حذاء برباط, أحذية رجالية تركيا",
+      "seoKeywordsTr": "erkek günlük sneaker, beyaz siyah erkek spor ayakkabı, bağcıklı sneaker, günlük erkek ayakkabısı, Türkiye erkek ayakkabı",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/420/620/ty1966/prod/QC_ENRICHMENT/20260930/18/91cd596c-469b-3795-ba3e-9d91769ef550/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/mnresize/420/620/ty1967/prod/QC_ENRICHMENT/20260930/18/ad7fdfc4-5d21-309d-938c-9b541aac6d0b/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "40",
+        "41",
+        "42",
+        "44"
+      ],
+      "colors": [
+        {
+          "name": "أبيض/أسود",
+          "hex": "#f3f3f3"
+        },
+        {
+          "name": "أسود/أبيض",
+          "hex": "#222222"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "createdAt": 1796515200000
+    },
     {
-     "name": "بني فاتح",
-     "hex": "#8a5a3b"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": true,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299991000
-  },
-  {
-   "id": "p-vl120",
-   "code": "VL-120",
-   "name": "حذاء رياضي نسائي يومي — أبيض",
-   "nameTr": "Günlük Spor Ayakkabı Beyaz",
-   "category": "women",
-   "price": 875,
-   "oldPrice": 0,
-   "description": "حذاء رياضي نسائي بنعل مرتفع مريح، خفيف ومناسب للمشي والاستخدام اليومي مع أي إطلالة.\n\n• اللون: أبيض\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الكعب: 5 سم\n• ارتفاع الحذاء: 11 سم",
-   "descriptionTr": "Yüksek ve rahat tabanlı, hafif günlük kadın spor ayakkabı; her kombine uyum sağlar.\n\n• Renk: Beyaz\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Topuk: 5 cm\n• Ayakkabı yüksekliği: 11 cm",
-   "alt": "حذاء رياضي نسائي يومي أبيض",
-   "images": [
-    "assets/uploads/vl-120-1.webp",
-    "assets/uploads/vl-120-2.webp",
-    "assets/uploads/vl-120-3.webp",
-    "assets/uploads/vl-120-4.webp",
-    "assets/uploads/vl-120-5.webp",
-    "assets/uploads/vl-120-6.webp"
-   ],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "colors": [
+      "id": "p-vl131",
+      "code": "VL-131",
+      "name": "سنيكرز يومي أبيض للجنسين — MUWAGO",
+      "nameAr": "حذاء سنيكرز يومي أبيض للجنسين",
+      "nameTr": "MUWAGO Unisex Günlük Sneaker — Beyaz",
+      "brand": "MUWAGO",
+      "category": "unisex",
+      "price": 946,
+      "oldPrice": 0,
+      "description": "سنيكرز أبيض للجنسين برباط أمامي، بخامة خارجية من المايكروفايبر، وبطانة من الجلد الصناعي، ونعل داخلي Memory Foam ونعل سفلي مطاطي. المقاسات الأوروبية الظاهرة حالياً: 31، 32، 36، 37، 38، 39، 40، 41. نؤكد توفر المقاس قبل الدفع.",
+      "descriptionTr": "Bağcıklı beyaz unisex sneaker. Dış materyali mikrofiber, astarı suni deri; iç tabanı Memory Foam, alt tabanı kauçuktur. Şu an görüntülenen Avrupa bedenleri: 31, 32, 36, 37, 38, 39, 40 ve 41. Sipariş öncesi stok teyidi yapılır.",
+      "alt": "سنيكرز أبيض يومي للجنسين MUWAGO — beyaz unisex günlük sneaker",
+      "seoKeywordsAr": "حذاء للجنسين أبيض, سنيكرز أبيض, حذاء يومي برباط, نعل Memory Foam, أحذية للجنسين تركيا",
+      "seoKeywordsTr": "beyaz unisex sneaker, MUWAGO günlük sneaker, Memory Foam tabanlı ayakkabı, mikrofiber sneaker, Türkiye unisex ayakkabı",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1031/product/media/images/prod/SPM/PIM/20231102/23/e4b37cd1-ba3e-3fd4-97fc-6ec27983ba9a/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1030/product/media/images/prod/SPM/PIM/20231102/23/ff70ef1e-5aa8-364e-b9a5-3de4180b0e4d/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "31",
+        "32",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "colors": [
+        {
+          "name": "أبيض · Beyaz",
+          "hex": "#f7f7f5"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": true,
+      "isNew": true,
+      "active": true,
+      "createdAt": 1796515200001
+    },
     {
-     "name": "أبيض",
-     "hex": "#f5f5f5"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": true,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299990000
-  },
-  {
-   "id": "p-vl121",
-   "code": "VL-121",
-   "name": "حذاء رياضي نسائي يومي — أبيض/رمادي",
-   "nameTr": "Günlük Spor Ayakkabı Beyaz Gri",
-   "category": "women",
-   "price": 605,
-   "oldPrice": 0,
-   "description": "حذاء رياضي نسائي بنعل مرتفع مريح، خفيف ومناسب للمشي والاستخدام اليومي مع أي إطلالة.\n\n• اللون: أبيض/رمادي\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 2 سم\n• ارتفاع الكعب: 3 سم\n• ارتفاع الحذاء: 10 سم",
-   "descriptionTr": "Yüksek ve rahat tabanlı, hafif günlük kadın spor ayakkabı; her kombine uyum sağlar.\n\n• Renk: Beyaz Gri\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 2 cm\n• Topuk: 3 cm\n• Ayakkabı yüksekliği: 10 cm",
-   "alt": "حذاء رياضي نسائي يومي أبيض/رمادي",
-   "images": [
-    "assets/uploads/vl-121-1.webp",
-    "assets/uploads/vl-121-2.webp",
-    "assets/uploads/vl-121-3.webp",
-    "assets/uploads/vl-121-4.webp",
-    "assets/uploads/vl-121-5.webp",
-    "assets/uploads/vl-121-6.webp"
-   ],
-   "sizes": [
-    "36",
-    "37",
-    "39"
-   ],
-   "colors": [
+      "id": "p-vl110",
+      "code": "VL-110",
+      "name": "حذاء رجالي أوت دور — أسود/رمادي",
+      "nameTr": "Outdoor Erkek Ayakkabı Siyah Füme",
+      "category": "men",
+      "price": 975,
+      "oldPrice": 0,
+      "description": "حذاء رجالي متين بطابع الأوت دور، بنعل ممسك يناسب المشي اليومي والرحلات والطقس المتقلب.\n\n• اللون: أسود/رمادي\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 2 سم\n• ارتفاع الحذاء: 11 سم",
+      "descriptionTr": "Günlük yürüyüş ve şehir dışı kullanım için dayanıklı, kaymaz tabanlı outdoor erkek ayakkabı.\n\n• Renk: Siyah Füme\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 2 cm\n• Ayakkabı yüksekliği: 11 cm",
+      "alt": "حذاء رجالي أوت دور أسود/رمادي",
+      "images": [
+        "assets/uploads/vl-110-1.webp",
+        "assets/uploads/vl-110-2.webp",
+        "assets/uploads/vl-110-3.webp",
+        "assets/uploads/vl-110-4.webp",
+        "assets/uploads/vl-110-5.webp",
+        "assets/uploads/vl-110-6.webp"
+      ],
+      "sizes": [
+        "40",
+        "41"
+      ],
+      "colors": [
+        {
+          "name": "أسود/رمادي",
+          "hex": "#2f2f33"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": true,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796300000000
+    },
     {
-     "name": "أبيض/رمادي",
-     "hex": "#d9d9d9"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": true,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299989000
-  },
-  {
-   "id": "p-vl122",
-   "code": "VL-122",
-   "name": "بوت نسائي شامواه مبطّن بنعل سميك — بيج",
-   "nameTr": "Süet Kalın Tabanlı İçi Polarlı Kadın Bot Bej",
-   "category": "boots",
-   "price": 825,
-   "oldPrice": 0,
-   "description": "بوت نسائي قصير من الشامواه (سويد) مبطّن من الداخل بطبقة ناعمة دافئة، بنعل سميك مريح لأيام الشتاء الباردة.\n\n• اللون: بيج\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 3 سم\n• ارتفاع الكعب: 3 سم\n• ارتفاع الحذاء: 12 سم\n• مبطّن من الداخل للدفء",
-   "descriptionTr": "İçi peluş astarlı, süet görünümlü kalın tabanlı kısa kadın bot; soğuk kış günlerinde sıcak ve rahat.\n\n• Renk: Bej\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm\n• Topuk: 3 cm\n• Ayakkabı yüksekliği: 12 cm\n• İçi peluş astarlı",
-   "alt": "بوت نسائي شامواه مبطّن بنعل سميك بيج",
-   "images": [
-    "assets/uploads/vl-122-1.webp",
-    "assets/uploads/vl-122-2.webp",
-    "assets/uploads/vl-122-3.webp",
-    "assets/uploads/vl-122-4.webp",
-    "assets/uploads/vl-122-5.webp",
-    "assets/uploads/vl-122-6.webp"
-   ],
-   "sizes": [
-    "36",
-    "38",
-    "39",
-    "40"
-   ],
-   "colors": [
+      "id": "p-vl111",
+      "code": "VL-111",
+      "name": "بوت رجالي برباط بنعل سميك — أسود",
+      "nameTr": "Bağcıklı Kalın Taban Erkek Bot Siyah",
+      "category": "men",
+      "price": 1125,
+      "oldPrice": 0,
+      "description": "بوت رجالي عالي الرقبة برباط ونعل سميك، يمنح ثباتاً ودفئاً في الشتاء ويناسب الإطلالات الكاجوال.\n\n• اللون: أسود\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 1 سم\n• ارتفاع الكعب: 4 سم\n• ارتفاع الحذاء: 18 سم",
+      "descriptionTr": "Kalın tabanlı, bağcıklı ve bilekli erkek bot; kış günlerinde sağlam ve şık bir seçim.\n\n• Renk: Siyah\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 1 cm\n• Topuk: 4 cm\n• Ayakkabı yüksekliği: 18 cm",
+      "alt": "بوت رجالي برباط بنعل سميك أسود",
+      "images": [
+        "assets/uploads/vl-111-1.webp",
+        "assets/uploads/vl-111-2.webp",
+        "assets/uploads/vl-111-3.webp",
+        "assets/uploads/vl-111-4.webp",
+        "assets/uploads/vl-111-5.webp",
+        "assets/uploads/vl-111-6.webp"
+      ],
+      "sizes": [
+        "40",
+        "41",
+        "42"
+      ],
+      "colors": [
+        {
+          "name": "أسود",
+          "hex": "#111111"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": true,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299999000
+    },
     {
-     "name": "بيج",
-     "hex": "#d8c3a5"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299988000
-  },
-  {
-   "id": "p-vl123",
-   "code": "VL-123",
-   "name": "بوت نسائي برباط ونعل عالٍ — أسود",
-   "nameTr": "Yüksek Tabanlı Bağcıklı Bot Siyah",
-   "category": "boots",
-   "price": 900,
-   "oldPrice": 0,
-   "description": "بوت نسائي برباط ونعل عالٍ، مبطّن من الداخل بالفرو للدفء، يجمع بين الإطلالة الجريئة والراحة.\n\n• اللون: أسود\n• القالب عادي (مطابق للمقاس)\n• ارتفاع النعل: 4 سم\n• ارتفاع الكعب: 4 سم\n• ارتفاع الحذاء: 15 سم\n• مبطّن من الداخل للدفء",
-   "descriptionTr": "İçi kürklü, yüksek tabanlı bağcıklı kadın bot; hem sıcak tutar hem de iddialı bir görünüm sağlar.\n\n• Renk: Siyah\n• Kalıp: Normal kalıp\n• Taban yüksekliği: 4 cm\n• Topuk: 4 cm\n• Ayakkabı yüksekliği: 15 cm\n• İçi kürk astarlı",
-   "alt": "بوت نسائي برباط ونعل عالٍ أسود",
-   "images": [
-    "assets/uploads/vl-123-1.webp",
-    "assets/uploads/vl-123-2.webp",
-    "assets/uploads/vl-123-3.webp",
-    "assets/uploads/vl-123-4.webp",
-    "assets/uploads/vl-123-5.webp",
-    "assets/uploads/vl-123-6.webp"
-   ],
-   "sizes": [
-    "36",
-    "37",
-    "39",
-    "40"
-   ],
-   "colors": [
+      "id": "p-vl112",
+      "code": "VL-112",
+      "name": "حذاء رياضي رجالي يومي — أبيض/رمادي",
+      "nameTr": "Günlük Erkek Spor Ayakkabı Beyaz Gri",
+      "category": "men",
+      "price": 665,
+      "oldPrice": 0,
+      "description": "حذاء رياضي رجالي خفيف للاستخدام اليومي، بتصميم بسيط وعملي يناسب الجينز والملابس الرياضية.\n\n• اللون: أبيض/رمادي\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 2 سم\n• ارتفاع الحذاء: 10 سم",
+      "descriptionTr": "Hafif ve rahat günlük erkek spor ayakkabı; kot ve eşofman kombinlerine kolayca uyum sağlar.\n\n• Renk: Beyaz Gri\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 2 cm\n• Ayakkabı yüksekliği: 10 cm",
+      "alt": "حذاء رياضي رجالي يومي أبيض/رمادي",
+      "images": [
+        "assets/uploads/vl-112-1.webp",
+        "assets/uploads/vl-112-2.webp",
+        "assets/uploads/vl-112-3.webp",
+        "assets/uploads/vl-112-4.webp",
+        "assets/uploads/vl-112-5.webp",
+        "assets/uploads/vl-112-6.webp"
+      ],
+      "sizes": [
+        "40",
+        "41"
+      ],
+      "colors": [
+        {
+          "name": "أبيض/رمادي",
+          "hex": "#d9d9d9"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": true,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299998000
+    },
     {
-     "name": "أسود",
-     "hex": "#111111"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299987000
-  },
-  {
-   "id": "p-vl124",
-   "code": "VL-124",
-   "name": "بوت نسائي بكعب وسحّاب — أسود",
-   "nameTr": "Topuklu Fermuarlı Bot Siyah",
-   "category": "boots",
-   "price": 1125,
-   "oldPrice": 0,
-   "description": "بوت نسائي أنيق بكعب عريض مريح بارتفاع 7 سم وسحّاب جانبي لسهولة اللبس، مثالي للعمل والمناسبات.\n\n• اللون: أسود\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 1 سم\n• ارتفاع الكعب: 7 سم\n• ارتفاع الحذاء: 20 سم",
-   "descriptionTr": "7 cm kalın topuklu, yan fermuarlı şık kadın bot; iş ve davetler için ideal.\n\n• Renk: Siyah\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 1 cm\n• Topuk: 7 cm\n• Ayakkabı yüksekliği: 20 cm",
-   "alt": "بوت نسائي بكعب وسحّاب أسود",
-   "images": [
-    "assets/uploads/vl-124-1.webp",
-    "assets/uploads/vl-124-2.webp",
-    "assets/uploads/vl-124-3.webp",
-    "assets/uploads/vl-124-4.webp",
-    "assets/uploads/vl-124-5.webp",
-    "assets/uploads/vl-124-6.webp"
-   ],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "colors": [
+      "id": "p-vl113",
+      "code": "VL-113",
+      "name": "حذاء رياضي رجالي — أسود/أبيض",
+      "nameTr": "Erkek Spor Ayakkabısı Siyah Beyaz",
+      "category": "men",
+      "price": 825,
+      "oldPrice": 0,
+      "description": "حذاء رياضي رجالي مريح بنعل مرن، مناسب للمشي والاستخدام اليومي الطويل.\n\n• اللون: أسود/أبيض\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 3 سم\n• ارتفاع الحذاء: 10 سم",
+      "descriptionTr": "Esnek tabanlı, gün boyu konfor sunan erkek spor ayakkabı.\n\n• Renk: Siyah Beyaz\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm\n• Ayakkabı yüksekliği: 10 cm",
+      "alt": "حذاء رياضي رجالي أسود/أبيض",
+      "images": [
+        "assets/uploads/vl-113-1.webp",
+        "assets/uploads/vl-113-2.webp",
+        "assets/uploads/vl-113-3.webp",
+        "assets/uploads/vl-113-4.webp",
+        "assets/uploads/vl-113-5.webp",
+        "assets/uploads/vl-113-6.webp"
+      ],
+      "sizes": [
+        "40",
+        "41"
+      ],
+      "colors": [
+        {
+          "name": "أسود/أبيض",
+          "hex": "#1a1a1a"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299997000
+    },
     {
-     "name": "أسود",
-     "hex": "#111111"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299986000
-  },
-  {
-   "id": "p-vl125",
-   "code": "VL-125",
-   "name": "بوت نسائي شامواه مبطّن بنعل سميك — أسود",
-   "nameTr": "Süet Kalın Tabanlı İçi Polarlı Kadın Bot Siyah",
-   "category": "boots",
-   "price": 875,
-   "oldPrice": 0,
-   "description": "بوت نسائي قصير من الشامواه (سويد) مبطّن من الداخل بطبقة ناعمة دافئة، بنعل سميك مريح لأيام الشتاء الباردة.\n\n• اللون: أسود\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 3 سم\n• ارتفاع الكعب: 3 سم\n• ارتفاع الحذاء: 12 سم\n• مبطّن من الداخل للدفء",
-   "descriptionTr": "İçi peluş astarlı, süet görünümlü kalın tabanlı kısa kadın bot; soğuk kış günlerinde sıcak ve rahat.\n\n• Renk: Siyah\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm\n• Topuk: 3 cm\n• Ayakkabı yüksekliği: 12 cm\n• İçi peluş astarlı",
-   "alt": "بوت نسائي شامواه مبطّن بنعل سميك أسود",
-   "images": [
-    "assets/uploads/vl-125-1.webp",
-    "assets/uploads/vl-125-2.webp",
-    "assets/uploads/vl-125-3.webp",
-    "assets/uploads/vl-125-4.webp",
-    "assets/uploads/vl-125-5.webp",
-    "assets/uploads/vl-125-6.webp"
-   ],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "colors": [
+      "id": "p-vl114",
+      "code": "VL-114",
+      "name": "حذاء رجالي برباط — أسود/أبيض",
+      "nameTr": "Bağcıklı Erkek Ayakkabı Siyah Beyaz",
+      "category": "men",
+      "price": 950,
+      "oldPrice": 0,
+      "description": "حذاء رجالي كاجوال برباط ونعل أبيض سميك، بإطلالة عصرية نظيفة تناسب العمل والخروج.\n\n• اللون: أسود/أبيض\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الحذاء: 12 سم",
+      "descriptionTr": "Kalın beyaz tabanlı, bağcıklı erkek ayakkabı; işte ve günlük hayatta şık ve modern bir görünüm.\n\n• Renk: Siyah Beyaz\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Ayakkabı yüksekliği: 12 cm",
+      "alt": "حذاء رجالي برباط أسود/أبيض",
+      "images": [
+        "assets/uploads/vl-114-1.webp",
+        "assets/uploads/vl-114-2.webp",
+        "assets/uploads/vl-114-3.webp",
+        "assets/uploads/vl-114-4.webp",
+        "assets/uploads/vl-114-5.webp",
+        "assets/uploads/vl-114-6.webp"
+      ],
+      "sizes": [
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "أسود/أبيض",
+          "hex": "#1a1a1a"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299996000
+    },
     {
-     "name": "أسود",
-     "hex": "#111111"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299985000
-  },
-  {
-   "id": "p-vl126",
-   "code": "VL-126",
-   "name": "حذاء رياضي نسائي برقبة عالية — أبيض/أسود",
-   "nameTr": "Uzun Bilekli Spor Ayakkabı Beyaz Siyah",
-   "category": "women",
-   "price": 675,
-   "oldPrice": 0,
-   "description": "حذاء رياضي نسائي برقبة عالية تحيط بالكاحل، بتصميم شبابي يناسب الإطلالات اليومية والكاجوال.\n\n• اللون: أبيض/أسود\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 2 سم\n• ارتفاع الكعب: 3 سم\n• ارتفاع الحذاء: 12 سم",
-   "descriptionTr": "Bileği saran, genç ve sportif tasarımlı uzun bilekli kadın spor ayakkabı.\n\n• Renk: Beyaz Siyah\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 2 cm\n• Topuk: 3 cm\n• Ayakkabı yüksekliği: 12 cm",
-   "alt": "حذاء رياضي نسائي برقبة عالية أبيض/أسود",
-   "images": [
-    "assets/uploads/vl-126-1.webp",
-    "assets/uploads/vl-126-2.webp",
-    "assets/uploads/vl-126-3.webp",
-    "assets/uploads/vl-126-4.webp",
-    "assets/uploads/vl-126-5.webp",
-    "assets/uploads/vl-126-6.webp"
-   ],
-   "sizes": [
-    "36",
-    "37",
-    "39",
-    "40"
-   ],
-   "colors": [
+      "id": "p-vl115",
+      "code": "VL-115",
+      "name": "حذاء رياضي رجالي — أبيض",
+      "nameTr": "Erkek Spor Ayakkabısı Beyaz",
+      "category": "men",
+      "price": 825,
+      "oldPrice": 0,
+      "description": "حذاء رياضي رجالي مريح بنعل مرن، مناسب للمشي والاستخدام اليومي الطويل.\n\n• اللون: أبيض\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 3 سم\n• ارتفاع الحذاء: 10 سم",
+      "descriptionTr": "Esnek tabanlı, gün boyu konfor sunan erkek spor ayakkabı.\n\n• Renk: Beyaz\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm\n• Ayakkabı yüksekliği: 10 cm",
+      "alt": "حذاء رياضي رجالي أبيض",
+      "images": [
+        "assets/uploads/vl-115-1.webp",
+        "assets/uploads/vl-115-2.webp",
+        "assets/uploads/vl-115-3.webp",
+        "assets/uploads/vl-115-4.webp",
+        "assets/uploads/vl-115-5.webp",
+        "assets/uploads/vl-115-6.webp"
+      ],
+      "sizes": [
+        "41"
+      ],
+      "colors": [
+        {
+          "name": "أبيض",
+          "hex": "#f5f5f5"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299995000
+    },
     {
-     "name": "أبيض/أسود",
-     "hex": "#eeeeee"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299984000
-  },
-  {
-   "id": "p-vl127",
-   "code": "VL-127",
-   "name": "حذاء رياضي نسائي يومي بنعل عالٍ — أبيض",
-   "nameTr": "Günlük Spor Ayakkabı Beyaz",
-   "category": "women",
-   "price": 875,
-   "oldPrice": 0,
-   "description": "حذاء رياضي نسائي بنعل مرتفع مريح، خفيف ومناسب للمشي والاستخدام اليومي مع أي إطلالة.\n\n• اللون: أبيض\n• القالب عادي (مطابق للمقاس)\n• ارتفاع النعل: 4 سم\n• ارتفاع الكعب: 6 سم\n• ارتفاع الحذاء: 12 سم",
-   "descriptionTr": "Yüksek ve rahat tabanlı, hafif günlük kadın spor ayakkabı; her kombine uyum sağlar.\n\n• Renk: Beyaz\n• Kalıp: Normal kalıp\n• Taban yüksekliği: 4 cm\n• Topuk: 6 cm\n• Ayakkabı yüksekliği: 12 cm",
-   "alt": "حذاء رياضي نسائي يومي أبيض",
-   "images": [
-    "assets/uploads/vl-127-1.webp",
-    "assets/uploads/vl-127-2.webp",
-    "assets/uploads/vl-127-3.webp",
-    "assets/uploads/vl-127-4.webp",
-    "assets/uploads/vl-127-5.webp",
-    "assets/uploads/vl-127-6.webp"
-   ],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "colors": [
+      "id": "p-vl116",
+      "code": "VL-116",
+      "name": "حذاء رجالي برباط — كحلي",
+      "nameTr": "Bağcıklı Erkek Ayakkabı Lacivert",
+      "category": "men",
+      "price": 750,
+      "oldPrice": 0,
+      "description": "حذاء رجالي كاجوال برباط ونعل أبيض سميك، بإطلالة عصرية نظيفة تناسب العمل والخروج.\n\n• اللون: كحلي\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الحذاء: 12 سم",
+      "descriptionTr": "Kalın beyaz tabanlı, bağcıklı erkek ayakkabı; işte ve günlük hayatta şık ve modern bir görünüm.\n\n• Renk: Lacivert\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Ayakkabı yüksekliği: 12 cm",
+      "alt": "حذاء رجالي برباط كحلي",
+      "images": [
+        "assets/uploads/vl-116-1.webp",
+        "assets/uploads/vl-116-2.webp",
+        "assets/uploads/vl-116-3.webp",
+        "assets/uploads/vl-116-4.webp",
+        "assets/uploads/vl-116-5.webp",
+        "assets/uploads/vl-116-6.webp"
+      ],
+      "sizes": [
+        "39",
+        "40",
+        "41"
+      ],
+      "colors": [
+        {
+          "name": "كحلي",
+          "hex": "#1e2a5a"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299994000
+    },
     {
-     "name": "أبيض",
-     "hex": "#f5f5f5"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299983000
-  },
-  {
-   "id": "p-vl128",
-   "code": "VL-128",
-   "name": "حذاء رياضي نسائي يومي — أسود/أبيض",
-   "nameTr": "Günlük Spor Ayakkabı Siyah Beyaz",
-   "category": "women",
-   "price": 845,
-   "oldPrice": 0,
-   "description": "حذاء رياضي نسائي بنعل مرتفع مريح، خفيف ومناسب للمشي والاستخدام اليومي مع أي إطلالة.\n\n• اللون: أسود/أبيض\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الكعب: 5 سم\n• ارتفاع الحذاء: 11 سم",
-   "descriptionTr": "Yüksek ve rahat tabanlı, hafif günlük kadın spor ayakkabı; her kombine uyum sağlar.\n\n• Renk: Siyah Beyaz\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Topuk: 5 cm\n• Ayakkabı yüksekliği: 11 cm",
-   "alt": "حذاء رياضي نسائي يومي أسود/أبيض",
-   "images": [
-    "assets/uploads/vl-128-1.webp",
-    "assets/uploads/vl-128-2.webp",
-    "assets/uploads/vl-128-3.webp",
-    "assets/uploads/vl-128-4.webp",
-    "assets/uploads/vl-128-5.webp",
-    "assets/uploads/vl-128-6.webp"
-   ],
-   "sizes": [
-    "36",
-    "37",
-    "39"
-   ],
-   "colors": [
+      "id": "p-vl117",
+      "code": "VL-117",
+      "name": "حذاء رجالي برباط — بني",
+      "nameTr": "Bağcıklı Erkek Ayakkabı Kahve",
+      "category": "men",
+      "price": 1130,
+      "oldPrice": 0,
+      "description": "حذاء رجالي كاجوال برباط ونعل أبيض سميك، بإطلالة عصرية نظيفة تناسب العمل والخروج.\n\n• اللون: بني\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الحذاء: 12 سم",
+      "descriptionTr": "Kalın beyaz tabanlı, bağcıklı erkek ayakkabı; işte ve günlük hayatta şık ve modern bir görünüm.\n\n• Renk: Kahve\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Ayakkabı yüksekliği: 12 cm",
+      "alt": "حذاء رجالي برباط بني",
+      "images": [
+        "assets/uploads/vl-117-1.webp",
+        "assets/uploads/vl-117-2.webp",
+        "assets/uploads/vl-117-3.webp",
+        "assets/uploads/vl-117-4.webp",
+        "assets/uploads/vl-117-5.webp",
+        "assets/uploads/vl-117-6.webp"
+      ],
+      "sizes": [
+        "39",
+        "40",
+        "41"
+      ],
+      "colors": [
+        {
+          "name": "بني",
+          "hex": "#5a3a22"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299993000
+    },
     {
-     "name": "أسود/أبيض",
-     "hex": "#1a1a1a"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299982000
-  },
-  {
-   "id": "p-vl129",
-   "code": "VL-129",
-   "name": "حذاء رياضي نسائي يومي — بيج/بني",
-   "nameTr": "Günlük Spor Ayakkabı Bej Kahve",
-   "category": "women",
-   "price": 875,
-   "oldPrice": 0,
-   "description": "حذاء رياضي نسائي بنعل مرتفع مريح، خفيف ومناسب للمشي والاستخدام اليومي مع أي إطلالة.\n\n• اللون: بيج/بني\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الكعب: 5 سم\n• ارتفاع الحذاء: 11 سم",
-   "descriptionTr": "Yüksek ve rahat tabanlı, hafif günlük kadın spor ayakkabı; her kombine uyum sağlar.\n\n• Renk: Bej Kahve\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Topuk: 5 cm\n• Ayakkabı yüksekliği: 11 cm",
-   "alt": "حذاء رياضي نسائي يومي بيج/بني",
-   "images": [
-    "assets/uploads/vl-129-1.webp",
-    "assets/uploads/vl-129-2.webp",
-    "assets/uploads/vl-129-3.webp",
-    "assets/uploads/vl-129-4.webp",
-    "assets/uploads/vl-129-5.webp",
-    "assets/uploads/vl-129-6.webp"
-   ],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "colors": [
+      "id": "p-vl118",
+      "code": "VL-118",
+      "name": "حذاء رياضي رجالي يومي — أبيض/أسود",
+      "nameTr": "Günlük Erkek Spor Ayakkabı Beyaz Siyah",
+      "category": "men",
+      "price": 850,
+      "oldPrice": 0,
+      "description": "حذاء رياضي رجالي خفيف للاستخدام اليومي، بتصميم بسيط وعملي يناسب الجينز والملابس الرياضية.\n\n• اللون: أبيض/أسود\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 2 سم\n• ارتفاع الحذاء: 10 سم",
+      "descriptionTr": "Hafif ve rahat günlük erkek spor ayakkabı; kot ve eşofman kombinlerine kolayca uyum sağlar.\n\n• Renk: Beyaz Siyah\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 2 cm\n• Ayakkabı yüksekliği: 10 cm",
+      "alt": "حذاء رياضي رجالي يومي أبيض/أسود",
+      "images": [
+        "assets/uploads/vl-118-1.webp",
+        "assets/uploads/vl-118-2.webp",
+        "assets/uploads/vl-118-3.webp",
+        "assets/uploads/vl-118-4.webp",
+        "assets/uploads/vl-118-5.webp",
+        "assets/uploads/vl-118-6.webp"
+      ],
+      "sizes": [
+        "40",
+        "41"
+      ],
+      "colors": [
+        {
+          "name": "أبيض/أسود",
+          "hex": "#eeeeee"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299992000
+    },
     {
-     "name": "بيج/بني",
-     "hex": "#c9a77c"
-    }
-   ],
-   "stock": 99,
-   "available": true,
-   "featured": false,
-   "isNew": false,
-   "active": true,
-   "createdAt": 1796299981000
-  },
-  {
-   "id": "p-vl109",
-   "code": "VL-109",
-   "name": "حذاء رجالي برباط — أسود وأبيض",
-   "nameTr": "Bağcıklı Erkek Ayakkabı Siyah Beyaz",
-   "category": "men",
-   "price": 1045,
-   "oldPrice": 0,
-   "description": "حذاء رجالي كاجوال بجزء علوي أسود بملمس الشامواه (سويد) ونعل أبيض يعطي تبايناً عصرياً أنيقاً. قالبه مطابق للمقاس المعتاد، بنعل بارتفاع 3 سم يمنح ثباتاً وراحة في المشي اليومي. يناسب الجينز والبناطيل الكلاسيكية والإطلالات اليومية.\n\n• اللون: أسود مع نعل أبيض\n• القالب: مطابق للمقاس\n• ارتفاع النعل: 3 سم",
-   "descriptionTr": "Siyah süet görünümlü üst yüzeyi ve beyaz tabanıyla modern, şık bir erkek ayakkabı. Tam kalıp; 3 cm taban yüksekliği gün boyu rahat ve dengeli bir yürüyüş sağlar. Kot ve kumaş pantolonlarla günlük kombinler için ideal.\n\n• Renk: Siyah / Beyaz taban\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm",
-   "alt": "حذاء رجالي أسود بملمس الشامواه ونعل أبيض ورباط",
-   "images": [
-    "assets/uploads/vl-109-1.webp",
-    "assets/uploads/vl-109-2.webp",
-    "assets/uploads/vl-109-3.webp",
-    "assets/uploads/vl-109-4.webp",
-    "assets/uploads/vl-109-5.webp",
-    "assets/uploads/vl-109-6.webp",
-    "assets/uploads/vl-109-7.webp"
-   ],
-   "sizes": [
-    "40",
-    "41",
-    "42",
-    "43",
-    "44"
-   ],
-   "colors": [
+      "id": "p-vl119",
+      "code": "VL-119",
+      "name": "بوت نسائي شامواه مبطّن بنعل سميك — بني فاتح",
+      "nameTr": "Süet Kalın Tabanlı İçi Polarlı Kadın Bot Açık Kahve",
+      "category": "boots",
+      "price": 825,
+      "oldPrice": 0,
+      "description": "بوت نسائي قصير من الشامواه (سويد) مبطّن من الداخل بطبقة ناعمة دافئة، بنعل سميك مريح لأيام الشتاء الباردة.\n\n• اللون: بني فاتح\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 3 سم\n• ارتفاع الكعب: 3 سم\n• ارتفاع الحذاء: 12 سم\n• مبطّن من الداخل للدفء",
+      "descriptionTr": "İçi peluş astarlı, süet görünümlü kalın tabanlı kısa kadın bot; soğuk kış günlerinde sıcak ve rahat.\n\n• Renk: Açık Kahve\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm\n• Topuk: 3 cm\n• Ayakkabı yüksekliği: 12 cm\n• İçi peluş astarlı",
+      "alt": "بوت نسائي شامواه مبطّن بنعل سميك بني فاتح",
+      "images": [
+        "assets/uploads/vl-119-1.webp",
+        "assets/uploads/vl-119-2.webp",
+        "assets/uploads/vl-119-3.webp",
+        "assets/uploads/vl-119-4.webp",
+        "assets/uploads/vl-119-5.webp",
+        "assets/uploads/vl-119-6.webp"
+      ],
+      "sizes": [
+        "36",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "بني فاتح",
+          "hex": "#8a5a3b"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": true,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299991000
+    },
     {
-     "name": "أسود/أبيض",
-     "hex": "#111111"
+      "id": "p-vl120",
+      "code": "VL-120",
+      "name": "حذاء رياضي نسائي يومي — أبيض",
+      "nameTr": "Günlük Spor Ayakkabı Beyaz",
+      "category": "women",
+      "price": 875,
+      "oldPrice": 0,
+      "description": "حذاء رياضي نسائي بنعل مرتفع مريح، خفيف ومناسب للمشي والاستخدام اليومي مع أي إطلالة.\n\n• اللون: أبيض\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الكعب: 5 سم\n• ارتفاع الحذاء: 11 سم",
+      "descriptionTr": "Yüksek ve rahat tabanlı, hafif günlük kadın spor ayakkabı; her kombine uyum sağlar.\n\n• Renk: Beyaz\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Topuk: 5 cm\n• Ayakkabı yüksekliği: 11 cm",
+      "alt": "حذاء رياضي نسائي يومي أبيض",
+      "images": [
+        "assets/uploads/vl-120-1.webp",
+        "assets/uploads/vl-120-2.webp",
+        "assets/uploads/vl-120-3.webp",
+        "assets/uploads/vl-120-4.webp",
+        "assets/uploads/vl-120-5.webp",
+        "assets/uploads/vl-120-6.webp"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "أبيض",
+          "hex": "#f5f5f5"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": true,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299990000
+    },
+    {
+      "id": "p-vl121",
+      "code": "VL-121",
+      "name": "حذاء رياضي نسائي يومي — أبيض/رمادي",
+      "nameTr": "Günlük Spor Ayakkabı Beyaz Gri",
+      "category": "women",
+      "price": 605,
+      "oldPrice": 0,
+      "description": "حذاء رياضي نسائي بنعل مرتفع مريح، خفيف ومناسب للمشي والاستخدام اليومي مع أي إطلالة.\n\n• اللون: أبيض/رمادي\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 2 سم\n• ارتفاع الكعب: 3 سم\n• ارتفاع الحذاء: 10 سم",
+      "descriptionTr": "Yüksek ve rahat tabanlı, hafif günlük kadın spor ayakkabı; her kombine uyum sağlar.\n\n• Renk: Beyaz Gri\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 2 cm\n• Topuk: 3 cm\n• Ayakkabı yüksekliği: 10 cm",
+      "alt": "حذاء رياضي نسائي يومي أبيض/رمادي",
+      "images": [
+        "assets/uploads/vl-121-1.webp",
+        "assets/uploads/vl-121-2.webp",
+        "assets/uploads/vl-121-3.webp",
+        "assets/uploads/vl-121-4.webp",
+        "assets/uploads/vl-121-5.webp",
+        "assets/uploads/vl-121-6.webp"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "39"
+      ],
+      "colors": [
+        {
+          "name": "أبيض/رمادي",
+          "hex": "#d9d9d9"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": true,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299989000
+    },
+    {
+      "id": "p-vl122",
+      "code": "VL-122",
+      "name": "بوت نسائي شامواه مبطّن بنعل سميك — بيج",
+      "nameTr": "Süet Kalın Tabanlı İçi Polarlı Kadın Bot Bej",
+      "category": "boots",
+      "price": 825,
+      "oldPrice": 0,
+      "description": "بوت نسائي قصير من الشامواه (سويد) مبطّن من الداخل بطبقة ناعمة دافئة، بنعل سميك مريح لأيام الشتاء الباردة.\n\n• اللون: بيج\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 3 سم\n• ارتفاع الكعب: 3 سم\n• ارتفاع الحذاء: 12 سم\n• مبطّن من الداخل للدفء",
+      "descriptionTr": "İçi peluş astarlı, süet görünümlü kalın tabanlı kısa kadın bot; soğuk kış günlerinde sıcak ve rahat.\n\n• Renk: Bej\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm\n• Topuk: 3 cm\n• Ayakkabı yüksekliği: 12 cm\n• İçi peluş astarlı",
+      "alt": "بوت نسائي شامواه مبطّن بنعل سميك بيج",
+      "images": [
+        "assets/uploads/vl-122-1.webp",
+        "assets/uploads/vl-122-2.webp",
+        "assets/uploads/vl-122-3.webp",
+        "assets/uploads/vl-122-4.webp",
+        "assets/uploads/vl-122-5.webp",
+        "assets/uploads/vl-122-6.webp"
+      ],
+      "sizes": [
+        "36",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "بيج",
+          "hex": "#d8c3a5"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299988000
+    },
+    {
+      "id": "p-vl123",
+      "code": "VL-123",
+      "name": "بوت نسائي برباط ونعل عالٍ — أسود",
+      "nameTr": "Yüksek Tabanlı Bağcıklı Bot Siyah",
+      "category": "boots",
+      "price": 900,
+      "oldPrice": 0,
+      "description": "بوت نسائي برباط ونعل عالٍ، مبطّن من الداخل بالفرو للدفء، يجمع بين الإطلالة الجريئة والراحة.\n\n• اللون: أسود\n• القالب عادي (مطابق للمقاس)\n• ارتفاع النعل: 4 سم\n• ارتفاع الكعب: 4 سم\n• ارتفاع الحذاء: 15 سم\n• مبطّن من الداخل للدفء",
+      "descriptionTr": "İçi kürklü, yüksek tabanlı bağcıklı kadın bot; hem sıcak tutar hem de iddialı bir görünüm sağlar.\n\n• Renk: Siyah\n• Kalıp: Normal kalıp\n• Taban yüksekliği: 4 cm\n• Topuk: 4 cm\n• Ayakkabı yüksekliği: 15 cm\n• İçi kürk astarlı",
+      "alt": "بوت نسائي برباط ونعل عالٍ أسود",
+      "images": [
+        "assets/uploads/vl-123-1.webp",
+        "assets/uploads/vl-123-2.webp",
+        "assets/uploads/vl-123-3.webp",
+        "assets/uploads/vl-123-4.webp",
+        "assets/uploads/vl-123-5.webp",
+        "assets/uploads/vl-123-6.webp"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "أسود",
+          "hex": "#111111"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299987000
+    },
+    {
+      "id": "p-vl124",
+      "code": "VL-124",
+      "name": "بوت نسائي بكعب وسحّاب — أسود",
+      "nameTr": "Topuklu Fermuarlı Bot Siyah",
+      "category": "boots",
+      "price": 1125,
+      "oldPrice": 0,
+      "description": "بوت نسائي أنيق بكعب عريض مريح بارتفاع 7 سم وسحّاب جانبي لسهولة اللبس، مثالي للعمل والمناسبات.\n\n• اللون: أسود\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 1 سم\n• ارتفاع الكعب: 7 سم\n• ارتفاع الحذاء: 20 سم",
+      "descriptionTr": "7 cm kalın topuklu, yan fermuarlı şık kadın bot; iş ve davetler için ideal.\n\n• Renk: Siyah\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 1 cm\n• Topuk: 7 cm\n• Ayakkabı yüksekliği: 20 cm",
+      "alt": "بوت نسائي بكعب وسحّاب أسود",
+      "images": [
+        "assets/uploads/vl-124-1.webp",
+        "assets/uploads/vl-124-2.webp",
+        "assets/uploads/vl-124-3.webp",
+        "assets/uploads/vl-124-4.webp",
+        "assets/uploads/vl-124-5.webp",
+        "assets/uploads/vl-124-6.webp"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "أسود",
+          "hex": "#111111"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299986000
+    },
+    {
+      "id": "p-vl125",
+      "code": "VL-125",
+      "name": "بوت نسائي شامواه مبطّن بنعل سميك — أسود",
+      "nameTr": "Süet Kalın Tabanlı İçi Polarlı Kadın Bot Siyah",
+      "category": "boots",
+      "price": 875,
+      "oldPrice": 0,
+      "description": "بوت نسائي قصير من الشامواه (سويد) مبطّن من الداخل بطبقة ناعمة دافئة، بنعل سميك مريح لأيام الشتاء الباردة.\n\n• اللون: أسود\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 3 سم\n• ارتفاع الكعب: 3 سم\n• ارتفاع الحذاء: 12 سم\n• مبطّن من الداخل للدفء",
+      "descriptionTr": "İçi peluş astarlı, süet görünümlü kalın tabanlı kısa kadın bot; soğuk kış günlerinde sıcak ve rahat.\n\n• Renk: Siyah\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm\n• Topuk: 3 cm\n• Ayakkabı yüksekliği: 12 cm\n• İçi peluş astarlı",
+      "alt": "بوت نسائي شامواه مبطّن بنعل سميك أسود",
+      "images": [
+        "assets/uploads/vl-125-1.webp",
+        "assets/uploads/vl-125-2.webp",
+        "assets/uploads/vl-125-3.webp",
+        "assets/uploads/vl-125-4.webp",
+        "assets/uploads/vl-125-5.webp",
+        "assets/uploads/vl-125-6.webp"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "أسود",
+          "hex": "#111111"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299985000
+    },
+    {
+      "id": "p-vl126",
+      "code": "VL-126",
+      "name": "حذاء رياضي نسائي برقبة عالية — أبيض/أسود",
+      "nameTr": "Uzun Bilekli Spor Ayakkabı Beyaz Siyah",
+      "category": "women",
+      "price": 675,
+      "oldPrice": 0,
+      "description": "حذاء رياضي نسائي برقبة عالية تحيط بالكاحل، بتصميم شبابي يناسب الإطلالات اليومية والكاجوال.\n\n• اللون: أبيض/أسود\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 2 سم\n• ارتفاع الكعب: 3 سم\n• ارتفاع الحذاء: 12 سم",
+      "descriptionTr": "Bileği saran, genç ve sportif tasarımlı uzun bilekli kadın spor ayakkabı.\n\n• Renk: Beyaz Siyah\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 2 cm\n• Topuk: 3 cm\n• Ayakkabı yüksekliği: 12 cm",
+      "alt": "حذاء رياضي نسائي برقبة عالية أبيض/أسود",
+      "images": [
+        "assets/uploads/vl-126-1.webp",
+        "assets/uploads/vl-126-2.webp",
+        "assets/uploads/vl-126-3.webp",
+        "assets/uploads/vl-126-4.webp",
+        "assets/uploads/vl-126-5.webp",
+        "assets/uploads/vl-126-6.webp"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "أبيض/أسود",
+          "hex": "#eeeeee"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299984000
+    },
+    {
+      "id": "p-vl127",
+      "code": "VL-127",
+      "name": "حذاء رياضي نسائي يومي بنعل عالٍ — أبيض",
+      "nameTr": "Günlük Spor Ayakkabı Beyaz",
+      "category": "women",
+      "price": 875,
+      "oldPrice": 0,
+      "description": "حذاء رياضي نسائي بنعل مرتفع مريح، خفيف ومناسب للمشي والاستخدام اليومي مع أي إطلالة.\n\n• اللون: أبيض\n• القالب عادي (مطابق للمقاس)\n• ارتفاع النعل: 4 سم\n• ارتفاع الكعب: 6 سم\n• ارتفاع الحذاء: 12 سم",
+      "descriptionTr": "Yüksek ve rahat tabanlı, hafif günlük kadın spor ayakkabı; her kombine uyum sağlar.\n\n• Renk: Beyaz\n• Kalıp: Normal kalıp\n• Taban yüksekliği: 4 cm\n• Topuk: 6 cm\n• Ayakkabı yüksekliği: 12 cm",
+      "alt": "حذاء رياضي نسائي يومي أبيض",
+      "images": [
+        "assets/uploads/vl-127-1.webp",
+        "assets/uploads/vl-127-2.webp",
+        "assets/uploads/vl-127-3.webp",
+        "assets/uploads/vl-127-4.webp",
+        "assets/uploads/vl-127-5.webp",
+        "assets/uploads/vl-127-6.webp"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "أبيض",
+          "hex": "#f5f5f5"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299983000
+    },
+    {
+      "id": "p-vl128",
+      "code": "VL-128",
+      "name": "حذاء رياضي نسائي يومي — أسود/أبيض",
+      "nameTr": "Günlük Spor Ayakkabı Siyah Beyaz",
+      "category": "women",
+      "price": 845,
+      "oldPrice": 0,
+      "description": "حذاء رياضي نسائي بنعل مرتفع مريح، خفيف ومناسب للمشي والاستخدام اليومي مع أي إطلالة.\n\n• اللون: أسود/أبيض\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الكعب: 5 سم\n• ارتفاع الحذاء: 11 سم",
+      "descriptionTr": "Yüksek ve rahat tabanlı, hafif günlük kadın spor ayakkabı; her kombine uyum sağlar.\n\n• Renk: Siyah Beyaz\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Topuk: 5 cm\n• Ayakkabı yüksekliği: 11 cm",
+      "alt": "حذاء رياضي نسائي يومي أسود/أبيض",
+      "images": [
+        "assets/uploads/vl-128-1.webp",
+        "assets/uploads/vl-128-2.webp",
+        "assets/uploads/vl-128-3.webp",
+        "assets/uploads/vl-128-4.webp",
+        "assets/uploads/vl-128-5.webp",
+        "assets/uploads/vl-128-6.webp"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "39"
+      ],
+      "colors": [
+        {
+          "name": "أسود/أبيض",
+          "hex": "#1a1a1a"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299982000
+    },
+    {
+      "id": "p-vl129",
+      "code": "VL-129",
+      "name": "حذاء رياضي نسائي يومي — بيج/بني",
+      "nameTr": "Günlük Spor Ayakkabı Bej Kahve",
+      "category": "women",
+      "price": 875,
+      "oldPrice": 0,
+      "description": "حذاء رياضي نسائي بنعل مرتفع مريح، خفيف ومناسب للمشي والاستخدام اليومي مع أي إطلالة.\n\n• اللون: بيج/بني\n• القالب مطابق للمقاس المعتاد\n• ارتفاع النعل: 4 سم\n• ارتفاع الكعب: 5 سم\n• ارتفاع الحذاء: 11 سم",
+      "descriptionTr": "Yüksek ve rahat tabanlı, hafif günlük kadın spor ayakkabı; her kombine uyum sağlar.\n\n• Renk: Bej Kahve\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 4 cm\n• Topuk: 5 cm\n• Ayakkabı yüksekliği: 11 cm",
+      "alt": "حذاء رياضي نسائي يومي بيج/بني",
+      "images": [
+        "assets/uploads/vl-129-1.webp",
+        "assets/uploads/vl-129-2.webp",
+        "assets/uploads/vl-129-3.webp",
+        "assets/uploads/vl-129-4.webp",
+        "assets/uploads/vl-129-5.webp",
+        "assets/uploads/vl-129-6.webp"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "بيج/بني",
+          "hex": "#c9a77c"
+        }
+      ],
+      "stock": 99,
+      "available": true,
+      "featured": false,
+      "isNew": false,
+      "active": true,
+      "createdAt": 1796299981000
+    },
+    {
+      "id": "p-vl109",
+      "code": "VL-109",
+      "name": "حذاء رجالي برباط — أسود وأبيض",
+      "nameTr": "Bağcıklı Erkek Ayakkabı Siyah Beyaz",
+      "category": "men",
+      "price": 1045,
+      "oldPrice": 0,
+      "description": "حذاء رجالي كاجوال بجزء علوي أسود بملمس الشامواه (سويد) ونعل أبيض يعطي تبايناً عصرياً أنيقاً. قالبه مطابق للمقاس المعتاد، بنعل بارتفاع 3 سم يمنح ثباتاً وراحة في المشي اليومي. يناسب الجينز والبناطيل الكلاسيكية والإطلالات اليومية.\n\n• اللون: أسود مع نعل أبيض\n• القالب: مطابق للمقاس\n• ارتفاع النعل: 3 سم",
+      "descriptionTr": "Siyah süet görünümlü üst yüzeyi ve beyaz tabanıyla modern, şık bir erkek ayakkabı. Tam kalıp; 3 cm taban yüksekliği gün boyu rahat ve dengeli bir yürüyüş sağlar. Kot ve kumaş pantolonlarla günlük kombinler için ideal.\n\n• Renk: Siyah / Beyaz taban\n• Kalıp: Tam kalıp\n• Taban yüksekliği: 3 cm",
+      "alt": "حذاء رجالي أسود بملمس الشامواه ونعل أبيض ورباط",
+      "images": [
+        "assets/uploads/vl-109-1.webp",
+        "assets/uploads/vl-109-2.webp",
+        "assets/uploads/vl-109-3.webp",
+        "assets/uploads/vl-109-4.webp",
+        "assets/uploads/vl-109-5.webp",
+        "assets/uploads/vl-109-6.webp",
+        "assets/uploads/vl-109-7.webp"
+      ],
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "colors": [
+        {
+          "name": "أسود/أبيض",
+          "hex": "#111111"
+        }
+      ],
+      "stock": 99,
+      "available": false,
+      "featured": false,
+      "isNew": true,
+      "active": true,
+      "createdAt": 1796240889206
     }
-   ],
-   "stock": 99,
-   "available": false,
-   "featured": false,
-   "isNew": true,
-   "active": true,
-   "createdAt": 1796240889206
-  }
- ],
- "coupons": [
-  {
-   "code": "RUN30",
-   "type": "percent",
-   "value": 30,
-   "active": false
-  },
-  {
-   "code": "WELCOME",
-   "type": "fixed",
-   "value": 200,
-   "active": false
-  }
- ]
+  ],
+  "coupons": [
+    {
+      "code": "RUN30",
+      "type": "percent",
+      "value": 30,
+      "active": false
+    },
+    {
+      "code": "WELCOME",
+      "type": "fixed",
+      "value": 200,
+      "active": false
+    }
+  ]
 }
