@@ -129,13 +129,13 @@
   }
 
   /* ---------- البيانات الخاصة: روابط الموردين، أسعار الشراء، الطلبات ----------
-     تُحفظ في مستودع GitHub خاص (velora-private) ولا تدخل أبداً في ملفات الموقع العامة */
+     تُحفظ في مستودع GitHub خاص (velora-store) ولا تدخل أبداً في ملفات الموقع العامة */
   const PRIV_KEY = 'velora_private_v1';
   const PRIV_DEFAULT = { products: {}, orders: [], settings: { defaultMargin: 200, defaultExtra: 0, iban: '', bankName: '', accountHolder: '' }, adminPassHash: '', updatedAt: 0 };
   const PV = {
     data: V.merge(V.clone(PRIV_DEFAULT), V.ls.get(PRIV_KEY) || {}),
     sha: null, synced: false,
-    repo() { return GH.cfg().privateRepo || 'velora-private'; },
+    repo() { return GH.cfg().privateRepo || 'velora-store'; },
     on() { return GH.ready() && GH.cfg().privateOn === true; },
     get(id) { return this.data.products[id] || {}; },
     decode(r) { return JSON.parse(decodeURIComponent(escape(atob(String(r.content).replace(/\n/g, ''))))); },
@@ -442,7 +442,7 @@
     root.innerHTML = `<div class="stack">
       ${!passHash() ? `<div class="notice">${I.alert}<div><strong>تنبيه أمني:</strong> أنت تستخدم كلمة المرور الافتراضية. <a href="#" data-go="settings" style="text-decoration:underline">غيّرها الآن من الإعدادات</a>.</div></div>` : ''}
       ${!D.settings.whatsapp || D.settings.whatsapp === '905000000000' ? `<div class="notice">${I.whatsapp}<div><strong>أضف رقم واتساب المتجر</strong> حتى تصلك الطلبات. <a href="#" data-go="settings" style="text-decoration:underline">اذهب للإعدادات</a>.</div></div>` : ''}
-      ${!V.Cloud.db && GH.ready() && !PV.on() ? `<div class="notice">${I.lock}<div><strong>روابط الموردين والطلبات محفوظة على هذا الجهاز فقط.</strong> أنشئ المستودع الخاص velora-private واربطه لتُحفظ بأمان وتظهر على كل أجهزتك. <a href="#" data-go="backup" style="text-decoration:underline">اربطه الآن</a>.</div></div>` : ''}
+      ${!V.Cloud.db && GH.ready() && !PV.on() ? `<div class="notice">${I.lock}<div><strong>روابط الموردين والطلبات محفوظة على هذا الجهاز فقط.</strong> أنشئ المستودع الخاص velora-store واربطه لتُحفظ بأمان وتظهر على كل أجهزتك. <a href="#" data-go="backup" style="text-decoration:underline">اربطه الآن</a>.</div></div>` : ''}
       ${!V.Cloud.db && !GH.ready() ? `<div class="notice notice--info">${I.upload}<div><strong>تعديلاتك الآن تُحفظ على هذا الجهاز فقط.</strong> اربط لوحة التحكم بموقعك مرة واحدة لتُنشر التعديلات للزوار تلقائياً. <a href="#" data-go="backup" style="text-decoration:underline">اربطها الآن</a>.</div></div>` : ''}
       <div class="stats">
         ${stat('money', money(revenue), 'إجمالي المبيعات')}
@@ -1374,10 +1374,10 @@ IBAN: ${ps.iban || '—'}
   function ghCardHTML() {
     const c = GH.cfg(), on = GH.ready();
     const steps = `<ol>
-          <li><b>أنشئ مستودعاً خاصاً للبيانات السرية:</b> افتح <a href="https://github.com/new" target="_blank" rel="noopener" style="text-decoration:underline" dir="ltr">github.com/new</a>، اكتب الاسم <b dir="ltr">velora-private</b>، واختر <b dir="ltr">Private</b> (مهم جداً)، ثم <b dir="ltr">Create repository</b>.</li>
+          <li><b>مستودع البيانات الخاصة موجود باسم velora-store. إذا احتجت مستودعاً آخر</b> افتح <a href="https://github.com/new" target="_blank" rel="noopener" style="text-decoration:underline" dir="ltr">github.com/new</a>، اكتب الاسم <b dir="ltr">velora-store</b>، واختر <b dir="ltr">Private</b> (مهم جداً)، ثم <b dir="ltr">Create repository</b>.</li>
           <li><b>أنشئ رمز الوصول:</b> افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="text-decoration:underline" dir="ltr">github.com/settings/personal-access-tokens/new</a></li>
           <li>في <b dir="ltr">Token name</b> اكتب <b dir="ltr">velora</b>، وفي <b dir="ltr">Expiration</b> اختر مدة طويلة.</li>
-          <li>تحت <b dir="ltr">Repository access</b> اختر <b dir="ltr">Only select repositories</b> ثم اختر <b dir="ltr">velora</b> و <b dir="ltr">velora-private</b> معاً.</li>
+          <li>تحت <b dir="ltr">Repository access</b> اختر <b dir="ltr">Only select repositories</b> ثم اختر <b dir="ltr">velora</b> و <b dir="ltr">velora-store</b> معاً.</li>
           <li>تحت <b dir="ltr">Permissions</b> اضغط <b dir="ltr">Add permissions</b> ← <b dir="ltr">Contents</b> ← غيّرها إلى <b dir="ltr">Read and write</b>.</li>
           <li>اضغط <b dir="ltr">Generate token</b>، انسخ الرمز (يبدأ بـ <b dir="ltr">github_pat_</b>) والصقه بالأسفل، ثم اضغط «حفظ واختبار الاتصال».</li>
         </ol>`;
@@ -1387,7 +1387,7 @@ IBAN: ${ps.iban || '—'}
       <div class="fgrid">
         <div class="field"><label>اسم حساب GitHub</label><input class="input" id="gh_owner" dir="ltr" value="${esc(c.owner)}"></div>
         <div class="field"><label>مستودع الموقع (عام)</label><input class="input" id="gh_repo" dir="ltr" value="${esc(c.repo)}"></div>
-        <div class="field"><label>مستودع البيانات الخاصة (Private)</label><input class="input" id="gh_priv" dir="ltr" value="${esc(c.privateRepo || 'velora-private')}"></div>
+        <div class="field"><label>مستودع البيانات الخاصة (Private)</label><input class="input" id="gh_priv" dir="ltr" value="${esc(c.privateRepo || 'velora-store')}"></div>
         <div class="field"><label>رمز الوصول (Token)</label><input class="input" id="gh_token" type="password" dir="ltr" autocomplete="off" placeholder="${on ? '•••••••• (محفوظ — اتركه فارغاً للإبقاء عليه)' : 'github_pat_...'}"></div>
         <div class="field full"><small>الرمز يُحفظ في هذا المتصفح فقط ولا يُنشر على الموقع. لا تفتح لوحة التحكم على جهاز عام أو جهاز شخص آخر.</small></div>
       </div>
@@ -1399,7 +1399,7 @@ IBAN: ${ps.iban || '—'}
   function bindGhCard(root) {
     $('#gh_save').onclick = async () => {
       const prev = GH.cfg();
-      const cfg = { owner: $('#gh_owner').value.trim(), repo: $('#gh_repo').value.trim(), privateRepo: $('#gh_priv').value.trim() || 'velora-private',
+      const cfg = { owner: $('#gh_owner').value.trim(), repo: $('#gh_repo').value.trim(), privateRepo: $('#gh_priv').value.trim() || 'velora-store',
         branch: prev.branch || 'main', token: $('#gh_token').value.trim() || prev.token, privateOn: false };
       if (!cfg.owner || !cfg.repo || !cfg.token) { toast('أكمل اسم الحساب واسم المستودع ورمز الوصول', true); return; }
       V.ls.set('velora_gh', cfg);
