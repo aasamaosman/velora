@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": 1797544144401,
+  "updatedAt": 1797544288206,
   "settings": {
     "storeName": "VELORA",
     "storeNameAr": "فيلورا",
@@ -40,8 +40,8 @@
     "heroImage": "assets/uploads/hero-cutout.webp",
     "stats": [
       {
-        "value": "25",
-        "label": "موديل متوفر · Ürün mevcut"
+        "value": "30",
+        "label": "موديل في التشكيلة · Koleksiyon"
       },
       {
         "value": "51 ₺",
