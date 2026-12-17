@@ -513,9 +513,9 @@ ${lines}
         item: {
           '@type': 'Product', name: p.name, alternateName: p.nameTr || undefined, description: [p.description, p.descriptionTr].filter(Boolean).join('\n\n') || p.name, sku: p.id,
           image: (p.images || []).slice(0, 3).map(abs), category: catName(p.category),
-          brand: { '@type': 'Brand', name: s.storeName },
+          brand: { '@type': 'Brand', name: p.brand || s.storeName },
           offers: { '@type': 'Offer', price: String(p.price), priceCurrency: 'TRY', url: abs('#product-' + p.id),
-            availability: Number(p.stock) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            ...(p.available === false || (Number.isFinite(p.stock) && p.stock <= 0) ? { availability: 'https://schema.org/OutOfStock' } : Number.isFinite(p.stock) ? { availability: 'https://schema.org/InStock' } : {}),
             itemCondition: 'https://schema.org/NewCondition' }
         }
       }))
