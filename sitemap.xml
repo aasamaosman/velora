@@ -162,4 +162,28 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://aasamaosman.github.io/velora/assets/uploads/vl-109-1.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-135.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.dsmcdn.com/mnresize/400/-/ty2020/prod/QC_ENRICHMENT/20261114/17/d00bd191-f13a-3a79-ac70-bfc76eba1e40/1_org_zoom.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-136.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.dsmcdn.com/mnresize/400/-/ty1635/prod/QC/20250211/16/d6f593c3-776b-3950-823c-952c91786946/1_org_zoom.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-137.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.dsmcdn.com/mnresize/400/-/ty1571/prod/QC/20240925/09/f291f5a9-45c8-3fce-a008-fddb496a5a0f/1_org_zoom.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aasamaosman.github.io/velora/p/vl-138.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.dsmcdn.com/mnresize/400/-/ty1570/prod/QC/20240924/20/0192321e-7c0b-38b7-9be8-5aab7b7652ad/1_org_zoom.jpg</image:loc></image:image>
+  </url>
 </urlset>
