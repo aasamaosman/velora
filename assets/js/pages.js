@@ -52,7 +52,7 @@
           size: (p.sizes || []).join(', ') || undefined,
           offers: {
             '@type': 'Offer', url, price: String(p.price), priceCurrency: 'TRY',
-            availability: out ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+            ...(out ? { availability: 'https://schema.org/OutOfStock' } : Number.isFinite(p.stock) ? { availability: 'https://schema.org/InStock' } : {}),
             itemCondition: 'https://schema.org/NewCondition',
             seller: { '@type': 'Organization', name: `${s.storeNameAr} ${s.storeName}` },
             shippingDetails: { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'TR' },
@@ -128,7 +128,7 @@ ${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
       ${out ? '<div class="stock-low">غير متوفر حالياً · Şu anda stokta yok</div>' : ''}
       ${p.description ? `<p class="pd__desc">${esc(p.description)}</p>` : ''}
       ${colors.length ? `<div><div class="opt__label">الألوان · Renkler</div><div class="chips-s">${colors.map(c => `<span>${esc(c)}</span>`).join('')}</div></div>` : ''}
-      ${sizes ? `<div><div class="opt__label">المقاسات المتوفرة · Bedenler <span>EU</span></div><div class="chips-s">${(p.sizes || []).map(z => `<span>${esc(z)}</span>`).join('')}</div></div>` : ''}
+      ${sizes ? `<div><div class="opt__label">مقاسات للاستفسار · Bedenler <span>EU</span></div><div class="chips-s">${(p.sizes || []).map(z => `<span>${esc(z)}</span>`).join('')}</div></div>` : ''}
       <div class="pd__actions">
         <a class="btn btn--dark" href="../#product-${encodeURIComponent(p.id)}">اختر المقاس واطلب الآن</a>
         <a class="btn btn--wa" href="${esc(wa)}" target="_blank" rel="noopener">استفسار عبر واتساب</a>
