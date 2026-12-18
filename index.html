@@ -246,7 +246,7 @@
     <div class="modal modal--checkout" role="dialog" aria-modal="true">
       <button class="icon-btn modal__close" data-close></button>
       <h3 class="modal__title">إتمام الطلب</h3>
-      <p class="muted">املأ بياناتك وأرسل طلبك عبر واتساب. نتحقق من توفر المقاس أولاً، ثم نرسل لك تفاصيل الدفع بالتحويل البنكي.</p>
+      <p class="muted">أرسل طلبك عبر واتساب لتأكيد التوفر والإجمالي، ثم ادفع بالتحويل البنكي إلى الآيبان المعروض.</p>
       <form id="checkoutForm" class="form">
         <div class="form__row">
           <label>الاسم الكامل *<input name="name" required autocomplete="name"></label>
@@ -257,7 +257,16 @@
           <label>الحي / المنطقة<input name="district"></label>
         </div>
         <label>العنوان بالتفصيل *<textarea name="address" rows="2" required></textarea></label>
+        <details class="payment-options"><summary>فاتورة أو هدية · Fatura / Hediye</summary>
+          <label><input type="checkbox" name="invoice"> أريد طلب فاتورة · Fatura talebi</label>
+          <label>الاسم على الفاتورة (اختياري) · Fatura adı<input name="invoiceName"></label>
+          <label><input type="checkbox" name="gift"> الطلب هدية · Hediye</label>
+          <label>اسم مستلم الهدية (اختياري)<input name="giftRecipient"></label>
+          <label>هاتف المستلم (اختياري)<input name="giftPhone" type="tel"></label>
+          <label>رسالة الهدية (اختياري)<textarea name="giftMessage" rows="2"></textarea></label>
+        </details>
         <label>ملاحظات (اختياري)<textarea name="notes" rows="2"></textarea></label>
+        <div id="paymentInfo"></div>
         <div class="summary" id="checkoutSummary"></div>
         <button class="btn btn--wa btn--block" type="submit"><span id="waIcon2"></span> تأكيد الطلب</button>
       </form>
