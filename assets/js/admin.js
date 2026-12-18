@@ -897,8 +897,8 @@ ${o.items.map(i => `• ${i.name}${i.size ? ' — مقاس ' + i.size : ''}${i.c
 
 للدفع بالتحويل البنكي:
 البنك: ${ps.bankName || '—'}
-صاحب الحساب: ${ps.accountHolder || '—'}
-IBAN: ${ps.iban || '—'}
+صاحب الحساب: ${D.settings.paymentAccountHolder || ps.accountHolder || '—'}
+IBAN: ${D.settings.paymentIban || ps.iban || '—'}
 
 بعد التحويل أرسل لنا صورة الإيصال، وسنجهّز طلبك ونرسل لك رقم التتبع فور الشحن. شكراً لك 🙏`;
   }
@@ -1184,9 +1184,9 @@ IBAN: ${ps.iban || '—'}
         ${F.num('priv.defaultMargin', 'هامش الربح الافتراضي لكل منتج', q.defaultMargin, { hint: 'يُقترح تلقائياً عند إضافة منتج جديد (مثلاً 200 ليرة)' })}
         ${F.num('priv.defaultExtra', 'تكاليف إضافية افتراضية لكل منتج', q.defaultExtra, { hint: 'شحن، تغليف، عمولات — تُضاف لسعر الشراء' })}
         ${F.text('priv.bankName', 'اسم البنك', q.bankName, { ph: 'مثال: Ziraat Bankası' })}
-        ${F.text('priv.accountHolder', 'اسم صاحب الحساب', q.accountHolder)}
-        ${F.text('priv.iban', 'رقم IBAN', q.iban, { full: true, dir: 'ltr', ph: 'TR00 0000 0000 0000 0000 0000 00', hint: 'يظهر فقط في رسالة الدفع التي ترسلها أنت للزبون بعد تأكيد التوفر' })}
-      </div>`, '', 'معلومات خاصة بك — لا تظهر في الموقع العام')}
+        ${F.text('settings.paymentAccountHolder', 'اسم صاحب حساب الدفع', s.paymentAccountHolder || q.accountHolder)}
+        ${F.text('settings.paymentIban', 'رقم IBAN للدفع', s.paymentIban || q.iban, { full: true, dir: 'ltr', ph: 'TR00 0000 0000 0000 0000 00', hint: 'يظهر للعميل عند إتمام الطلب بعد نشر الإعدادات' })}
+      </div>`, '', 'بيانات التحويل المعروضة للعميل بعد النشر')}
 
       ${card('هوية المتجر', 'star', `<div class="fgrid">
         ${F.text('settings.storeName', 'اسم المتجر (لاتيني)', s.storeName, { dir: 'ltr' })}
@@ -1240,6 +1240,14 @@ IBAN: ${ps.iban || '—'}
         <div class="field"><label>تأكيد كلمة المرور</label><input class="input" type="password" id="np2" autocomplete="new-password"></div>
       </div><button type="button" class="btn btn--primary" id="changePass" style="margin-top:14px">${I.lock} تغيير كلمة المرور</button>`, '', D.settings.adminPassHash ? 'كلمة مرور مخصصة مفعّلة ✓' : 'تستخدم حالياً كلمة المرور الافتراضية')}`;
     }, (d) => {
+      d.settings.paymentIban = String(d.settings.paymentIban || '').replace(/\s/g, '').toUpperCase();
+      if (d.settings.paymentIban) {
+        const v = d.settings.paymentIban;
+        if (!/^TR\d{24}$/.test(v)) { toast('صيغة الآيبان التركي غير صحيحة', true); return false; }
+        const digits = (v.slice(4) + v.slice(0, 4)).replace(/[A-Z]/g, c => String(c.charCodeAt(0) - 55));
+        let rem = 0; for (const c of digits) rem = (rem * 10 + Number(c)) % 97;
+        if (rem !== 1) { toast('رقم الآيبان غير صالح، تحقق منه', true); return false; }
+      }
       d.settings.whatsapp = String(d.settings.whatsapp).replace(/\D/g, '');
       d.settings.gaId = String(d.settings.gaId || '').trim().toUpperCase();
       if (d.settings.gaId && !/^G-[A-Z0-9]{4,20}$/.test(d.settings.gaId)) { toast('معرّف Google Analytics يجب أن يبدأ بـ G-', true); return false; }
