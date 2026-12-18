@@ -392,6 +392,28 @@
     const message = sourceCode ? [text, 'رمز المصدر / Kaynak: ' + sourceCode].filter(Boolean).join('\n') : text;
     return `https://wa.me/${num}${message ? '?text=' + encodeURIComponent(message) : ''}`;
   }
+  function paymentInfo() {
+    const iban = String(S().paymentIban || '').replace(/\s/g, '').toUpperCase();
+    if (!/^TR\d{24}$/.test(iban)) return '';
+    const formatted = iban.match(/.{1,4}/g).join(' ');
+    return `<section class="summary" style="margin-top:12px">
+      <strong>الدفع بالتحويل البنكي · Havale / EFT</strong>
+      <p>صاحب الحساب: <bdi>${esc(S().paymentAccountHolder || '')}</bdi></p>
+      <p><bdi dir="ltr" style="overflow-wrap:anywhere">${esc(formatted)}</bdi></p>
+      <button type="button" class="btn btn--outline btn--sm" data-copy-iban>نسخ الآيبان · IBAN kopyala</button>
+      <p class="muted">يرجى تأكيد توفر المنتجات والإجمالي عبر واتساب قبل التحويل، ثم إرسال الإيصال.</p>
+      <p class="muted" lang="tr" dir="ltr">Havale öncesi stok ve toplam tutarı WhatsApp üzerinden teyit edin. Ardından dekontu gönderin.</p>
+    </section>`;
+  }
+  function wirePaymentCopy(root) {
+    const b = root.querySelector('[data-copy-iban]');
+    if (!b) return;
+    b.onclick = async () => {
+      const iban = String(S().paymentIban || '').replace(/\s/g, '').toUpperCase();
+      try { await navigator.clipboard.writeText(iban); toast('تم نسخ الآيبان ✓', true); }
+      catch (e) { toast('تعذر النسخ، يمكنك تحديد الرقم ونسخه'); }
+    };
+  }
   function resetCheckout() { $('#checkoutForm').hidden = false; const d = $('#checkoutDone'); d.hidden = true; d.innerHTML = ''; }
   function openCheckout() {
     resetCheckout();
@@ -400,6 +422,7 @@
     $('#checkoutSummary').innerHTML = `<strong>ملخص الطلب (${c.lines.reduce((s, i) => s + i.qty, 0)} قطعة)</strong>
       ${c.lines.map(i => `<div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px"><span dir="ltr">${esc(i.p.name)} ×${i.qty}</span><span>${money(i.p.price * i.qty)}</span></div>`).join('')}
       ${totalsHTML(c)}`;
+    const payment = $('#paymentInfo'); payment.innerHTML = paymentInfo(); wirePaymentCopy(payment);
     open('#checkoutOverlay');
   }
   // رابط داخلي للمتجر: يفتح الطلب في لوحة التحكم (لا يعرض أي بيانات للمورد بدون تسجيل الدخول)
@@ -415,6 +438,10 @@
   $('#checkoutForm').onsubmit = (e) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
+    const extraNotes = [];
+    if (f.invoice) extraNotes.push('طلب فاتورة / Fatura talebi' + (f.invoiceName ? ': ' + f.invoiceName : ''));
+    if (f.gift) extraNotes.push('هدية / Hediye' + [f.giftRecipient, f.giftPhone, f.giftMessage].filter(Boolean).map(v => ' — ' + v).join(''));
+    f.notes = [f.notes, ...extraNotes].filter(Boolean).join('\n');
     const c = calc();
     const orderNo = 'VL-' + Date.now().toString().slice(-6);
     const lines = c.lines.map((i, n) =>
@@ -455,8 +482,10 @@ ${lines}
       <div class="done__icon">${I.check}</div>
       <h3>تم تجهيز طلبك رقم <span dir="ltr">${esc(orderNo)}</span></h3>
       <p class="muted">الخطوة الأخيرة: اضغط الزر لإرسال الطلب إلى المتجر عبر واتساب. سنتحقق من توفر مقاسك، ثم نرسل لك المبلغ وتفاصيل التحويل البنكي.</p>
+      ${paymentInfo()}
       <a class="btn btn--wa btn--block" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${I.whatsapp} أرسل الطلب عبر واتساب</a>
       <button class="btn btn--outline btn--block" type="button" data-close>متابعة التسوق</button></div>`;
+    wirePaymentCopy(done);
   };
 
   /* ---------------- search overlay ---------------- */
