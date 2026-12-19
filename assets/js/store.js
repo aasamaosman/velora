@@ -291,13 +291,13 @@
       nav.setAttribute('aria-label', 'التنقل بين الموديلات');
       nav.innerHTML = '<button type="button" data-model="-1">‹ السابق</button><span>' + (modelIndex + 1) + ' / ' + models.length + '</span><button type="button" data-model="1">التالي ›</button>';
       info.prepend(nav);
-      $('[data-model]', nav).forEach(b => b.onclick = () => openProduct(models[(modelIndex + Number(b.dataset.model) + models.length) % models.length].id));
+      $$('[data-model]', nav).forEach(b => b.onclick = () => openProduct(models[(modelIndex + Number(b.dataset.model) + models.length) % models.length].id));
     }
     function showImage(index) {
       st.img = (index + imgs.length) % imgs.length;
       const im = $('.pd__main img', body);
       im.src = imgs[st.img] || V.FALLBACK_IMG;
-      $('.pd__thumbs button', body).forEach(b => b.classList.toggle('is-active', Number(b.dataset.i) === st.img));
+      $$('.pd__thumbs button', body).forEach(b => b.classList.toggle('is-active', Number(b.dataset.i) === st.img));
       const counter = $('.gallery-count', body);
       if (counter) counter.textContent = (st.img + 1) + ' / ' + imgs.length;
     }
