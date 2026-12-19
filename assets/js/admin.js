@@ -949,7 +949,9 @@ IBAN: ${D.settings.paymentIban || ps.iban || '—'}
             ${pr.checkedAt ? `<small class="muted" style="display:block">آخر تحقق من المورد: ${esc(pr.checkedAt)}</small>` : ''}
           </div>
           <div style="text-align:left"><strong>${money(i.price * i.qty)}</strong>${cost != null ? `<small class="muted" style="display:block">تكلفة ${money(cost * i.qty)}</small>` : ''}</div>
-          ${/^https?:\/\//i.test(sup) ? `<a class="btn btn--gold btn--sm" href="${esc(sup)}" target="_blank" rel="noopener">${I.external} اطلب من المورد</a>` : '<small class="tag tag--warn">لا يوجد رابط مورد</small>'}
+          ${/^https?:\/\//i.test(sup) ? `<a class="btn btn--gold btn--sm" href="${esc(sup)}" target="_blank" rel="noopener">${I.external} اطلب من المورد</a>`
+            : supplierPage(i.code || prod.code) ? `<div style="width:100%;margin-top:8px"><a class="btn btn--gold btn--block" href="${esc(supplierPage(i.code || prod.code))}">${I.external} فتح بطاقة المورد الخاصة · ${esc(i.code || prod.code)}</a><small class="muted" style="display:block;margin-top:5px">تفتح البطاقة في GitHub الخاص. سجّل الدخول بحساب مالك المستودع ثم اضغط «فتح صفحة الحذاء لدى المورد».</small></div>`
+              : '<small class="tag tag--warn">لا يوجد كود أو رابط مورد لهذا المنتج</small>'}
         </div>`; }).join('')}</div>
       <div class="fgrid" style="margin-top:18px">
         <div><div class="sect-title">بيانات الزبون</div><dl class="kv">
