@@ -200,7 +200,7 @@
           <div class="price">${money(p.price)}${sale ? `<del>${money(p.oldPrice)}</del>` : ''}</div>
           <div class="swatches">${(p.colors || []).slice(0, 4).map(c => `<i style="background:${esc(c.hex)}"></i>`).join('')}</div>
         </div>
-        <small style="display:block;margin-top:6px;color:var(--muted);font-size:12px">+ 51 ليرة شحن لكل طلب · Sipariş başına +51 TL kargo</small>
+        <small style="display:block;margin-top:6px;color:var(--muted);font-size:12px">+ ${Number(S().shippingFee) || 0} ليرة شحن لكل طلب · Sipariş başına +${Number(S().shippingFee) || 0} TL kargo</small>
       </div>
     </article>`;
   }
@@ -226,7 +226,7 @@
     $('#emptyState').hidden = list.length > 0;
     $$('#productsGrid .card').forEach(card => {
       card.onclick = (e) => {
-        if (e.target.closest('a')) e.preventDefault();
+        if (e.target.closest('a')) return;
         const id = card.dataset.id;
         if (e.target.closest('[data-quick]')) {
           e.stopPropagation();
@@ -254,7 +254,10 @@
     $('#productBody').innerHTML = `
       <div class="pd">
         <div class="pd__gallery">
-          <div class="pd__main">${imgTag(imgs[0], p.name)}</div>
+          <div class="pd__main" tabindex="0" aria-label="صور المنتج">
+            ${imgTag(imgs[0], p.name)}
+            ${imgs.length > 1 ? '<button type="button" class="gallery-arrow gallery-prev" aria-label="الصورة السابقة">‹</button><button type="button" class="gallery-arrow gallery-next" aria-label="الصورة التالية">›</button><span class="gallery-count" aria-live="polite">1 / ' + imgs.length + '</span>' : ''}
+          </div>
           ${imgs.length > 1 ? `<div class="pd__thumbs">${imgs.map((src, i) => `<button data-i="${i}" class="${i === 0 ? 'is-active' : ''}">${imgTag(src, '')}</button>`).join('')}</div>` : ''}
         </div>
         <div class="pd__info">
@@ -274,15 +277,51 @@
             <button class="btn btn--dark" id="addBtn" ${out ? 'disabled style="opacity:.5"' : ''}>${I.cart} أضف للسلة</button>
           </div>
           <button class="btn btn--wa btn--block" id="buyNowBtn" ${out ? 'disabled style="opacity:.5"' : ''}>${I.whatsapp} اطلب الآن عبر واتساب</button>
-          <div class="pd__meta"><span>${I.truck} شحن 51 ليرة لكل طلب · 51 TL sipariş başına kargo</span><span>${I.refresh} استبدال خلال 14 يوم</span><span>${I.shield} منتج أصلي</span></div>
+          <div class="pd__meta"><span>${I.truck} شحن ${Number(S().shippingFee) || 0} ليرة لكل طلب · ${Number(S().shippingFee) || 0} TL sipariş başına kargo</span><span>${I.refresh} استبدال خلال 14 يوم</span><span>${I.shield} منتج أصلي</span></div>
         </div>
       </div>`;
 
     const body = $('#productBody');
+    const models = activeProducts();
+    const modelIndex = models.findIndex(x => x.id === p.id);
+    const info = $('.pd__info', body);
+    if (models.length > 1 && modelIndex >= 0) {
+      const nav = document.createElement('nav');
+      nav.className = 'model-nav';
+      nav.setAttribute('aria-label', 'التنقل بين الموديلات');
+      nav.innerHTML = '<button type="button" data-model="-1">‹ السابق</button><span>' + (modelIndex + 1) + ' / ' + models.length + '</span><button type="button" data-model="1">التالي ›</button>';
+      info.prepend(nav);
+      $('[data-model]', nav).forEach(b => b.onclick = () => openProduct(models[(modelIndex + Number(b.dataset.model) + models.length) % models.length].id));
+    }
+    function showImage(index) {
+      st.img = (index + imgs.length) % imgs.length;
+      const im = $('.pd__main img', body);
+      im.src = imgs[st.img] || V.FALLBACK_IMG;
+      $('.pd__thumbs button', body).forEach(b => b.classList.toggle('is-active', Number(b.dataset.i) === st.img));
+      const counter = $('.gallery-count', body);
+      if (counter) counter.textContent = (st.img + 1) + ' / ' + imgs.length;
+    }
+    const gallery = $('.pd__main', body);
+    const prev = $('.gallery-prev', body), next = $('.gallery-next', body);
+    if (prev) prev.onclick = () => showImage(st.img - 1);
+    if (next) next.onclick = () => showImage(st.img + 1);
+    gallery.onkeydown = e => {
+      if (imgs.length > 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        e.preventDefault(); showImage(st.img + (e.key === 'ArrowLeft' ? 1 : -1));
+      }
+    };
+    let touchX = null, touchY = null;
+    gallery.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+    gallery.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      touchX = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      if (imgs.length > 1) showImage(st.img + (dx < 0 ? 1 : -1));
+      else if (modelIndex >= 0 && models.length > 1) openProduct(models[(modelIndex + (dx < 0 ? 1 : -1) + models.length) % models.length].id);
+    }, { passive: true });
     $$('.pd__thumbs button', body).forEach(b => b.onclick = () => {
-      $$('.pd__thumbs button', body).forEach(x => x.classList.remove('is-active'));
-      b.classList.add('is-active');
-      const im = $('.pd__main img', body); im.src = imgs[+b.dataset.i] || V.FALLBACK_IMG;
+      showImage(Number(b.dataset.i));
     });
     $$('.color', body).forEach(b => b.onclick = () => {
       $$('.color', body).forEach(x => x.classList.remove('is-active')); b.classList.add('is-active');

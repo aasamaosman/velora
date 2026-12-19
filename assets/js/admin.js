@@ -131,7 +131,7 @@
   /* ---------- البيانات الخاصة: روابط الموردين، أسعار الشراء، الطلبات ----------
      تُحفظ في مستودع GitHub خاص (velora-store) ولا تدخل أبداً في ملفات الموقع العامة */
   const PRIV_KEY = 'velora_private_v1';
-  const PRIV_DEFAULT = { products: {}, orders: [], settings: { defaultMargin: 200, defaultExtra: 0, iban: '', bankName: '', accountHolder: '' }, adminPassHash: '', updatedAt: 0 };
+  const PRIV_DEFAULT = { products: {}, orders: [], settings: { defaultMargin: 250, defaultExtra: 0, iban: '', bankName: '', accountHolder: '' }, adminPassHash: '', updatedAt: 0 };
   const PV = {
     data: V.merge(V.clone(PRIV_DEFAULT), V.ls.get(PRIV_KEY) || {}),
     sha: null, synced: false,
@@ -637,7 +637,7 @@
     } : V.clone(prod);
     if (!p.code) p.code = nextCode();
     const ps = PV.data.settings;
-    const pr = Object.assign({ supplierUrl: '', cost: '', extraCost: ps.defaultExtra || 0, margin: ps.defaultMargin || 200, checkedAt: '', supplierNotes: '', autoPrice: true }, V.clone(PV.get(p.id)));
+    const pr = Object.assign({ supplierUrl: '', cost: '', extraCost: ps.defaultExtra || 0, margin: ps.defaultMargin || 250, checkedAt: '', supplierNotes: '', autoPrice: true }, V.clone(PV.get(p.id)));
 
     openModal(isNew ? 'إضافة منتج جديد' : 'تعديل المنتج', `
       <div class="sect-title">صور المنتج <small class="muted" style="font-weight:500">الصورة الأولى هي الرئيسية — اسحب الصور هنا</small></div>
@@ -650,7 +650,7 @@
       <div class="sect-title" style="margin-top:22px;color:#92400e">${I.lock} بيانات المورد والتسعير <small style="font-weight:600">خاصة بك — لا تظهر للزبون أبداً</small></div>
       <div class="fgrid" style="background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px">
         <div class="field full"><label>رابط المنتج عند المورد (ترنديول)</label>
-          <div style="display:flex;gap:8px"><input class="input" id="f_sup" dir="ltr" value="${esc(pr.supplierUrl)}" placeholder="https://www.trendyol.com/..."><a class="btn btn--light" id="f_supOpen" target="_blank" rel="noopener">${I.external} فتح</a></div></div>
+          <div style="display:flex;gap:8px"><input class="input" id="f_sup" dir="ltr" value="${esc(pr.supplierUrl)}" placeholder="https://www.trendyol.com/..."><a class="btn btn--light" id="f_supOpen" target="_blank" rel="noopener">${I.external} فتح</a></div><a class="muted" target="_blank" rel="noopener" href="https://www.trendyol.com/sr?q=${encodeURIComponent(p.nameTr || p.name)}">البحث عن موديل مشابه في ترنديول</a></div>
         <div class="field"><label>سعر الشراء من المورد</label><input class="input" type="number" min="0" step="any" id="f_cost" value="${esc(pr.cost)}" placeholder="مثال: 500"></div>
         <div class="field"><label>تكاليف إضافية <small>(شحن، تغليف، عمولة)</small></label><input class="input" type="number" min="0" step="any" id="f_extra" value="${esc(pr.extraCost)}"></div>
         <div class="field"><label>هامش الربح الصافي</label><input class="input" type="number" min="0" step="any" id="f_margin" value="${esc(pr.margin)}"></div>
@@ -1181,7 +1181,7 @@ IBAN: ${D.settings.paymentIban || ps.iban || '—'}
       const s = d.settings, q = d.priv;
       return `
       ${card('التسعير والدفع', 'money', `<div class="fgrid">
-        ${F.num('priv.defaultMargin', 'هامش الربح الافتراضي لكل منتج', q.defaultMargin, { hint: 'يُقترح تلقائياً عند إضافة منتج جديد (مثلاً 200 ليرة)' })}
+        ${F.num('priv.defaultMargin', 'هامش الربح الافتراضي لكل منتج', q.defaultMargin, { hint: 'يُقترح تلقائياً عند إضافة منتج جديد (مثلاً 250 ليرة)' })}
         ${F.num('priv.defaultExtra', 'تكاليف إضافية افتراضية لكل منتج', q.defaultExtra, { hint: 'شحن، تغليف، عمولات — تُضاف لسعر الشراء' })}
         ${F.text('priv.bankName', 'اسم البنك', q.bankName, { ph: 'مثال: Ziraat Bankası' })}
         ${F.text('settings.paymentAccountHolder', 'اسم صاحب حساب الدفع', s.paymentAccountHolder || q.accountHolder)}

@@ -14,7 +14,7 @@
     "primary": "#c29a52",
     "dark": "#121110",
     "cream": "#f8f1e8",
-    "shippingFee": 51,
+    "shippingFee": 150,
     "freeShippingOver": 0,
     "phone": "+90 538 866 31 64",
     "email": "info@velora.store",
@@ -25,10 +25,10 @@
     "facebook": "",
     "x": "",
     "announcementOn": true,
-    "announcement": "رسوم شحن ثابتة 51 ليرة لكل طلب داخل تركيا · Türkiye genelinde sipariş başına 51 TL kargo — نؤكد توفر المقاس قبل الدفع",
+    "announcement": "رسوم شحن ثابتة 150 ليرة لكل طلب داخل تركيا · Türkiye genelinde sipariş başına 150 TL kargo — نؤكد توفر المقاس قبل الدفع",
     "footerText": "فيلورا متجر متخصص في الأحذية الرياضية والعصرية، نختار لك كل زوج بعناية ليمنحك الراحة والأداء والأناقة في كل خطوة.",
     "seoTitle": "فيلورا VELORA | أحذية رياضية في تركيا — Türkiye'de Spor Ayakkabı",
-    "seoDescription": "تسوّق أحذية رياضية وسنيكرز رجالية وللجنسين من فيلورا في تركيا، مع تأكيد المقاس قبل الدفع. شحن 51 ليرة للطلب. Türkiye'de erkek ve unisex spor ayakkabı ve sneaker; sipariş başına 51 TL kargo.",
+    "seoDescription": "تسوّق أحذية رياضية وسنيكرز رجالية وللجنسين من فيلورا في تركيا، مع تأكيد المقاس قبل الدفع. شحن 150 ليرة للطلب. Türkiye'de erkek ve unisex spor ayakkabı ve sneaker; sipariş başına 150 TL kargo.",
     "paymentIban": "TR590001009010098498005001",
     "paymentAccountHolder": "USAMA OSMAN"
   },
@@ -46,7 +46,7 @@
         "label": "موديل في التشكيلة · Koleksiyon"
       },
       {
-        "value": "51 ₺",
+        "value": "150 ₺",
         "label": "شحن لكل طلب · Sipariş başına kargo"
       },
       {
@@ -67,7 +67,7 @@
       {
         "icon": "truck",
         "title": "رسوم شحن واضحة",
-        "text": "رسوم ثابتة 51 ليرة لكل طلب في جميع المدن التركية · Türkiye genelinde sipariş başına 51 TL kargo."
+        "text": "رسوم ثابتة 150 ليرة لكل طلب في جميع المدن التركية · Türkiye genelinde sipariş başına 150 TL kargo."
       },
       {
         "icon": "shield",
@@ -122,7 +122,7 @@
       "nameTr": "sefayol Delit Beyaz Mat Deri Kadın Spor Ayakkabı",
       "category": "women",
       "brand": "sefayol",
-      "price": 746,
+      "price": 846,
       "oldPrice": 0,
       "description": "حذاء رياضي نسائي أبيض بسطح جلدي مطفي وتصميم سنيكرز يومي. يُرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "Beyaz mat deri görünümlü kadın spor ayakkabı. Günlük kombinler için sneaker tasarımı. Numara ve stok sipariş öncesinde teyit edilir.",
@@ -158,7 +158,7 @@
       "nameTr": "pasyone Siyah Kadın Fileli Günlük Ayakkabı",
       "category": "women",
       "brand": "pasyone",
-      "price": 910,
+      "price": 1010,
       "oldPrice": 0,
       "description": "حذاء نسائي أسود بتفاصيل شبكية وتصميم يومي سهل التنسيق. يرجى تأكيد توفر المقاس قبل الدفع.",
       "descriptionTr": "Siyah fileli kadın günlük ayakkabı. Sade görünümüyle günlük kıyafetlerle kolayca kombinlenir. Sipariş öncesinde numara teyidi yapılır.",
@@ -194,7 +194,7 @@
       "nameTr": "Tonny Black Unisex Bej Yüksek Taban Bağcıklı Sneaker",
       "category": "unisex",
       "brand": "Tonny Black",
-      "price": 1400,
+      "price": 1500,
       "oldPrice": 0,
       "description": "سنيكرز بيج للجنسين بتصميم بارز ونعل مرتفع من البولي ورباط أمامي. يناسب تنسيق الملابس اليومية. نؤكد توفر المقاس قبل الدفع.",
       "descriptionTr": "Bej renkli unisex sneaker; anorak desenli görünüm, yüksek poli taban ve bağcıklı tasarım sunar. Günlük kombinler için uygundur. Numara ve stok siparişten önce teyit edilir.",
@@ -226,7 +226,7 @@
       "nameTr": "Daxtors Kate Günlük Kadın Sneaker Kahverengi",
       "category": "women",
       "brand": "Daxtors",
-      "price": 949,
+      "price": 1049,
       "oldPrice": 0,
       "description": "سنيكرز نسائي بني برباط وسطح خارجي نسيجي ونعل مسطح، مناسب للإطلالات اليومية. تأكدي من توفر المقاس قبل الدفع.",
       "descriptionTr": "Kahverengi, bağcıklı kadın sneaker. Tekstil dış yüzeyi ve düz tabanıyla günlük kombinlere uygundur. Sipariş öncesi numara ve stok teyidi yapılır.",
