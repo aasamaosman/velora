@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-
+Disallow: /velora/admin.html
 Sitemap: https://aasamaosman.github.io/velora/sitemap.xml
