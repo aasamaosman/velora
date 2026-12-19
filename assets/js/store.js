@@ -231,7 +231,7 @@
         if (e.target.closest('[data-quick]')) {
           e.stopPropagation();
           const p = findP(id);
-          if ((p.sizes || []).length > 1 || (p.colors || []).length > 1) openProduct(id);
+          if (p.sizePending || (p.sizes || []).length > 1 || (p.colors || []).length > 1) openProduct(id);
           else addToCart(p, p.sizes[0] || '', (p.colors[0] || {}).name || '', 1);
           return;
         }
@@ -271,6 +271,7 @@
             <div class="colors">${p.colors.map((c, i) => `<button class="color ${i === 0 ? 'is-active' : ''}" data-color="${esc(c.name)}" title="${esc(c.name)}" style="background:${esc(c.hex)}"></button>`).join('')}</div></div>` : ''}
           ${(p.sizes || []).length ? `<div><div class="opt__label">المقاس <span>EU</span></div>
             <div class="sizes">${p.sizes.map(s => `<button class="size ${st.size === s ? 'is-active' : ''}" data-size="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>` : ''}
+          ${p.sizePending ? '<div><label class="opt__label" for="pendingSize">المقاس المطلوب · İstenen numara</label><input class="input" id="pendingSize" type="number" min="35" max="48" placeholder="35–48"><small>يُؤكد التوفر قبل الدفع</small></div>' : ''}
           ${out ? '<div class="stock-low">هذا المنتج غير متوفر حالياً</div>' : (p.stock <= 5 ? `<div class="stock-low">متبقي ${p.stock} قطع فقط!</div>` : '')}
           <div class="pd__actions">
             <div class="qty"><button data-q="1" aria-label="زيادة">${I.plus}</button><span id="qtyVal">1</span><button data-q="-1" aria-label="إنقاص">${I.minus}</button></div>
@@ -334,7 +335,9 @@
       st.qty = Math.max(1, Math.min(Number(p.stock) || 99, st.qty + Number(b.dataset.q)));
       $('#qtyVal').textContent = st.qty;
     });
-    const needSize = () => { if ((p.sizes || []).length && !st.size) { toast('الرجاء اختيار المقاس أولاً'); $('.sizes', body).animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return true; } return false; };
+    if ($('#pendingSize', body)) $('#pendingSize', body).oninput = e => { st.size = e.target.value; };
+    const needSize = () => {
+      if (p.sizePending && (!/^\d{2}$/.test(st.size) || Number(st.size) < 35 || Number(st.size) > 48)) { toast('اختر المقاس المطلوب أولاً'); return true; } if ((p.sizes || []).length && !st.size) { toast('الرجاء اختيار المقاس أولاً'); $('.sizes', body).animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return true; } return false; };
     $('#addBtn').onclick = () => { if (out || needSize()) return; addToCart(p, st.size, st.color, st.qty); close('#productOverlay'); };
     $('#buyNowBtn').onclick = () => {
       if (out || needSize()) return;
@@ -348,6 +351,7 @@
   /* ---------------- cart ---------------- */
   function keyOf(i) { return `${i.pid}|${i.size}|${i.color}`; }
   function addToCart(p, size, color, qty, silent) {
+    window.VeloraMetrics?.track('add_to_cart', { item_id: p.code || p.id, quantity: qty, value: p.price * qty, currency: 'TRY' });
     const k = keyOf({ pid: p.id, size, color });
     const ex = cart.find(i => keyOf(i) === k);
     if (ex) ex.qty += qty; else cart.push({ pid: p.id, size, color, qty });
@@ -455,6 +459,7 @@
   }
   function resetCheckout() { $('#checkoutForm').hidden = false; const d = $('#checkoutDone'); d.hidden = true; d.innerHTML = ''; }
   function openCheckout() {
+    window.VeloraMetrics?.track('begin_checkout');
     resetCheckout();
     const c = calc();
     if (!c.lines.length) { toast('السلة فارغة'); return; }
@@ -522,8 +527,9 @@ ${lines}
       <h3>تم تجهيز طلبك رقم <span dir="ltr">${esc(orderNo)}</span></h3>
       <p class="muted">الخطوة الأخيرة: اضغط الزر لإرسال الطلب إلى المتجر عبر واتساب. سنتحقق من توفر مقاسك، ثم نرسل لك المبلغ وتفاصيل التحويل البنكي.</p>
       ${paymentInfo()}
-      <a class="btn btn--wa btn--block" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${I.whatsapp} أرسل الطلب عبر واتساب</a>
+      <a class="btn btn--wa btn--block" id="sendOrderWhatsApp" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${I.whatsapp} أرسل الطلب عبر واتساب</a>
       <button class="btn btn--outline btn--block" type="button" data-close>متابعة التسوق</button></div>`;
+    $('#sendOrderWhatsApp').onclick = () => window.VeloraMetrics?.track('whatsapp_order_click');
     wirePaymentCopy(done);
   };
 

@@ -367,6 +367,7 @@
   const VIEWS = {
     dashboard: { title: 'نظرة عامة', sub: 'ملخص أداء متجرك', icon: 'grid', grp: 'المتجر', render: viewDashboard },
     orders: { title: 'الطلبات', sub: 'من واتساب إلى المورد إلى الزبون', icon: 'receipt', grp: 'المتجر', render: viewOrders },
+    traffic: { title: 'زيارات ومسار الطلب', sub: 'بيانات الزيارات والسلة ونقرات واتساب', icon: 'chart', grp: 'المتجر', render: root => window.VeloraTrafficAdmin.render(root, D, persist) },
     analytics: { title: 'التحليلات', sub: 'المبيعات والأرباح وأداء المنتجات', icon: 'chart', grp: 'المتجر', render: viewAnalytics },
     products: { title: 'المنتجات', sub: 'إضافة وتعديل الأحذية والأسعار والصور', icon: 'box', grp: 'المتجر', render: viewProducts },
     categories: { title: 'الأقسام', sub: 'تنظيم المنتجات في أقسام', icon: 'layout', grp: 'المتجر', render: viewCategories },

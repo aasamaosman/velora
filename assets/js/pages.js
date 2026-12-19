@@ -138,6 +138,7 @@ ${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
       ${p.description ? `<p class="pd__desc">${esc(p.description)}</p>` : ''}
       ${colors.length ? `<div><div class="opt__label">الألوان · Renkler</div><div class="chips-s">${colors.map(c => `<span>${esc(c)}</span>`).join('')}</div></div>` : ''}
       ${sizes ? `<div><div class="opt__label">مقاسات للاستفسار · Bedenler <span>EU</span></div><div class="chips-s">${(p.sizes || []).map(z => `<span>${esc(z)}</span>`).join('')}</div></div>` : ''}
+      ${p.sizePending ? '<p class="muted">المقاس والتوفر يؤكدان قبل الدفع · Numara ve stok teyit edilir.</p>' : ''}
       <div class="pd__actions">
         <a class="btn btn--dark" href="../#product-${encodeURIComponent(p.id)}">اختر المقاس واطلب الآن</a>
         <a class="btn btn--wa" href="${esc(wa)}" target="_blank" rel="noopener">استفسار عبر واتساب</a>
@@ -148,6 +149,7 @@ ${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
   </article>
 </main>
 <footer class="footer" style="padding-top:30px"><div class="container footer__bottom"><span>© ${new Date().getFullYear()} ${esc(s.storeName)} — ${esc(s.storeNameAr)}</span><a href="../">العودة إلى المتجر</a></div></footer>
+<script src="../assets/js/metrics.js?v=20261220"></script>
 </body>
 </html>
 `;
