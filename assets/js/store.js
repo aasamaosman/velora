@@ -33,7 +33,8 @@
     `<img src="${esc(src || V.FALLBACK_IMG)}" alt="${esc(alt)}" class="${cls}" loading="lazy" onerror="this.onerror=null;this.src=V_FALLBACK">`;
   window.V_FALLBACK = V.FALLBACK_IMG;
 
-  const activeProducts = () => D.products.filter(p => p.active !== false);
+  const validPrice = p => Number.isFinite(Number(p?.price)) && Number(p.price) > 0;
+  const activeProducts = () => D.products.filter(p => p.active !== false && validPrice(p));
   const catName = (id) => (D.categories.find(c => c.id === id) || {}).name || '';
   const findP = (id) => D.products.find(p => p.id === id);
 
@@ -351,6 +352,7 @@
   /* ---------------- cart ---------------- */
   function keyOf(i) { return `${i.pid}|${i.size}|${i.color}`; }
   function addToCart(p, size, color, qty, silent) {
+    if (!p || p.active === false || !validPrice(p)) { toast('السعر غير متاح حالياً', true); return; }
     window.VeloraMetrics?.track('add_to_cart', { item_id: p.code || p.id, quantity: qty, value: p.price * qty, currency: 'TRY' });
     const k = keyOf({ pid: p.id, size, color });
     const ex = cart.find(i => keyOf(i) === k);
@@ -359,7 +361,7 @@
     if (!silent) toast(`تمت إضافة ${p.name} إلى السلة`, true);
   }
   function cartLines() {
-    return cart.map(i => ({ ...i, p: findP(i.pid) })).filter(i => i.p && i.p.active !== false);
+    return cart.map(i => ({ ...i, p: findP(i.pid) })).filter(i => i.p && i.p.active !== false && validPrice(i.p));
   }
   function calc() {
     const lines = cartLines();

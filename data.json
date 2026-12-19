@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": 1797572654354,
+  "updatedAt": 1797720463899,
   "settings": {
     "storeName": "VELORA",
     "storeNameAr": "فيلورا",
@@ -491,23 +491,25 @@
       "category": "men",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "سنيكرز نيكسول مقاسات كبيرة 45–47. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "NEXSOLL Büyük Numara SB 45/47 Sneaker. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — NEXSOLL Büyük Numara SB 45/47 Sneaker",
+      "alt": "سنيكرز نيكسول مقاسات كبيرة 45–47 — NEXSOLL Büyük Numara SB 45/47 Sneaker",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty2011/prod/QC_ENRICHMENT/20261106/18/4872ba40-2e81-36e7-b50b-607c0aed773b/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814066,
       "sizePending": true,
       "brand": "NEXSOLL Büyük",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "NEXSOLL Büyük Numara SB 45/47 Sneaker, Türkiye ayakkabı"
+      "seoKeywordsAr": "سنيكرز نيكسول مقاسات كبيرة 45–47, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "NEXSOLL Büyük Numara SB 45/47 Sneaker, Türkiye ayakkabı",
+      "name": "سنيكرز نيكسول مقاسات كبيرة 45–47",
+      "nameAr": "سنيكرز نيكسول مقاسات كبيرة 45–47"
     },
     {
       "id": "p-vl112",
@@ -516,23 +518,25 @@
       "category": "men",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "حذاء هومل بورتر رجالي يومي. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "hummel Porter Erkek Günlük Ayakkabı 207900-2001. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — hummel Porter Erkek Günlük Ayakkabı 207900-2001",
+      "alt": "حذاء هومل بورتر رجالي يومي — hummel Porter Erkek Günlük Ayakkabı 207900-2001",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty2052/prod/QC_ENRICHMENT/20261207/14/d97832be-bd5f-32dd-a8c4-b2cb7f0867a7/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814065,
       "sizePending": true,
       "brand": "hummel Porter",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "hummel Porter Erkek Günlük Ayakkabı 207900-2001, Türkiye ayakkabı"
+      "seoKeywordsAr": "حذاء هومل بورتر رجالي يومي, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "hummel Porter Erkek Günlük Ayakkabı 207900-2001, Türkiye ayakkabı",
+      "name": "حذاء هومل بورتر رجالي يومي",
+      "nameAr": "حذاء هومل بورتر رجالي يومي"
     },
     {
       "id": "p-vl113",
@@ -541,23 +545,25 @@
       "category": "men",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "سنيكرز نيكسول رجالي بنعل خفيف. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "NEXSOLL Erkek Sneaker Hafif Taban. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — NEXSOLL Erkek Sneaker Hafif Taban",
+      "alt": "سنيكرز نيكسول رجالي بنعل خفيف — NEXSOLL Erkek Sneaker Hafif Taban",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty2028/prod/QC_ENRICHMENT/20261120/13/23c4a8fd-160d-3f21-bb8b-02caee4a66d1/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814064,
       "sizePending": true,
       "brand": "NEXSOLL Erkek",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "NEXSOLL Erkek Sneaker Hafif Taban, Türkiye ayakkabı"
+      "seoKeywordsAr": "سنيكرز نيكسول رجالي بنعل خفيف, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "NEXSOLL Erkek Sneaker Hafif Taban, Türkiye ayakkabı",
+      "name": "سنيكرز نيكسول رجالي بنعل خفيف",
+      "nameAr": "سنيكرز نيكسول رجالي بنعل خفيف"
     },
     {
       "id": "p-vl114",
@@ -566,34 +572,36 @@
       "category": "men",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "سنيكرز نيكسول رجالي يومي. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "NEXSOLL Erkek Günlük Sneaker. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — NEXSOLL Erkek Günlük Sneaker",
+      "alt": "سنيكرز نيكسول رجالي يومي — NEXSOLL Erkek Günlük Sneaker",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty2026/prod/QC_ENRICHMENT/20261120/13/10558eb5-eff2-3048-883e-7f481cfac71b/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814063,
       "sizePending": true,
       "brand": "NEXSOLL Erkek",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "NEXSOLL Erkek Günlük Sneaker, Türkiye ayakkabı"
+      "seoKeywordsAr": "سنيكرز نيكسول رجالي يومي, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "NEXSOLL Erkek Günlük Sneaker, Türkiye ayakkabı",
+      "name": "سنيكرز نيكسول رجالي يومي",
+      "nameAr": "سنيكرز نيكسول رجالي يومي"
     },
     {
       "id": "p-vl115",
       "code": "VL-115",
       "nameTr": "Tonny Black Unisex Siyah Ayakkabı",
       "category": "unisex",
-      "price": null,
+      "price": 900,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "حذاء توني بلاك أسود للجنسين. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "Tonny Black Unisex Siyah Ayakkabı. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — Tonny Black Unisex Siyah Ayakkabı",
+      "alt": "حذاء توني بلاك أسود للجنسين — Tonny Black Unisex Siyah Ayakkabı",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1824/prod/QC_ENRICHMENT/20260213/15/6fd9a4da-299b-388a-b189-34cc395b038c/1_org_zoom.jpg"
       ],
@@ -606,19 +614,21 @@
       "createdAt": 1797716814062,
       "sizePending": true,
       "brand": "Tonny Black",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "Tonny Black Unisex Siyah Ayakkabı, Türkiye ayakkabı"
+      "seoKeywordsAr": "حذاء توني بلاك أسود للجنسين, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "Tonny Black Unisex Siyah Ayakkabı, Türkiye ayakkabı",
+      "name": "حذاء توني بلاك أسود للجنسين",
+      "nameAr": "حذاء توني بلاك أسود للجنسين"
     },
     {
       "id": "p-vl116",
       "code": "VL-116",
       "nameTr": "Dark Seer Beyaz Mavi Unisex Sneaker",
       "category": "unisex",
-      "price": null,
+      "price": 966,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "سنيكرز دارك سير أبيض وأزرق للجنسين. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "Dark Seer Beyaz Mavi Unisex Sneaker. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — Dark Seer Beyaz Mavi Unisex Sneaker",
+      "alt": "سنيكرز دارك سير أبيض وأزرق للجنسين — Dark Seer Beyaz Mavi Unisex Sneaker",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1000077/product/media/images/prod/PIM/20260121/09/dd342772-9de1-4af6-8e8e-a9366b079206/1_org_zoom.jpg"
       ],
@@ -631,8 +641,10 @@
       "createdAt": 1797716814061,
       "sizePending": true,
       "brand": "Dark Seer",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "Dark Seer Beyaz Mavi Unisex Sneaker, Türkiye ayakkabı"
+      "seoKeywordsAr": "سنيكرز دارك سير أبيض وأزرق للجنسين, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "Dark Seer Beyaz Mavi Unisex Sneaker, Türkiye ayakkabı",
+      "name": "سنيكرز دارك سير أبيض وأزرق للجنسين",
+      "nameAr": "سنيكرز دارك سير أبيض وأزرق للجنسين"
     },
     {
       "id": "p-vl117",
@@ -641,23 +653,25 @@
       "category": "men",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "حذاء إي سبورت أسود رجالي. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "E SPORT Erkek Siyah Günlük Spor Ayakkabı. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — E SPORT Erkek Siyah Günlük Spor Ayakkabı",
+      "alt": "حذاء إي سبورت أسود رجالي — E SPORT Erkek Siyah Günlük Spor Ayakkabı",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1836/prod/QC_ENRICHMENT/20260311/17/0f89dae5-50fb-393f-a64b-7ebcfa8aa59c/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814060,
       "sizePending": true,
       "brand": "E SPORT",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "E SPORT Erkek Siyah Günlük Spor Ayakkabı, Türkiye ayakkabı"
+      "seoKeywordsAr": "حذاء إي سبورت أسود رجالي, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "E SPORT Erkek Siyah Günlük Spor Ayakkabı, Türkiye ayakkabı",
+      "name": "حذاء إي سبورت أسود رجالي",
+      "nameAr": "حذاء إي سبورت أسود رجالي"
     },
     {
       "id": "p-vl118",
@@ -666,23 +680,25 @@
       "category": "unisex",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "حذاء رياضي أبيض شبكي للجنسين. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "MODA Unisex Beyaz Fileli Spor Ayakkabı. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — MODA Unisex Beyaz Fileli Spor Ayakkabı",
+      "alt": "حذاء رياضي أبيض شبكي للجنسين — MODA Unisex Beyaz Fileli Spor Ayakkabı",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1894/prod/QC_PREP/20260612/14/813e2e76-bff4-3628-a048-40739b298ff3/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814059,
       "sizePending": true,
       "brand": "MODA Unisex",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "MODA Unisex Beyaz Fileli Spor Ayakkabı, Türkiye ayakkabı"
+      "seoKeywordsAr": "حذاء رياضي أبيض شبكي للجنسين, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "MODA Unisex Beyaz Fileli Spor Ayakkabı, Türkiye ayakkabı",
+      "name": "حذاء رياضي أبيض شبكي للجنسين",
+      "nameAr": "حذاء رياضي أبيض شبكي للجنسين"
     },
     {
       "id": "p-vl119",
@@ -691,23 +707,25 @@
       "category": "boots",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "بوت توني بلاك بني نسائي مبطن. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "Tonny Black Kadın Kahve Kürklü Bot. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — Tonny Black Kadın Kahve Kürklü Bot",
+      "alt": "بوت توني بلاك بني نسائي مبطن — Tonny Black Kadın Kahve Kürklü Bot",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty2064/prod/QC_ENRICHMENT/20261215/11/c86e5344-893a-3b18-b405-e57e6e58714a/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814051,
       "sizePending": true,
       "brand": "Tonny Black",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "Tonny Black Kadın Kahve Kürklü Bot, Türkiye ayakkabı"
+      "seoKeywordsAr": "بوت توني بلاك بني نسائي مبطن, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "Tonny Black Kadın Kahve Kürklü Bot, Türkiye ayakkabı",
+      "name": "بوت توني بلاك بني نسائي مبطن",
+      "nameAr": "بوت توني بلاك بني نسائي مبطن"
     },
     {
       "id": "p-vl120",
@@ -716,34 +734,36 @@
       "category": "unisex",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "سنيكرز موواجو يومي للجنسين. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "MUWAGO Unisex Günlük Sneaker. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — MUWAGO Unisex Günlük Sneaker",
+      "alt": "سنيكرز موواجو يومي للجنسين — MUWAGO Unisex Günlük Sneaker",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1031/product/media/images/prod/SPM/PIM/20231102/23/e4b37cd1-ba3e-3fd4-97fc-6ec27983ba9a/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814057,
       "sizePending": true,
       "brand": "MUWAGO Unisex",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "MUWAGO Unisex Günlük Sneaker, Türkiye ayakkabı"
+      "seoKeywordsAr": "سنيكرز موواجو يومي للجنسين, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "MUWAGO Unisex Günlük Sneaker, Türkiye ayakkabı",
+      "name": "سنيكرز موواجو يومي للجنسين",
+      "nameAr": "سنيكرز موواجو يومي للجنسين"
     },
     {
       "id": "p-vl121",
       "code": "VL-121",
       "nameTr": "Dark Seer Kadın Beyaz Pudra Sneaker",
       "category": "women",
-      "price": null,
+      "price": 1051,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "سنيكرز دارك سير أبيض ووردي نسائي. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "Dark Seer Kadın Beyaz Pudra Sneaker. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — Dark Seer Kadın Beyaz Pudra Sneaker",
+      "alt": "سنيكرز دارك سير أبيض ووردي نسائي — Dark Seer Kadın Beyaz Pudra Sneaker",
       "images": [
         "https://cdn.dsmcdn.com/ty372/product/media/images/20220328/10/76982078/118409549/2/2_org_zoom.jpg"
       ],
@@ -756,8 +776,10 @@
       "createdAt": 1797716814056,
       "sizePending": true,
       "brand": "Dark Seer",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "Dark Seer Kadın Beyaz Pudra Sneaker, Türkiye ayakkabı"
+      "seoKeywordsAr": "سنيكرز دارك سير أبيض ووردي نسائي, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "Dark Seer Kadın Beyaz Pudra Sneaker, Türkiye ayakkabı",
+      "name": "سنيكرز دارك سير أبيض ووردي نسائي",
+      "nameAr": "سنيكرز دارك سير أبيض ووردي نسائي"
     },
     {
       "id": "p-vl122",
@@ -766,23 +788,25 @@
       "category": "boots",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "بوت سيفايول كارلو أسود نسائي. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "sefayol Carlo Siyah Mat Deri Kadın Bot. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — sefayol Carlo Siyah Mat Deri Kadın Bot",
+      "alt": "بوت سيفايول كارلو أسود نسائي — sefayol Carlo Siyah Mat Deri Kadın Bot",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1685/prod/QC/20250524/11/065499ad-cd33-32f5-a2af-ae193c0bf98e/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814050,
       "sizePending": true,
       "brand": "sefayol Carlo",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "sefayol Carlo Siyah Mat Deri Kadın Bot, Türkiye ayakkabı"
+      "seoKeywordsAr": "بوت سيفايول كارلو أسود نسائي, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "sefayol Carlo Siyah Mat Deri Kadın Bot, Türkiye ayakkabı",
+      "name": "بوت سيفايول كارلو أسود نسائي",
+      "nameAr": "بوت سيفايول كارلو أسود نسائي"
     },
     {
       "id": "p-vl123",
@@ -791,23 +815,25 @@
       "category": "boots",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "بوت ماي غروس أسود نسائي مبطن. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "MY GROSS SHOES Kadın Siyah Kürklü Bot. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — MY GROSS SHOES Kadın Siyah Kürklü Bot",
+      "alt": "بوت ماي غروس أسود نسائي مبطن — MY GROSS SHOES Kadın Siyah Kürklü Bot",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1713/prod/QC_ENRICHMENT/20250723/09/f9818528-b4e4-37cb-a6b2-eb6fe3054440/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814049,
       "sizePending": true,
       "brand": "MY GROSS",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "MY GROSS SHOES Kadın Siyah Kürklü Bot, Türkiye ayakkabı"
+      "seoKeywordsAr": "بوت ماي غروس أسود نسائي مبطن, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "MY GROSS SHOES Kadın Siyah Kürklü Bot, Türkiye ayakkabı",
+      "name": "بوت ماي غروس أسود نسائي مبطن",
+      "nameAr": "بوت ماي غروس أسود نسائي مبطن"
     },
     {
       "id": "p-vl124",
@@ -816,23 +842,25 @@
       "category": "boots",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "بوت فولا مودا قصير مبطن. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "Fullamoda İçi Kürklü Kısa Süet Bot. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — Fullamoda İçi Kürklü Kısa Süet Bot",
+      "alt": "بوت فولا مودا قصير مبطن — Fullamoda İçi Kürklü Kısa Süet Bot",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1980/prod/QC_ENRICHMENT/20261016/17/26f28c95-672d-3063-9446-7be31920742d/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814048,
       "sizePending": true,
       "brand": "Fullamoda İçi",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "Fullamoda İçi Kürklü Kısa Süet Bot, Türkiye ayakkabı"
+      "seoKeywordsAr": "بوت فولا مودا قصير مبطن, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "Fullamoda İçi Kürklü Kısa Süet Bot, Türkiye ayakkabı",
+      "name": "بوت فولا مودا قصير مبطن",
+      "nameAr": "بوت فولا مودا قصير مبطن"
     },
     {
       "id": "p-vl125",
@@ -841,34 +869,36 @@
       "category": "boots",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "بوت إكسبريس مودا 580 نسائي. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "expres moda Kadın Postal Bot 580 Siyah Zümrüt. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — expres moda Kadın Postal Bot 580 Siyah Zümrüt",
+      "alt": "بوت إكسبريس مودا 580 نسائي — expres moda Kadın Postal Bot 580 Siyah Zümrüt",
       "images": [
         "https://cdn.dsmcdn.com/ty491/product/media/images/20220726/15/150046442/528943093/1/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814047,
       "sizePending": true,
       "brand": "expres moda",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "expres moda Kadın Postal Bot 580 Siyah Zümrüt, Türkiye ayakkabı"
+      "seoKeywordsAr": "بوت إكسبريس مودا 580 نسائي, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "expres moda Kadın Postal Bot 580 Siyah Zümrüt, Türkiye ayakkabı",
+      "name": "بوت إكسبريس مودا 580 نسائي",
+      "nameAr": "بوت إكسبريس مودا 580 نسائي"
     },
     {
       "id": "p-vl126",
       "code": "VL-126",
       "nameTr": "Tonny Black Unisex Beyaz Siyah Spor Ayakkabı",
       "category": "unisex",
-      "price": null,
+      "price": 895,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "حذاء توني بلاك أبيض وأسود للجنسين. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "Tonny Black Unisex Beyaz Siyah Spor Ayakkabı. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — Tonny Black Unisex Beyaz Siyah Spor Ayakkabı",
+      "alt": "حذاء توني بلاك أبيض وأسود للجنسين — Tonny Black Unisex Beyaz Siyah Spor Ayakkabı",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1606/prod/QC/20241128/13/68db0b4d-7af5-3b17-bc94-13478e328402/1_org_zoom.jpg"
       ],
@@ -881,8 +911,10 @@
       "createdAt": 1797716814055,
       "sizePending": true,
       "brand": "Tonny Black",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "Tonny Black Unisex Beyaz Siyah Spor Ayakkabı, Türkiye ayakkabı"
+      "seoKeywordsAr": "حذاء توني بلاك أبيض وأسود للجنسين, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "Tonny Black Unisex Beyaz Siyah Spor Ayakkabı, Türkiye ayakkabı",
+      "name": "حذاء توني بلاك أبيض وأسود للجنسين",
+      "nameAr": "حذاء توني بلاك أبيض وأسود للجنسين"
     },
     {
       "id": "p-vl127",
@@ -891,23 +923,25 @@
       "category": "women",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "حذاء باسيون أسود شبكي نسائي. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "pasyone Siyah Kadın Fileli Günlük Ayakkabı. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — pasyone Siyah Kadın Fileli Günlük Ayakkabı",
+      "alt": "حذاء باسيون أسود شبكي نسائي — pasyone Siyah Kadın Fileli Günlük Ayakkabı",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1571/prod/QC/20240925/09/f291f5a9-45c8-3fce-a008-fddb496a5a0f/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814054,
       "sizePending": true,
       "brand": "pasyone Siyah",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "pasyone Siyah Kadın Fileli Günlük Ayakkabı, Türkiye ayakkabı"
+      "seoKeywordsAr": "حذاء باسيون أسود شبكي نسائي, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "pasyone Siyah Kadın Fileli Günlük Ayakkabı, Türkiye ayakkabı",
+      "name": "حذاء باسيون أسود شبكي نسائي",
+      "nameAr": "حذاء باسيون أسود شبكي نسائي"
     },
     {
       "id": "p-vl128",
@@ -916,34 +950,36 @@
       "category": "women",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "سنيكرز دارك سير DS PL98 بيج نسائي. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "Dark Seer DS PL98 Bej Kadın Sneaker. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — Dark Seer DS PL98 Bej Kadın Sneaker",
+      "alt": "سنيكرز دارك سير DS PL98 بيج نسائي — Dark Seer DS PL98 Bej Kadın Sneaker",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1000458/product/media/images/prod/PIM/20261015/07/2bbb298b-cb76-4c11-af05-6bdcfacdbc6b/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814053,
       "sizePending": true,
       "brand": "Dark Seer",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "Dark Seer DS PL98 Bej Kadın Sneaker, Türkiye ayakkabı"
+      "seoKeywordsAr": "سنيكرز دارك سير DS PL98 بيج نسائي, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "Dark Seer DS PL98 Bej Kadın Sneaker, Türkiye ayakkabı",
+      "name": "سنيكرز دارك سير DS PL98 بيج نسائي",
+      "nameAr": "سنيكرز دارك سير DS PL98 بيج نسائي"
     },
     {
       "id": "p-vl129",
       "code": "VL-129",
       "nameTr": "Tonny Black Kadın Bej Kahve Sneaker",
       "category": "women",
-      "price": null,
+      "price": 1100,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "سنيكرز توني بلاك بيج وبني نسائي. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "Tonny Black Kadın Bej Kahve Sneaker. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — Tonny Black Kadın Bej Kahve Sneaker",
+      "alt": "سنيكرز توني بلاك بيج وبني نسائي — Tonny Black Kadın Bej Kahve Sneaker",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1934/prod/QC_PREP/20260428/09/9015b2d5-ed4a-30e2-b129-d0ef02f288cd/1_org_zoom.jpg"
       ],
@@ -956,8 +992,10 @@
       "createdAt": 1797716814052,
       "sizePending": true,
       "brand": "Tonny Black",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "Tonny Black Kadın Bej Kahve Sneaker, Türkiye ayakkabı"
+      "seoKeywordsAr": "سنيكرز توني بلاك بيج وبني نسائي, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "Tonny Black Kadın Bej Kahve Sneaker, Türkiye ayakkabı",
+      "name": "سنيكرز توني بلاك بيج وبني نسائي",
+      "nameAr": "سنيكرز توني بلاك بيج وبني نسائي"
     },
     {
       "id": "p-vl109",
@@ -966,23 +1004,25 @@
       "category": "unisex",
       "price": null,
       "oldPrice": 0,
-      "description": "undefined. يرجى تأكيد المقاس والتوفر قبل الدفع.",
+      "description": "سنيكرز ألباسو 017 أبيض خمري للجنسين. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "albasso 017 Unisex Beyaz Bordo Sneaker. Numara ve stok sipariş öncesinde teyit edilir.",
-      "alt": "undefined — albasso 017 Unisex Beyaz Bordo Sneaker",
+      "alt": "سنيكرز ألباسو 017 أبيض خمري للجنسين — albasso 017 Unisex Beyaz Bordo Sneaker",
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1860/prod/QC_PREP/20260425/14/1d3ab652-5194-3973-b144-b1bdbf70d055/1_org_zoom.jpg"
       ],
       "sizes": [],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814058,
       "sizePending": true,
       "brand": "albasso 017",
-      "seoKeywordsAr": "undefined، أحذية فيلورا تركيا",
-      "seoKeywordsTr": "albasso 017 Unisex Beyaz Bordo Sneaker, Türkiye ayakkabı"
+      "seoKeywordsAr": "سنيكرز ألباسو 017 أبيض خمري للجنسين, أحذية فيلورا تركيا",
+      "seoKeywordsTr": "albasso 017 Unisex Beyaz Bordo Sneaker, Türkiye ayakkabı",
+      "name": "سنيكرز ألباسو 017 أبيض خمري للجنسين",
+      "nameAr": "سنيكرز ألباسو 017 أبيض خمري للجنسين"
     }
   ],
   "coupons": [
