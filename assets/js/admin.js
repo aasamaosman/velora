@@ -174,6 +174,24 @@
       });
     }
   };
+  // Private GitHub pages are accessible only to repository members.
+  function supplierPage(code) {
+    if (!/^VL-\d+$/.test(String(code || ''))) return '';
+    const c = GH.cfg();
+    return 'https://github.com/' + encodeURIComponent(c.owner || 'aasamaosman') + '/' + encodeURIComponent(c.privateRepo || 'velora-store') + '/blob/' + encodeURIComponent(c.branch || 'main') + '/suppliers/' + encodeURIComponent(code) + '.md';
+  }
+  async function syncSupplierPage(product, pr) {
+    if (!PV.on() || !supplierPage(product.code) || !/^https?:\/\//i.test(pr.supplierUrl || '')) return;
+    const path = 'suppliers/' + product.code + '.md';
+    const title = String(product.nameTr || product.name || '').replace(/[\r\n]/g, ' ');
+    const url = pr.supplierUrl.replace(/\(/g, '%28').replace(/\)/g, '%29');
+    const md = '# ' + product.code + ' — ' + title + '\n\n[فتح صفحة الحذاء لدى المورد](' + url + ')\n\n- تكلفة مرجعية: ' + (pr.cost === '' ? 'غير مسجلة' : pr.cost + ' TL') + '\n- تحقق من السعر والمقاس والتوفر والشحن قبل الشراء.\n';
+    const content = btoa(unescape(encodeURIComponent(md)));
+    let sha;
+    try { sha = (await GH.api('contents/' + path + '?ref=' + encodeURIComponent(GH.cfg().branch || 'main'), {}, PV.repo())).sha; }
+    catch (e) { if (e.status !== 404) throw e; }
+    await GH.api('contents/' + path, { method: 'PUT', body: JSON.stringify({ message: 'Update supplier page ' + product.code, content, branch: GH.cfg().branch || 'main', ...(sha ? { sha } : {}) }) }, PV.repo());
+  }
   // الطلبات: في وضع Claude السحابي من قاعدة البيانات، وإلا من البيانات الخاصة
   const PO = {
     all() { return PV.data.orders; },
@@ -609,7 +627,7 @@
 
       const byId = (id) => D.products.find(p => p.id === id);
       $$('[data-edit]', root).forEach(b => b.onclick = () => productModal(byId(b.dataset.edit), draw));
-      $$('[data-toggle]', root).forEach(b => b.onclick = () => { const p = byId(b.dataset.toggle); p.active = p.active === false; persist(); draw(); toast(p.active ? 'المنتج ظاهر الآن في المتجر' : 'تم إخفاء المنتج'); });
+      $$('[data-toggle]', root).forEach(b => b.onclick = () => { const p = byId(b.dataset.toggle); if (p.active === false && !PV.get(p.id).supplierUrl) { toast('أضف رابط المورد من تعديل المنتج قبل إظهاره.', true); return; } p.active = p.active === false; persist(); draw(); toast(p.active ? 'المنتج ظاهر الآن في المتجر' : 'تم إخفاء المنتج'); });
       $$('[data-dup]', root).forEach(b => b.onclick = () => {
         const src = byId(b.dataset.dup); const cp = V.clone(src);
         cp.id = V.uid('p'); cp.code = nextCode(); cp.name = src.name + ' (نسخة)'; cp.createdAt = Date.now(); cp.active = false;
@@ -651,7 +669,7 @@
       <div class="sect-title" style="margin-top:22px;color:#92400e">${I.lock} بيانات المورد والتسعير <small style="font-weight:600">خاصة بك — لا تظهر للزبون أبداً</small></div>
       <div class="fgrid" style="background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px">
         <div class="field full"><label>رابط المنتج عند المورد (ترنديول)</label>
-          <div style="display:flex;gap:8px"><input class="input" id="f_sup" dir="ltr" value="${esc(pr.supplierUrl)}" placeholder="https://www.trendyol.com/..."><a class="btn btn--light" id="f_supOpen" target="_blank" rel="noopener">${I.external} فتح</a></div><a class="muted" target="_blank" rel="noopener" href="https://www.trendyol.com/sr?q=${encodeURIComponent(p.nameTr || p.name)}">البحث عن موديل مشابه في ترنديول</a></div>
+          <div style="display:flex;gap:8px"><input class="input" id="f_sup" dir="ltr" value="${esc(pr.supplierUrl)}" placeholder="https://www.trendyol.com/..."><a class="btn btn--light" id="f_supOpen" target="_blank" rel="noopener">${I.external} فتح</a></div>${!isNew && supplierPage(p.code) ? `<a class="muted" target="_blank" rel="noopener" href="${esc(supplierPage(p.code))}">فتح بطاقة المورد الخاصة في GitHub</a>` : ''}<a class="muted" target="_blank" rel="noopener" href="https://www.trendyol.com/sr?q=${encodeURIComponent(p.nameTr || p.name)}">البحث عن موديل مشابه في ترنديول</a></div>
         <div class="field"><label>سعر الشراء من المورد</label><input class="input" type="number" min="0" step="any" id="f_cost" value="${esc(pr.cost)}" placeholder="مثال: 500"></div>
         <div class="field"><label>تكاليف إضافية <small>(شحن، تغليف، عمولة)</small></label><input class="input" type="number" min="0" step="any" id="f_extra" value="${esc(pr.extraCost)}"></div>
         <div class="field"><label>هامش الربح الصافي</label><input class="input" type="number" min="0" step="any" id="f_margin" value="${esc(pr.margin)}"></div>
@@ -777,12 +795,18 @@
       if (p.oldPrice && p.oldPrice <= p.price) p.oldPrice = 0;
       if (D.products.some(x => x.id !== p.id && x.code === p.code)) { toast('هذا الكود مستخدم لمنتج آخر', true); $('#f_code').focus(); return; }
       const sup = $('#f_sup').value.trim();
+      if (p.active && !sup) { toast('أضف رابط المورد قبل إظهار المنتج. إن كان محفوظاً افتح بطاقة المورد الخاصة.', true); $('#f_sup').focus(); return; }
       if (sup && !/^https?:\/\//i.test(sup)) { toast('رابط المورد يجب أن يبدأ بـ https://', true); $('#f_sup').focus(); return; }
       // البيانات الخاصة تُحفظ منفصلة ولا تدخل في بيانات الموقع العامة
       PV.data.products[p.id] = { supplierUrl: sup, cost: $('#f_cost').value === '' ? '' : num('#f_cost'), extraCost: num('#f_extra'), margin: num('#f_margin'),
         checkedAt: $('#f_checked').value, supplierNotes: $('#f_notes').value.trim(), autoPrice: $('#f_auto').checked };
       ['supplierUrl', 'cost', 'extraCost', 'margin', 'checkedAt', 'supplierNotes'].forEach(k => delete p[k]);
-      PV.save();
+      const privateSaved = await PV.save();
+      if (!privateSaved) return;
+      if (PV.on() && sup) {
+        try { await syncSupplierPage(p, PV.get(p.id)); }
+        catch (e) { toast('تعذّر تحديث بطاقة المورد الخاصة في GitHub: ' + ghError(e), true); return; }
+      }
       const backup = V.clone(D.products);
       if (isNew) D.products.unshift(p); else D.products[D.products.findIndex(x => x.id === p.id)] = p;
       $('#saveProduct').disabled = true;
@@ -989,7 +1013,7 @@ IBAN: ${D.settings.paymentIban || ps.iban || '—'}
       <div class="fgrid" style="margin-top:16px">
         <div><div class="sect-title">${I.lock} المورد (خاص بك)</div>
           ${/^https?:\/\//i.test(sup) ? `<a class="btn btn--gold btn--block" href="${esc(sup)}" target="_blank" rel="noopener">${I.external} افتح المنتج عند المورد</a>
-            <small class="muted" dir="ltr" style="display:block;margin-top:6px;overflow-wrap:anywhere">${esc(sup)}</small>` : '<div class="notice">لا يوجد رابط مورد لهذا المنتج — أضفه من «تعديل المنتج».</div>'}
+            <small class="muted" dir="ltr" style="display:block;margin-top:6px;overflow-wrap:anywhere">${esc(sup)}</small>` : `<div class="notice">بيانات المورد لم تُحمّل على هذا الجهاز.</div>${supplierPage(x.code) ? `<a class="btn btn--gold btn--block" style="margin-top:8px" href="${esc(supplierPage(x.code))}" target="_blank" rel="noopener">${I.external} فتح بطاقة المورد الخاصة</a><small class="muted">تفتح في GitHub الخاص؛ اضغط رابط المورد داخل البطاقة.</small>` : ''}`}
           ${pr.checkedAt ? `<small class="muted" style="display:block;margin-top:6px">آخر تحقق: ${esc(pr.checkedAt)}</small>` : ''}
           ${pr.supplierNotes ? `<p style="font-size:14px;margin-top:8px">${esc(pr.supplierNotes)}</p>` : ''}
         </div>
