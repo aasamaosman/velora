@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T13:26:20.376Z",
+  "updatedAt": "2026-12-20T13:29:37.303Z",
   "settings": {
     "storeName": "VELORA",
     "storeNameAr": "فيلورا",
@@ -442,7 +442,7 @@
       "nameTr": "PRO JACK Siyah Beyaz Unisex Günlük Spor Ayakkabı",
       "category": "men",
       "brand": "PRO JACK",
-      "price": 998,
+      "price": 1130,
       "oldPrice": 0,
       "description": "حذاء رياضي للجنسين بتصميم أسود وأبيض يناسب الإطلالات اليومية والمشي. الجزء العلوي من الجلد الصناعي مع نعل EVA خفيف ومريح. قالبه منتظم؛ ينصح المشترون باختيار المقاس المعتاد.\n\n• اللون: أسود/أبيض\n• الخامة الخارجية: جلد صناعي\n• النعل: EVA مع قاعدة بولي\n• المقاسات المتاحة حالياً: 36، 37، 38، 39، 40، 41، 43، 44",
       "descriptionTr": "Siyah-beyaz tasarımıyla günlük kullanım ve yürüyüş için unisex spor ayakkabı. Suni deri üst yüzey ve hafif EVA taban sunar. Regular kalıptır; kullanıcılar genellikle kendi numarasını öneriyor.\n\n• Renk: Siyah/Beyaz\n• Dış materyal: Suni deri\n• Taban: EVA ve poli\n• Şu an listelenen numaralar: 36, 37, 38, 39, 40, 41, 43, 44",
@@ -457,6 +457,7 @@
         "39",
         "40",
         "41",
+        "42",
         "43",
         "44"
       ],
@@ -482,7 +483,7 @@
       "nameTr": "PRO JACK Siyah Beyaz Erkek Günlük Sneaker",
       "category": "men",
       "brand": "PRO JACK",
-      "price": 731,
+      "price": 847,
       "oldPrice": 0,
       "description": "سنيكرز رجالي خفيف برباط للاستخدام اليومي والمشي، بتصميم أسود وأبيض ونعل بولي. قالبه منتظم، ومعظم المشترين يفضلون المقاس المعتاد.\n\n• اللون: أسود/أبيض\n• الخامة: نسيج خارجي وبطانة نسيجية\n• الإغلاق: رباط\n• المقاسات المتاحة حالياً: 40، 41، 42، 43",
       "descriptionTr": "Bağcıklı, hafif erkek sneaker; günlük kullanım ve yürüyüş için siyah-beyaz tasarıma ve poli tabana sahiptir. Regular kalıp; kullanıcılar genellikle kendi numarasını tercih ediyor.\n\n• Renk: Siyah/Beyaz\n• Materyal: Tekstil dış yüzey ve astar\n• Bağlama: Bağcıklı\n• Şu an listelenen numaralar: 40, 41, 42, 43",
@@ -538,10 +539,10 @@
         }
       ],
       "stock": 99,
-      "available": true,
+      "available": false,
       "featured": true,
       "isNew": true,
-      "active": true,
+      "active": false,
       "seoKeywordsAr": "حذاء مقاسات كبيرة 45 46 47, سنيكرز رجالي كبير, حذاء NEXSOLL أسود",
       "seoKeywordsTr": "büyük numara sneaker 45 46 47, NEXSOLL erkek ayakkabı, siyah hafif spor ayakkabı",
       "createdAt": 1796550000002
@@ -585,10 +586,10 @@
         }
       ],
       "stock": 99,
-      "available": true,
+      "available": false,
       "featured": true,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1796515200000
     },
     {
@@ -627,10 +628,10 @@
         }
       ],
       "stock": 99,
-      "available": true,
+      "available": false,
       "featured": true,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1796515200001
     },
     {
