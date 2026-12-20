@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": 1797771535108,
+  "updatedAt": "2026-12-20T13:04:55.701Z",
   "settings": {
     "storeName": "VELORA",
     "storeNameAr": "فيلورا",
@@ -120,6 +120,96 @@
     }
   ],
   "products": [
+    {
+      "id": "p-vl141",
+      "code": "VL-141",
+      "name": "سنيكرز سلازنجر Azez أسود وأبيض للجنسين",
+      "nameTr": "Slazenger Azez Siyah Beyaz Unisex Spor Sneaker",
+      "category": "unisex",
+      "brand": "Slazenger",
+      "price": 1550,
+      "oldPrice": 0,
+      "description": "سنيكرز أسود وأبيض للجنسين بتصميم يومي ورباط. يُؤكد المقاس والتوفر قبل الطلب.",
+      "descriptionTr": "Siyah beyaz bağcıklı unisex günlük spor ayakkabı. Numara ve stok sipariş öncesi teyit edilir.",
+      "alt": "سنيكرز سلازنجر Azez أسود وأبيض للجنسين — Slazenger Azez Siyah Beyaz Unisex Spor Sneaker",
+      "images": [
+        "https://cdn.dsmcdn.com/ty1436/product/media/images/prod/QC/20240710/14/9dd67312-fcce-3654-99f7-9473335d89e2/1_org_zoom.jpg"
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "أسود وأبيض",
+          "hex": "#333333"
+        }
+      ],
+      "available": false,
+      "featured": false,
+      "isNew": true,
+      "active": false,
+      "seoKeywordsAr": "سنيكرز سلازنجر Azez أسود وأبيض للجنسين",
+      "seoKeywordsTr": "Slazenger Azez Siyah Beyaz Unisex Spor Sneaker",
+      "createdAt": 1797771895701
+    },
+    {
+      "id": "p-vl140",
+      "code": "VL-140",
+      "name": "سنيكرز دارك سير DS STORM أبيض وأزرق للجنسين",
+      "nameTr": "Dark Seer DS STORM Beyaz Mavi Unisex Sneaker",
+      "category": "unisex",
+      "brand": "Dark Seer",
+      "price": 1223,
+      "oldPrice": 0,
+      "description": "حذاء رياضي يومي أبيض وأزرق برباط ونعل مرتفع بتصميم للجنسين. يُؤكد المقاس والتوفر قبل الطلب.",
+      "descriptionTr": "Beyaz ve mavi renkli, bağcıklı unisex günlük sneaker. Numara ve stok sipariş öncesi teyit edilir.",
+      "alt": "سنيكرز دارك سير DS STORM أبيض وأزرق للجنسين — Dark Seer DS STORM Beyaz Mavi Unisex Sneaker",
+      "images": [
+        "https://cdn.dsmcdn.com/ty1642/product/media/images/prod/PIM/20250227/11/f07bcf0d-e51d-4b19-9ebb-220209f80f26/1_org_zoom.jpg"
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "أبيض وأزرق",
+          "hex": "#c9d9ef"
+        }
+      ],
+      "available": false,
+      "featured": false,
+      "isNew": true,
+      "active": false,
+      "seoKeywordsAr": "سنيكرز دارك سير DS STORM أبيض وأزرق للجنسين",
+      "seoKeywordsTr": "Dark Seer DS STORM Beyaz Mavi Unisex Sneaker",
+      "createdAt": 1797771895701
+    },
+    {
+      "id": "p-vl139",
+      "code": "VL-139",
+      "name": "سنيكرز نسائي داكستورز D0609 متعدد الألوان",
+      "nameTr": "Daxtors D0609 Çok Renkli Kadın Spor Sneaker",
+      "category": "women",
+      "brand": "Daxtors",
+      "price": 949,
+      "oldPrice": 0,
+      "description": "سنيكرز نسائي يومي برباط وتصميم متعدد الألوان. يُؤكد المقاس والتوفر قبل الطلب.",
+      "descriptionTr": "Bağcıklı, çok renkli kadın günlük sneaker. Numara ve stok sipariş öncesi teyit edilir.",
+      "alt": "سنيكرز نسائي داكستورز D0609 متعدد الألوان — Daxtors D0609 Çok Renkli Kadın Spor Sneaker",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/420/620/ty1856/prod/QC_PREP/20260417/15/2425b640-d65f-30b2-aec1-536e9e594db7/1_org_zoom.jpg"
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "متعدد الألوان",
+          "hex": "#ddd8cf"
+        }
+      ],
+      "available": false,
+      "featured": false,
+      "isNew": true,
+      "active": false,
+      "seoKeywordsAr": "سنيكرز نسائي داكستورز D0609 متعدد الألوان",
+      "seoKeywordsTr": "Daxtors D0609 Çok Renkli Kadın Spor Sneaker",
+      "createdAt": 1797771895701
+    },
     {
       "id": "p-vl138",
       "code": "VL-138",
