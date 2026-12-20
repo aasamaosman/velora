@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T13:04:55.701Z",
+  "updatedAt": "2026-12-20T13:26:20.376Z",
   "settings": {
     "storeName": "VELORA",
     "storeNameAr": "فيلورا",
@@ -121,13 +121,84 @@
   ],
   "products": [
     {
+      "id": "p-vl-143",
+      "code": "VL-143",
+      "name": "سنيكرز داكستورز D1221 بيج نسائي",
+      "nameTr": "Daxtors D1221 Bej Kadın Günlük Spor Sneaker",
+      "category": "women",
+      "brand": "Daxtors",
+      "price": 1499,
+      "oldPrice": 0,
+      "description": "سنيكرز نسائي بيج داكستورز D1221 برباط وتصميم يومي.",
+      "descriptionTr": "Bej renkli Daxtors D1221 bağcıklı kadın günlük sneaker.",
+      "alt": "سنيكرز داكستورز D1221 بيج نسائي — Daxtors D1221 Bej Kadın Günlük Spor Sneaker",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1818/prod/QC_PREP/20260131/16/11ab72bb-bf8b-3094-84f0-533620cdbbe8/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "بيج",
+          "hex": "#d7c4ae"
+        }
+      ],
+      "available": true,
+      "active": true,
+      "featured": false,
+      "isNew": true,
+      "seoKeywordsAr": "سنيكرز داكستورز D1221 بيج نسائي",
+      "seoKeywordsTr": "Daxtors D1221 Bej Kadın Günlük Spor Sneaker",
+      "createdAt": 1797773180375
+    },
+    {
+      "id": "p-vl-142",
+      "code": "VL-142",
+      "name": "سنيكرز سلازنجر EVEREST I أسود وأبيض للجنسين",
+      "nameTr": "Slazenger EVEREST I Unisex Siyah Beyaz Koşu ve Yürüyüş Spor Ayakkabısı",
+      "category": "unisex",
+      "brand": "Slazenger",
+      "price": 1301,
+      "oldPrice": 0,
+      "description": "حذاء سلازنجر إيفرست الرياضي الأسود والأبيض للجنسين، بتصميم مناسب للمشي والاستخدام اليومي.",
+      "descriptionTr": "Siyah beyaz Slazenger EVEREST I unisex spor ayakkabı. Günlük yürüyüş ve spor için bağcıklı tasarım.",
+      "alt": "سنيكرز سلازنجر EVEREST I أسود وأبيض للجنسين — Slazenger EVEREST I Unisex Siyah Beyaz Koşu ve Yürüyüş Spor Ayakkabısı",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1951/prod/QC_PREP/20260904/00/581db63b-249a-3cd8-930b-1817ea85a551/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "أسود وأبيض",
+          "hex": "#333333"
+        }
+      ],
+      "available": true,
+      "active": true,
+      "featured": false,
+      "isNew": true,
+      "seoKeywordsAr": "سنيكرز سلازنجر EVEREST I أسود وأبيض للجنسين",
+      "seoKeywordsTr": "Slazenger EVEREST I Unisex Siyah Beyaz Koşu ve Yürüyüş Spor Ayakkabısı",
+      "createdAt": 1797773180375
+    },
+    {
       "id": "p-vl141",
       "code": "VL-141",
       "name": "سنيكرز سلازنجر Azez أسود وأبيض للجنسين",
       "nameTr": "Slazenger Azez Siyah Beyaz Unisex Spor Sneaker",
       "category": "unisex",
       "brand": "Slazenger",
-      "price": 1550,
+      "price": 1650,
       "oldPrice": 0,
       "description": "سنيكرز أسود وأبيض للجنسين بتصميم يومي ورباط. يُؤكد المقاس والتوفر قبل الطلب.",
       "descriptionTr": "Siyah beyaz bağcıklı unisex günlük spor ayakkabı. Numara ve stok sipariş öncesi teyit edilir.",
@@ -135,17 +206,27 @@
       "images": [
         "https://cdn.dsmcdn.com/ty1436/product/media/images/prod/QC/20240710/14/9dd67312-fcce-3654-99f7-9473335d89e2/1_org_zoom.jpg"
       ],
-      "sizes": [],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
       "colors": [
         {
           "name": "أسود وأبيض",
           "hex": "#333333"
         }
       ],
-      "available": false,
+      "available": true,
       "featured": false,
       "isNew": true,
-      "active": false,
+      "active": true,
       "seoKeywordsAr": "سنيكرز سلازنجر Azez أسود وأبيض للجنسين",
       "seoKeywordsTr": "Slazenger Azez Siyah Beyaz Unisex Spor Sneaker",
       "createdAt": 1797771895701
@@ -195,17 +276,23 @@
       "images": [
         "https://cdn.dsmcdn.com/mnresize/420/620/ty1856/prod/QC_PREP/20260417/15/2425b640-d65f-30b2-aec1-536e9e594db7/1_org_zoom.jpg"
       ],
-      "sizes": [],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
       "colors": [
         {
           "name": "متعدد الألوان",
           "hex": "#ddd8cf"
         }
       ],
-      "available": false,
+      "available": true,
       "featured": false,
       "isNew": true,
-      "active": false,
+      "active": true,
       "seoKeywordsAr": "سنيكرز نسائي داكستورز D0609 متعدد الألوان",
       "seoKeywordsTr": "Daxtors D0609 Çok Renkli Kadın Spor Sneaker",
       "createdAt": 1797771895701
@@ -253,7 +340,7 @@
       "nameTr": "pasyone Siyah Kadın Fileli Günlük Ayakkabı",
       "category": "women",
       "brand": "pasyone",
-      "price": 1010,
+      "price": 819,
       "oldPrice": 0,
       "description": "حذاء نسائي أسود بتفاصيل شبكية وتصميم يومي سهل التنسيق. يرجى تأكيد توفر المقاس قبل الدفع.",
       "descriptionTr": "Siyah fileli kadın günlük ayakkabı. Sade görünümüyle günlük kıyafetlerle kolayca kombinlenir. Sipariş öncesinde numara teyidi yapılır.",
@@ -263,9 +350,7 @@
       ],
       "sizes": [
         "36",
-        "37",
         "38",
-        "39",
         "40"
       ],
       "colors": [
@@ -1038,7 +1123,7 @@
       "code": "VL-128",
       "nameTr": "Dark Seer DS PL98 Bej Kadın Sneaker",
       "category": "women",
-      "price": null,
+      "price": 682,
       "oldPrice": 0,
       "description": "سنيكرز دارك سير DS PL98 بيج نسائي. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "Dark Seer DS PL98 Bej Kadın Sneaker. Numara ve stok sipariş öncesinde teyit edilir.",
@@ -1046,12 +1131,15 @@
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1000458/product/media/images/prod/PIM/20261015/07/2bbb298b-cb76-4c11-af05-6bdcfacdbc6b/1_org_zoom.jpg"
       ],
-      "sizes": [],
+      "sizes": [
+        "36",
+        "37"
+      ],
       "colors": [],
-      "available": false,
+      "available": true,
       "featured": false,
       "isNew": true,
-      "active": false,
+      "active": true,
       "createdAt": 1797716814053,
       "sizePending": true,
       "brand": "Dark Seer",
@@ -1092,7 +1180,7 @@
       "code": "VL-109",
       "nameTr": "albasso 017 Unisex Beyaz Bordo Sneaker",
       "category": "unisex",
-      "price": null,
+      "price": 1057,
       "oldPrice": 0,
       "description": "سنيكرز ألباسو 017 أبيض خمري للجنسين. يرجى تأكيد المقاس والتوفر قبل الدفع.",
       "descriptionTr": "albasso 017 Unisex Beyaz Bordo Sneaker. Numara ve stok sipariş öncesinde teyit edilir.",
@@ -1100,12 +1188,18 @@
       "images": [
         "https://cdn.dsmcdn.com/mnresize/400/-/ty1860/prod/QC_PREP/20260425/14/1d3ab652-5194-3973-b144-b1bdbf70d055/1_org_zoom.jpg"
       ],
-      "sizes": [],
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
       "colors": [],
-      "available": false,
+      "available": true,
       "featured": false,
       "isNew": true,
-      "active": false,
+      "active": true,
       "createdAt": 1797716814058,
       "sizePending": true,
       "brand": "albasso 017",
