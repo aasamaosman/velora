@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /velora/admin.html
-Sitemap: https://aasamaosman.github.io/velora/sitemap.xml
+Disallow: /admin.html
+Sitemap: https://velora-two-ruby.vercel.app/sitemap.xml

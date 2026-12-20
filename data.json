@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": 1797721227704,
+  "updatedAt": 1797771535108,
   "settings": {
     "storeName": "VELORA",
     "storeNameAr": "فيلورا",
@@ -27,8 +27,8 @@
     "announcementOn": true,
     "announcement": "رسوم شحن ثابتة 150 ليرة لكل طلب داخل تركيا · Türkiye genelinde sipariş başına 150 TL kargo — نؤكد توفر المقاس قبل الدفع",
     "footerText": "فيلورا متجر متخصص في الأحذية الرياضية والعصرية، نختار لك كل زوج بعناية ليمنحك الراحة والأداء والأناقة في كل خطوة.",
-    "seoTitle": "فيلورا VELORA | أحذية رياضية في تركيا — Türkiye'de Spor Ayakkabı",
-    "seoDescription": "تسوّق أحذية رياضية وسنيكرز رجالية وللجنسين من فيلورا في تركيا، مع تأكيد المقاس قبل الدفع. شحن 150 ليرة للطلب. Türkiye'de erkek ve unisex spor ayakkabı ve sneaker; sipariş başına 150 TL kargo.",
+    "seoTitle": "فيلورا VELORA | أحذية رياضية رجالية ونسائية في تركيا · Kadın ve Erkek Spor Ayakkabı",
+    "seoDescription": "تسوّق أحذية وسنيكرز رجالية ونسائية وللجنسين من فيلورا في تركيا. شحن 150 ليرة للطلب وتأكيد المقاس قبل الدفع. Türkiye genelinde kadın ve erkek spor ayakkabı modelleri.",
     "paymentIban": "TR590001009010098498005001",
     "paymentAccountHolder": "USAMA OSMAN",
     "analytics": {

@@ -122,7 +122,7 @@
   // ملفات الموقع العامة: البيانات (بدون أي معلومة خاصة) + صفحة لكل منتج + خريطة الموقع
   function siteFiles() {
     const pub = V.publicData(D);
-    const base = new URL('./', location.href).href;
+    const base = 'https://velora-two-ruby.vercel.app/';
     const files = [{ path: 'data.json', content: JSON.stringify(pub, null, 1) }, { path: 'sitemap.xml', content: VeloraPages.sitemap(pub, base) }];
     pub.products.filter(x => x.active !== false).forEach(x => files.push({ path: VeloraPages.productPath(x), content: VeloraPages.productPage(x, pub, base) }));
     return files;
