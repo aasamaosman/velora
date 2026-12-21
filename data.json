@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T13:29:37.303Z",
+  "updatedAt": "2026-12-21T13:17:27.882Z",
   "settings": {
     "storeName": "VELORA",
     "storeNameAr": "فيلورا",
@@ -120,6 +120,76 @@
     }
   ],
   "products": [
+    {
+      "id": "p-vl-145",
+      "code": "VL-145",
+      "name": "سنيكرز باسيوني نسائي أبيض شبكي",
+      "nameTr": "pasyone Beyaz Kadın Fileli Sneaker Günlük Ayakkabı",
+      "category": "women",
+      "brand": "pasyone",
+      "price": 1042,
+      "oldPrice": 0,
+      "description": "سنيكرز نسائي أبيض من باسيوني بتصميم شبكي للاستخدام اليومي.",
+      "descriptionTr": "Beyaz file detaylı pasyone kadın günlük sneaker ayakkabı.",
+      "alt": "سنيكرز باسيوني نسائي أبيض شبكي — pasyone Beyaz Kadın Fileli Sneaker Günlük Ayakkabı",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1321/product/media/images/prod/QC/20240516/04/8d54fcae-88d0-35b1-826c-d97906ac13dc/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "40"
+      ],
+      "colors": [
+        {
+          "name": "أبيض",
+          "hex": "#f4f1eb"
+        }
+      ],
+      "available": true,
+      "active": true,
+      "isNew": true,
+      "featured": false,
+      "seoKeywordsAr": "سنيكرز باسيوني نسائي أبيض شبكي",
+      "seoKeywordsTr": "pasyone Beyaz Kadın Fileli Sneaker Günlük Ayakkabı",
+      "createdAt": 1797859047882
+    },
+    {
+      "id": "p-vl-144",
+      "code": "VL-144",
+      "name": "حذاء سلازنجر DALLAS I أبيض وأسود رجالي",
+      "nameTr": "Slazenger DALLAS I Erkek Beyaz Siyah Günlük Spor Ayakkabısı",
+      "category": "men",
+      "brand": "Slazenger",
+      "price": 1450,
+      "oldPrice": 0,
+      "description": "حذاء رياضي رجالي أبيض وأسود من سلازنجر بتصميم يومي برباط.",
+      "descriptionTr": "Beyaz siyah Slazenger DALLAS I erkek günlük bağcıklı spor ayakkabı.",
+      "alt": "حذاء سلازنجر DALLAS I أبيض وأسود رجالي — Slazenger DALLAS I Erkek Beyaz Siyah Günlük Spor Ayakkabısı",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1911/prod/QC_PREP/20260613/01/1ca6efe5-a72c-3743-a3d7-ceb28f042e23/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "colors": [
+        {
+          "name": "أبيض وأسود",
+          "hex": "#eeeae2"
+        }
+      ],
+      "available": true,
+      "active": true,
+      "isNew": true,
+      "featured": false,
+      "seoKeywordsAr": "حذاء سلازنجر DALLAS I أبيض وأسود رجالي",
+      "seoKeywordsTr": "Slazenger DALLAS I Erkek Beyaz Siyah Günlük Spor Ayakkabısı",
+      "createdAt": 1797859047882
+    },
     {
       "id": "p-vl-143",
       "code": "VL-143",
@@ -555,7 +625,7 @@
       "nameTr": "Mayback Erkek Günlük Sneaker Ayakkabı — Beyaz/Siyah",
       "brand": "Mayback",
       "category": "men",
-      "price": 853,
+      "price": 1143,
       "oldPrice": 0,
       "description": "حذاء يومي بتصميم سنيكرز أبيض وأسود ورباط أمامي. الخامة الخارجية والبطانة من النسيج، والنعل السفلي من البولي. المقاسات الأوروبية الظاهرة حالياً: 36، 37، 38، 40، 41، 42، 44. نؤكد توفر المقاس قبل الدفع.",
       "descriptionTr": "Bağcıklı beyaz-siyah günlük sneaker. Dış materyali ve astarı tekstil, alt tabanı polidir. Şu an görüntülenen Avrupa bedenleri: 36, 37, 38, 40, 41, 42 ve 44. Sipariş öncesi stok teyidi yapılır.",
@@ -563,16 +633,13 @@
       "seoKeywordsAr": "حذاء رجالي يومي, سنيكرز أبيض وأسود, حذاء رياضي رجالي, حذاء برباط, أحذية رجالية تركيا",
       "seoKeywordsTr": "erkek günlük sneaker, beyaz siyah erkek spor ayakkabı, bağcıklı sneaker, günlük erkek ayakkabısı, Türkiye erkek ayakkabı",
       "images": [
-        "https://cdn.dsmcdn.com/mnresize/420/620/ty1966/prod/QC_ENRICHMENT/20260930/18/91cd596c-469b-3795-ba3e-9d91769ef550/1_org_zoom.jpg",
-        "https://cdn.dsmcdn.com/mnresize/420/620/ty1967/prod/QC_ENRICHMENT/20260930/18/ad7fdfc4-5d21-309d-938c-9b541aac6d0b/1_org_zoom.jpg"
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1966/prod/QC_ENRICHMENT/20260930/18/9a833577-7d00-393a-b815-d124142cb969/1_org_zoom.jpg"
       ],
       "sizes": [
-        "36",
-        "37",
-        "38",
         "40",
         "41",
         "42",
+        "43",
         "44"
       ],
       "colors": [
@@ -586,10 +653,10 @@
         }
       ],
       "stock": 99,
-      "available": false,
+      "available": true,
       "featured": true,
       "isNew": true,
-      "active": false,
+      "active": true,
       "createdAt": 1796515200000
     },
     {
@@ -600,7 +667,7 @@
       "nameTr": "MUWAGO Unisex Günlük Sneaker — Beyaz",
       "brand": "MUWAGO",
       "category": "unisex",
-      "price": 946,
+      "price": 1062,
       "oldPrice": 0,
       "description": "سنيكرز أبيض للجنسين برباط أمامي، بخامة خارجية من المايكروفايبر، وبطانة من الجلد الصناعي، ونعل داخلي Memory Foam ونعل سفلي مطاطي. المقاسات الأوروبية الظاهرة حالياً: 31، 32، 36، 37، 38، 39، 40، 41. نؤكد توفر المقاس قبل الدفع.",
       "descriptionTr": "Bağcıklı beyaz unisex sneaker. Dış materyali mikrofiber, astarı suni deri; iç tabanı Memory Foam, alt tabanı kauçuktur. Şu an görüntülenen Avrupa bedenleri: 31, 32, 36, 37, 38, 39, 40 ve 41. Sipariş öncesi stok teyidi yapılır.",
@@ -612,14 +679,11 @@
         "https://cdn.dsmcdn.com/mnresize/620/920/ty1030/product/media/images/prod/SPM/PIM/20231102/23/ff70ef1e-5aa8-364e-b9a5-3de4180b0e4d/1_org_zoom.jpg"
       ],
       "sizes": [
-        "31",
-        "32",
         "36",
         "37",
         "38",
         "39",
-        "40",
-        "41"
+        "40"
       ],
       "colors": [
         {
@@ -628,10 +692,10 @@
         }
       ],
       "stock": 99,
-      "available": false,
+      "available": true,
       "featured": true,
       "isNew": true,
-      "active": false,
+      "active": true,
       "createdAt": 1796515200001
     },
     {
