@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T13:17:27.882Z",
+  "updatedAt": "2026-12-22T12:00:00.000Z",
   "settings": {
     "storeName": "VELORA",
     "storeNameAr": "فيلورا",
@@ -120,6 +120,82 @@
     }
   ],
   "products": [
+    {
+      "id": "p-vl147",
+      "code": "VL-147",
+      "name": "سنيكرز باسيوني بيج نسائي",
+      "nameAr": "سنيكرز باسيوني بيج نسائي",
+      "nameTr": "pasyone Bej Kadın Sneaker Günlük Ayakkabı",
+      "category": "women",
+      "brand": "pasyone",
+      "price": 1140,
+      "oldPrice": 0,
+      "description": "سنيكرز باسيوني نسائي بيج برباط، بواجهة جلد صناعي ونعل غير قابل للانزلاق للاستخدام اليومي.",
+      "descriptionTr": "Bej renkli, bağcıklı, suni deri dış yüzeyli ve kaydırmaz tabanlı kadın günlük sneaker.",
+      "alt": "سنيكرز باسيوني بيج نسائي — pasyone Bej Kadın Sneaker Günlük Ayakkabı",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1434/product/media/images/prod/QC/20240723/09/c72267aa-18b8-3d76-af50-d9815c277152/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1434/product/media/images/prod/QC/20240723/09/5eb57cf0-3171-3305-907f-fd95a3b9dad7/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "36",
+        "37",
+        "38"
+      ],
+      "colors": [
+        {
+          "name": "بيج",
+          "hex": "#d7c2a4"
+        }
+      ],
+      "available": true,
+      "active": true,
+      "featured": false,
+      "isNew": true,
+      "sizePending": false,
+      "createdAt": 1797940800000,
+      "seoKeywordsAr": "سنيكرز باسيوني بيج نسائي, أحذية رياضية فيلورا تركيا",
+      "seoKeywordsTr": "pasyone Bej Kadın Sneaker Günlük Ayakkabı, VELORA Türkiye"
+    },
+    {
+      "id": "p-vl146",
+      "code": "VL-146",
+      "name": "حذاء سلازنجر MIRAGE I أبيض رجالي",
+      "nameAr": "حذاء سلازنجر MIRAGE I أبيض رجالي",
+      "nameTr": "Slazenger MIRAGE I Erkek Beyaz Koşu & Yürüyüş Spor Ayakkabısı",
+      "category": "men",
+      "brand": "Slazenger",
+      "price": 1720,
+      "oldPrice": 0,
+      "description": "حذاء سلازنجر أبيض برباط، بواجهة نسيجية ونعل مطاطي للمشي والجري.",
+      "descriptionTr": "Beyaz, bağcıklı, tekstil dış yüzeyli ve kauçuk tabanlı erkek koşu ve yürüyüş ayakkabısı.",
+      "alt": "حذاء سلازنجر MIRAGE I أبيض رجالي — Slazenger MIRAGE I Erkek Beyaz Koşu & Yürüyüş Spor Ayakkabısı",
+      "images": [
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1766/prod/QC_ENRICHMENT/20251001/10/fef8f002-583a-3cb2-a3fc-8d515aab63af/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1766/prod/QC_ENRICHMENT/20251001/10/c838c305-7891-37b2-a00c-8c7b5391435a/1_org_zoom.jpg",
+        "https://cdn.dsmcdn.com/mnresize/620/920/ty1764/prod/QC_ENRICHMENT/20251001/10/26d0088d-358c-3eb8-a798-37411f89bd2e/1_org_zoom.jpg"
+      ],
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "44"
+      ],
+      "colors": [
+        {
+          "name": "أبيض",
+          "hex": "#ffffff"
+        }
+      ],
+      "available": true,
+      "active": true,
+      "featured": false,
+      "isNew": true,
+      "sizePending": false,
+      "createdAt": 1797940800000,
+      "seoKeywordsAr": "حذاء سلازنجر MIRAGE I أبيض رجالي, أحذية رياضية فيلورا تركيا",
+      "seoKeywordsTr": "Slazenger MIRAGE I Erkek Beyaz Koşu & Yürüyüş Spor Ayakkabısı, VELORA Türkiye"
+    },
     {
       "id": "p-vl-145",
       "code": "VL-145",
@@ -308,7 +384,7 @@
       "nameTr": "Dark Seer DS STORM Beyaz Mavi Unisex Sneaker",
       "category": "unisex",
       "brand": "Dark Seer",
-      "price": 1223,
+      "price": 1136,
       "oldPrice": 0,
       "description": "حذاء رياضي يومي أبيض وأزرق برباط ونعل مرتفع بتصميم للجنسين. يُؤكد المقاس والتوفر قبل الطلب.",
       "descriptionTr": "Beyaz ve mavi renkli, bağcıklı unisex günlük sneaker. Numara ve stok sipariş öncesi teyit edilir.",
@@ -316,20 +392,23 @@
       "images": [
         "https://cdn.dsmcdn.com/ty1642/product/media/images/prod/PIM/20250227/11/f07bcf0d-e51d-4b19-9ebb-220209f80f26/1_org_zoom.jpg"
       ],
-      "sizes": [],
+      "sizes": [
+        "40"
+      ],
       "colors": [
         {
           "name": "أبيض وأزرق",
           "hex": "#c9d9ef"
         }
       ],
-      "available": false,
+      "available": true,
       "featured": false,
       "isNew": true,
-      "active": false,
+      "active": true,
       "seoKeywordsAr": "سنيكرز دارك سير DS STORM أبيض وأزرق للجنسين",
       "seoKeywordsTr": "Dark Seer DS STORM Beyaz Mavi Unisex Sneaker",
-      "createdAt": 1797771895701
+      "createdAt": 1797771895701,
+      "sizePending": false
     },
     {
       "id": "p-vl139",

@@ -210,4 +210,22 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://cdn.dsmcdn.com/mnresize/400/-/ty1860/prod/QC_PREP/20260425/14/1d3ab652-5194-3973-b144-b1bdbf70d055/1_org_zoom.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://velora-two-ruby.vercel.app/p/vl-140.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.dsmcdn.com/ty1642/product/media/images/prod/PIM/20250227/11/f07bcf0d-e51d-4b19-9ebb-220209f80f26/1_org_zoom.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://velora-two-ruby.vercel.app/p/vl-146.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.dsmcdn.com/mnresize/620/920/ty1766/prod/QC_ENRICHMENT/20251001/10/fef8f002-583a-3cb2-a3fc-8d515aab63af/1_org_zoom.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://velora-two-ruby.vercel.app/p/vl-147.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://cdn.dsmcdn.com/mnresize/620/920/ty1434/product/media/images/prod/QC/20240723/09/c72267aa-18b8-3d76-af50-d9815c277152/1_org_zoom.jpg</image:loc></image:image>
+  </url>
 </urlset>
