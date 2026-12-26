@@ -150,8 +150,8 @@ svg { width: 22px; height: 22px; flex-shrink: 0; }
 .card { background: #fff; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; position: relative; cursor: pointer; animation: rise .5s both; }
 .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-.card__media { position: relative; aspect-ratio: 1; background: linear-gradient(145deg, #f3f4f6, #e7e9ed); overflow: hidden; }
-.card__media img { width: 100%; height: 100%; object-fit: contain; transition: opacity .25s; }
+.card__media { position: relative; aspect-ratio: 4/5; background: #fff; overflow: hidden; }
+.card__media img { width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; }
 .card__media img.alt { position: absolute; inset: 0; opacity: 0; }
 .card:hover .card__media img.alt { opacity: 1; }
 
@@ -399,3 +399,5 @@ main, footer { transition: opacity .3s; }
 }
 
 .model-nav a { border:1px solid var(--line); border-radius:20px; padding:6px 12px; color:var(--ink); font-size:13px; }
+
+@media (min-width: 981px) { .modal .model-nav { margin-inline-end: 44px; } }
