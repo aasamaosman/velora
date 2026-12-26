@@ -119,7 +119,7 @@ ${imgs[0] ? `<meta property="og:image" content="${esc(imgs[0])}">` : ''}
 <body style="background:var(--bg-alt)">
 <header class="header is-scrolled"><div class="container header__in">
   <a href="../" class="logo"><img src="../assets/img/logo-mark.png" alt="${esc(s.storeName)}"><span><span class="logo__name">${esc(s.storeName)}</span><span class="logo__ar">${esc(s.storeNameAr)}</span></span></a>
-  <nav class="nav" style="position:static;transform:none;box-shadow:none;padding:0;background:none;flex-direction:row;z-index:auto"><a href="../">المتجر</a><a href="../#categories">الأقسام</a></nav>
+  <nav class="nav" style="position:static;width:auto;gap:16px;font-size:15px;transform:none;box-shadow:none;padding:0;background:none;flex-direction:row;z-index:auto"><a href="../">المتجر</a><a href="../#categories">الأقسام</a></nav>
 </div></header>
 <main class="container pp">
   <nav class="crumbs" aria-label="breadcrumb"><a href="../">الرئيسية</a> › ${cat.name ? `<a href="../#categories">${esc(cat.name)}</a> ›` : ''} <span>${esc(p.name)}</span></nav>

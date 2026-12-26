@@ -131,7 +131,7 @@
   /* ---------- البيانات الخاصة: روابط الموردين، أسعار الشراء، الطلبات ----------
      تُحفظ في مستودع GitHub خاص (velora-store) ولا تدخل أبداً في ملفات الموقع العامة */
   const PRIV_KEY = 'velora_private_v1';
-  const PRIV_DEFAULT = { products: {}, orders: [], settings: { defaultMargin: 250, defaultExtra: 0, iban: '', bankName: '', accountHolder: '' }, adminPassHash: '', updatedAt: 0 };
+  const PRIV_DEFAULT = { products: {}, orders: [], settings: { defaultMargin: 200, defaultExtra: 0, iban: '', bankName: '', accountHolder: '' }, adminPassHash: '', updatedAt: 0 };
   const PV = {
     data: V.merge(V.clone(PRIV_DEFAULT), V.ls.get(PRIV_KEY) || {}),
     sha: null, synced: false,
@@ -656,7 +656,7 @@
     } : V.clone(prod);
     if (!p.code) p.code = nextCode();
     const ps = PV.data.settings;
-    const pr = Object.assign({ supplierUrl: '', cost: '', extraCost: ps.defaultExtra || 0, margin: ps.defaultMargin || 250, checkedAt: '', supplierNotes: '', autoPrice: true }, V.clone(PV.get(p.id)));
+    const pr = Object.assign({ supplierUrl: '', cost: '', extraCost: ps.defaultExtra || 0, margin: ps.defaultMargin || 200, checkedAt: '', supplierNotes: '', autoPrice: true }, V.clone(PV.get(p.id)));
 
     openModal(isNew ? 'إضافة منتج جديد' : 'تعديل المنتج', `
       <div class="sect-title">صور المنتج <small class="muted" style="font-weight:500">الصورة الأولى هي الرئيسية — اسحب الصور هنا</small></div>
@@ -1208,7 +1208,7 @@ IBAN: ${D.settings.paymentIban || ps.iban || '—'}
       const s = d.settings, q = d.priv;
       return `
       ${card('التسعير والدفع', 'money', `<div class="fgrid">
-        ${F.num('priv.defaultMargin', 'هامش الربح الافتراضي لكل منتج', q.defaultMargin, { hint: 'يُقترح تلقائياً عند إضافة منتج جديد (مثلاً 250 ليرة)' })}
+        ${F.num('priv.defaultMargin', 'هامش الربح الافتراضي لكل منتج', q.defaultMargin, { hint: 'يُقترح تلقائياً عند إضافة منتج جديد (مثلاً 200 ليرة)' })}
         ${F.num('priv.defaultExtra', 'تكاليف إضافية افتراضية لكل منتج', q.defaultExtra, { hint: 'شحن، تغليف، عمولات — تُضاف لسعر الشراء' })}
         ${F.text('priv.bankName', 'اسم البنك', q.bankName, { ph: 'مثال: Ziraat Bankası' })}
         ${F.text('settings.paymentAccountHolder', 'اسم صاحب حساب الدفع', s.paymentAccountHolder || q.accountHolder)}

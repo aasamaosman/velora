@@ -279,7 +279,7 @@
             <button class="btn btn--dark" id="addBtn" ${out ? 'disabled style="opacity:.5"' : ''}>${I.cart} أضف للسلة</button>
           </div>
           <button class="btn btn--wa btn--block" id="buyNowBtn" ${out ? 'disabled style="opacity:.5"' : ''}>${I.whatsapp} اطلب الآن عبر واتساب</button>
-          <div class="pd__meta"><span>${I.truck} شحن ${Number(S().shippingFee) || 0} ليرة لكل طلب · ${Number(S().shippingFee) || 0} TL sipariş başına kargo</span><span>${I.refresh} استبدال خلال 14 يوم</span><span>${I.shield} منتج أصلي</span></div>
+          <div class="pd__meta"><span>${I.truck} شحن ${Number(S().shippingFee) || 0} ليرة لكل طلب · ${Number(S().shippingFee) || 0} TL sipariş başına kargo</span><span>${I.refresh} استبدال خلال 14 يوم</span><span>${I.shield} نؤكد المقاس والسعر قبل الدفع</span></div>
         </div>
       </div>`;
 
