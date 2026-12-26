@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-26T12:00:00.000Z",
+  "updatedAt": "2026-12-26",
   "settings": {
     "storeName": "VELORA",
     "storeNameAr": "فيلورا",
@@ -222,8 +222,8 @@
           "hex": "#f4f1eb"
         }
       ],
-      "available": true,
-      "active": true,
+      "available": false,
+      "active": false,
       "isNew": true,
       "featured": false,
       "seoKeywordsAr": "سنيكرز باسيوني نسائي أبيض شبكي",
@@ -259,8 +259,8 @@
           "hex": "#eeeae2"
         }
       ],
-      "available": true,
-      "active": true,
+      "available": false,
+      "active": false,
       "isNew": true,
       "featured": false,
       "seoKeywordsAr": "حذاء سلازنجر DALLAS I أبيض وأسود رجالي",
@@ -331,8 +331,8 @@
           "hex": "#333333"
         }
       ],
-      "available": true,
-      "active": true,
+      "available": false,
+      "active": false,
       "featured": false,
       "isNew": true,
       "seoKeywordsAr": "سنيكرز سلازنجر EVEREST I أسود وأبيض للجنسين",
@@ -372,10 +372,10 @@
           "hex": "#333333"
         }
       ],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "seoKeywordsAr": "سنيكرز سلازنجر Azez أسود وأبيض للجنسين",
       "seoKeywordsTr": "Slazenger Azez Siyah Beyaz Unisex Spor Sneaker",
       "createdAt": 1797771895701,
@@ -512,10 +512,10 @@
           "hex": "#161616"
         }
       ],
-      "available": true,
+      "available": false,
       "featured": true,
       "isNew": true,
-      "active": true,
+      "active": false,
       "seoKeywordsAr": "حذاء نسائي أسود نسيجي يومي باسيوني، أحذية رياضية في تركيا، حذاء يومي",
       "seoKeywordsTr": "pasyone Siyah Kadın Fileli Günlük Ayakkabı, spor ayakkabı, günlük sneaker Türkiye",
       "createdAt": 1797544144538,
@@ -545,10 +545,10 @@
           "hex": "#c6ac88"
         }
       ],
-      "available": true,
+      "available": false,
       "featured": true,
       "isNew": true,
-      "active": true,
+      "active": false,
       "seoKeywordsAr": "سنيكرز للجنسين بيج تونّي بلاك بنعل مرتفع، أحذية رياضية في تركيا، حذاء يومي",
       "seoKeywordsTr": "Tonny Black Unisex Bej Yüksek Taban Bağcıklı Sneaker, spor ayakkabı, günlük sneaker Türkiye",
       "createdAt": 1797544144537,
@@ -582,10 +582,10 @@
           "hex": "#805b45"
         }
       ],
-      "available": true,
+      "available": false,
       "featured": true,
       "isNew": true,
-      "active": true,
+      "active": false,
       "seoKeywordsAr": "سنيكرز نسائي يومي بني داكستورز كيت، أحذية رياضية في تركيا، حذاء يومي",
       "seoKeywordsTr": "Daxtors Kate Günlük Kadın Sneaker Kahverengi, spor ayakkabı, günlük sneaker Türkiye",
       "createdAt": 1797544144536,
@@ -660,10 +660,10 @@
         }
       ],
       "stock": 99,
-      "available": true,
+      "available": false,
       "featured": true,
       "isNew": true,
-      "active": true,
+      "active": false,
       "seoKeywordsAr": "حذاء رجالي PRO JACK, سنيكرز رجالي أسود أبيض, حذاء يومي ومشي في تركيا",
       "seoKeywordsTr": "PRO JACK erkek sneaker, siyah beyaz günlük spor ayakkabı, yürüyüş ayakkabısı",
       "createdAt": 1796550000001,
@@ -740,10 +740,10 @@
         }
       ],
       "stock": 99,
-      "available": true,
+      "available": false,
       "featured": true,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1796515200000,
       "sizePending": true
     },
@@ -780,10 +780,10 @@
         }
       ],
       "stock": 99,
-      "available": true,
+      "available": false,
       "featured": true,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1796515200001,
       "sizePending": true
     },
@@ -1290,10 +1290,10 @@
         "37"
       ],
       "colors": [],
-      "available": true,
+      "available": false,
       "featured": false,
       "isNew": true,
-      "active": true,
+      "active": false,
       "createdAt": 1797716814053,
       "sizePending": true,
       "brand": "Dark Seer",
