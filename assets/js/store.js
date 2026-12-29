@@ -34,7 +34,7 @@
   window.V_FALLBACK = V.FALLBACK_IMG;
 
   const validPrice = p => Number.isFinite(Number(p?.price)) && Number(p.price) > 0;
-  const activeProducts = () => D.products.filter(p => p.active !== false && validPrice(p));
+  const activeProducts = () => D.products.filter(p => p.active !== false && !V.isOut(p) && validPrice(p));
   const catName = (id) => (D.categories.find(c => c.id === id) || {}).name || '';
   const findP = (id) => D.products.find(p => p.id === id);
 
@@ -99,7 +99,8 @@
     }
     // صورة مفرّغة (svg/png أو اسمها فيه cutout) تطفو فوق الدائرة الذهبية، والصورة العادية تظهر داخل إطار
     $('#heroImage').classList.toggle('is-photo', !/(\.svg|\.png|cutout[^/]*)(\?|$)/i.test(h.heroImage || ''));
-    $('#heroStats').innerHTML = (h.stats || []).filter(x => x.value).map(x => `<div><strong>${esc(x.value)}</strong><span>${esc(x.label)}</span></div>`).join('');
+    const stats = [{ value: activeProducts().length, label: 'موديلات قابلة للعرض · Yayındaki modeller' }, ...(h.stats || []).slice(1).filter(x => x.value)];
+    $('#heroStats').innerHTML = stats.map(x => `<div><strong>${esc(x.value)}</strong><span>${esc(x.label)}</span></div>`).join('');
 
     const words = (h.marquee || '').split('•').map(w => w.trim()).filter(Boolean);
     const seq = words.map(w => `<span>${esc(w)} <b>✦</b></span>`).join('');
@@ -225,6 +226,7 @@
     const list = filtered();
     $('#productsGrid').innerHTML = list.map(cardHTML).join('');
     $('#emptyState').hidden = list.length > 0;
+    $('#emptyState').textContent = filter.q.trim() || filter.cat !== 'all' ? 'لا توجد منتجات مطابقة للبحث أو التصفية · Aramanıza uygun ürün bulunamadı.' : 'ستظهر المنتجات بعد التحقق من بياناتها · Ürünler doğrulandıktan sonra burada görünecek.';
     $$('#productsGrid .card').forEach(card => {
       card.onclick = (e) => {
         if (e.target.closest('a')) return;
